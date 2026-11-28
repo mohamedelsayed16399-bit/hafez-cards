@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '1.3.0';
+  var APP_VERSION = '1.4.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -341,7 +341,13 @@
     var ring = $('#ringFg');
     ring.style.strokeDasharray = C;
     ring.style.strokeDashoffset = C * (1 - pct);
-    $('#dueMeta').textContent = 'مستحق للمراجعة: ' + due;
+    var nextDue = null;
+    Object.keys(S.cards).forEach(function (id) {
+      var pr = S.cards[id];
+      if (pr && pr.due > now() && (nextDue === null || pr.due < nextDue)) nextDue = pr.due;
+    });
+    $('#dueMeta').textContent = due ? ('مستحق للمراجعة: ' + due)
+      : (nextDue ? ('مفيش مستحق — أقرب مراجعة بعد ' + fmtIvl(nextDue - now())) : 'مفيش مستحق دلوقتي');
     $('#newMeta').textContent = 'جديدة متاحة: ' + Math.min(allow, news);
     $('#qDue').textContent = due + ' كلمة';
     var hour = new Date().getHours();
@@ -352,6 +358,8 @@
     } else {
       sr.textContent = 'ابدأ المراجعة · ' + (due + Math.min(allow, news)) + ' كلمة';
     }
+    var onb = $('#onboard');
+    if (onb) onb.style.display = S.onboarded ? 'none' : '';
     renderDeckList();
     renderTip();
   }
@@ -1016,6 +1024,12 @@
     });
   }
   $('#addDeckBtn').addEventListener('click', addDeckFlow);
+  var onboardOk = $('#onboardOk');
+  if (onboardOk) onboardOk.addEventListener('click', function () {
+    S.onboarded = true; save();
+    $('#onboard').style.display = 'none';
+    toast('يلا بينا');
+  });
   $('#deckSearch').addEventListener('input', function (e) { deckCtx.q = e.target.value; renderCardRows(); });
   $$('#deckFilters .chip').forEach(function (c) {
     c.addEventListener('click', function () { deckCtx.filter = c.getAttribute('data-filter'); renderDeck(); });
@@ -1043,7 +1057,11 @@
       '<div class="kpi"><span class="k-ic"><svg class="ic"><use href="#i-target"/></svg></span><b>' + retention() + '%</b><small>نسبة الإجابات الصح</small></div>' +
       '<div class="kpi"><span class="k-ic"><svg class="ic"><use href="#i-flame"/></svg></span><b>' + S.streak + '</b><small>أيام متتابعة (أفضل: ' + S.bestStreak + ')</small></div>' +
       '<div class="kpi"><span class="k-ic"><svg class="ic"><use href="#i-trophy"/></svg></span><b>' + mastered + '</b><small>كلمة متقنة</small></div>';
-    $('#statsSub').textContent = 'المستوى ' + levelInfo().lvl + ' · ' + S.xp + ' نقطة خبرة · ' + allCards().length + ' كلمة في التطبيق';
+    var todayRec = S.days[dayKey()] || { r: 0 };
+    var week = 0;
+    for (var wi = 0; wi < 7; wi++) { var wk = S.days[shiftKey(dayKey(), -wi)]; if (wk) week += wk.r || 0; }
+    $('#statsSub').textContent = 'النهارده ' + (todayRec.r || 0) + ' مراجعة · آخر 7 أيام ' + week +
+      ' · المستوى ' + levelInfo().lvl + ' · ' + allCards().length + ' كلمة في التطبيق';
     drawBars();
     drawDonut();
     drawDeckProgress();
