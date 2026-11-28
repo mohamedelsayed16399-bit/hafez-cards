@@ -87,6 +87,8 @@
         <button class="btn ghost wide" id="onboardOk">تمام، فهمت</button>
       </div>
 
+      <div class="card plan-card" id="planCard"></div>
+
       <div class="card place-cta" id="placeCta"></div>
 
       <button class="card read-cta" data-go="read">
@@ -228,6 +230,11 @@
           <div class="g-body"><b>اسمع واكتب</b><small>تسمع الكلمة وتكتبها — تدرّب أذنك على الإنجليزي</small></div>
           <div class="g-meta"><span id="listenBest">أفضل: 0</span></div>
         </button>
+        <button class="game-card g7" data-go="build">
+          <div class="g-ic"><svg class="ic"><use href="#i-grid"/></svg></div>
+          <div class="g-body"><b>رتّب الجملة</b><small>كلمات مشوّشة — رتّبها واكوّن الجملة الصح</small></div>
+          <div class="g-meta"><span id="buildBest">أفضل: 0</span></div>
+        </button>
       </div>
       <div class="card mini-tip">
         <b>نصيحة:</b> الألعاب بتسحب الكلمات المستحقة الأول، فبتخلي المراجعة أسهل.
@@ -281,6 +288,23 @@
         <button class="btn ghost" id="typeSkip">تخطي</button>
       </div>
       <div class="quiz-foot" id="typeFoot"></div>
+    </section>
+
+    <!-- ============ BUILD ============ -->
+    <section class="view" id="view-build">
+      <div class="game-head">
+        <button class="icon-btn" data-go="games" aria-label="خروج">✕</button>
+        <div class="g-score">الجملة <b id="buildIdx">1</b>/6</div>
+        <div class="g-combo" id="buildScore">0</div>
+      </div>
+      <p class="page-sub center">اضغط الكلمات بالترتيب عشان تكوّن الجملة الصح.</p>
+      <div class="card build-target" id="buildTarget"><span class="bt-hint">الجملة هتظهر هنا…</span></div>
+      <div class="build-pool" id="buildPool"></div>
+      <div class="type-actions">
+        <button class="btn ghost" id="buildClear">امسح</button>
+        <button class="btn ghost" id="buildSkip">تخطي</button>
+      </div>
+      <div class="quiz-foot" id="buildFoot"></div>
     </section>
 
     <!-- ============ READ ============ -->

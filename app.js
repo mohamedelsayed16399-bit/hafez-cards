@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '1.9.0';
+  var APP_VERSION = '2.0.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -23,7 +23,7 @@
       v: 1,
       settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
       cards: {}, customDecks: [], days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
-      games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 } },
+      games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 } },
       totals: { reviews: 0, correct: 0 },
       createdAt: now()
     };
@@ -272,7 +272,7 @@
   $('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
 
   var currentView = 'home';
-  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'stats', 'settings'];
+  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'build', 'stats', 'settings'];
   function show(view, opts) {
     opts = opts || {};
     if (VIEWS.indexOf(view) < 0) view = 'home';
@@ -284,11 +284,11 @@
       var el = $('#view-' + v);
       if (el) el.classList.toggle('on', v === view);
     });
-    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', stats: 'stats', settings: 'settings' };
+    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', build: 'games', stats: 'stats', settings: 'settings' };
     $$('#bottomNav button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-nav') === navMap[view]);
     });
-    var focusMode = (view === 'review' || view === 'quiz' || view === 'match' || view === 'type' || view === 'listen' || view === 'place' || view === 'done');
+    var focusMode = (view === 'review' || view === 'quiz' || view === 'match' || view === 'type' || view === 'listen' || view === 'place' || view === 'build' || view === 'done');
     $('#topbar').style.display = focusMode ? 'none' : '';
     $('#bottomNav').style.display = focusMode ? 'none' : '';
     window.scrollTo(0, 0);
@@ -318,6 +318,7 @@
       else if (dest === 'listen') startListen();
       else if (dest === 'place') startPlacement();
       else if (dest === 'read') { show('read'); renderRead(); }
+      else if (dest === 'build') startBuild();
       else show(dest);
       return;
     }
@@ -368,6 +369,7 @@
     var onb = $('#onboard');
     if (onb) onb.style.display = S.onboarded ? 'none' : '';
     renderWordOfDay();
+    renderPlan();
     renderPlaceCta();
     renderDeckList();
     renderTip();
@@ -732,6 +734,8 @@
     $('#typeBest').textContent = 'أفضل: ' + S.games.type.best;
     var lb = $('#listenBest');
     if (lb) lb.textContent = 'أفضل: ' + ((S.games.listen && S.games.listen.best) || 0);
+    var bb = $('#buildBest');
+    if (bb) bb.textContent = 'أفضل: ' + ((S.games.build && S.games.build.best) || 0);
   }
 
   /* ---- quiz ---- */
@@ -1819,6 +1823,137 @@
   document.addEventListener('click', function (e) {
     if (!e.target.closest('#wordPop') && !e.target.closest('#readText')) hideWordPop();
   });
+
+
+  /* ---------------- daily plan ---------------- */
+  function renderPlan() {
+    var box = $('#planCard');
+    if (!box) return;
+    var due = dueList().length;
+    var news = Math.min(newAllowance(), newList().length);
+    var total = due + news;
+    if (!total) {
+      box.innerHTML = '<div class="pl-body"><b>خطة النهارده خلصت</b>' +
+        '<p>مفيش مراجعة مستحقة ولا كلمات جديدة متاحة. العب لعبة أو اقرأ نص قصير.</p></div>' +
+        '<button class="btn ghost" data-go="read">اقرأ نص</button>';
+      return;
+    }
+    var mins = Math.max(1, Math.round(total * 0.4));
+    box.innerHTML = '<div class="pl-body"><b>خطة النهارده</b>' +
+      '<p>' + news + ' كلمة جديدة + ' + due + ' مراجعة ≈ ' + mins + ' دقيقة</p></div>' +
+      '<button class="btn primary" id="planStart">ابدأ</button>';
+    var b = $('#planStart');
+    if (b) b.onclick = function () { startSession(null, {}); };
+  }
+
+  /* ---------------- sentence builder ---------------- */
+  var Bd = { items: [], i: 0, score: 0, card: null, tokens: [], placed: [], tries: 0, pool: [] };
+  function buildPool() {
+    return allCards().filter(function (c) {
+      var n = (c.ex || '').trim().split(/\s+/).length;
+      return (c.ex || '').trim().length > 0 && n >= 3 && n <= 9;
+    });
+  }
+  function startBuild() {
+    var pool = shuffle(buildPool()).slice(0, 6);
+    if (pool.length < 3) { toast('محتاج جمل أمثلة أكتر الأول'); return; }
+    Bd = { items: pool, i: 0, score: 0, card: null, tokens: [], placed: [], tries: 0, pool: [] };
+    show('build', { keepSession: true, render: false });
+    renderBuildQ();
+  }
+  function renderBuildQ() {
+    if (Bd.i >= Bd.items.length) { finishBuild(); return; }
+    Bd.card = Bd.items[Bd.i];
+    Bd.tokens = Bd.card.ex.trim().split(/\s+/);
+    Bd.placed = [];
+    Bd.tries = 0;
+    Bd.pool = shuffle(Bd.tokens.map(function (w, idx) { return { w: w, id: idx, used: false }; }));
+    $('#buildIdx').textContent = Bd.i + 1;
+    $('#buildScore').textContent = Bd.score;
+    $('#buildFoot').innerHTML = '';
+    drawBuild();
+  }
+  function drawBuild() {
+    var t = $('#buildTarget');
+    t.innerHTML = Bd.placed.length
+      ? Bd.placed.map(function (x) { return '<span class="bw">' + esc(x.w) + '</span>'; }).join('')
+      : '<span class="bt-hint">الجملة هتظهر هنا…</span>';
+    $('#buildPool').innerHTML = Bd.pool.map(function (x, i) {
+      return '<button class="bw' + (x.used ? ' used' : '') + '" data-bi="' + i + '">' + esc(x.w) + '</button>';
+    }).join('');
+    $$('#buildPool .bw').forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute('data-bi');
+        var item = Bd.pool[i];
+        if (!item || item.used) return;
+        item.used = true;
+        Bd.placed.push(item);
+        sndTap();
+        drawBuild();
+        if (Bd.placed.length === Bd.tokens.length) checkBuild();
+      };
+    });
+  }
+  function checkBuild() {
+    var mine = Bd.placed.map(function (x) { return x.w; }).join(' ');
+    var ok = mine === Bd.tokens.join(' ');
+    if (ok) {
+      Bd.score += Bd.tries === 0 ? 100 : 60;
+      $('#buildScore').textContent = Bd.score;
+      sndGood();
+      speak(Bd.card.ex);
+      $('#buildFoot').innerHTML = '<b style="color:var(--accent)">صح ✔</b> — ' + esc(Bd.card.ex) +
+        (Bd.card.exAr ? '<div class="fine" style="margin-top:6px">' + esc(Bd.card.exAr) + '</div>' : '');
+      setTimeout(function () { Bd.i++; renderBuildQ(); }, 1500);
+    } else {
+      Bd.tries++;
+      sndBad();
+      $('#buildFoot').innerHTML = '<b style="color:var(--danger)">الترتيب مش صح</b> — جرّب تاني';
+      setTimeout(function () {
+        Bd.placed = [];
+        Bd.pool.forEach(function (x) { x.used = false; });
+        drawBuild();
+        $('#buildFoot').innerHTML = '';
+      }, 900);
+    }
+  }
+  function finishBuild() {
+    var total = Bd.items.length;
+    S.games.build = S.games.build || { best: 0, plays: 0 };
+    var isBest = Bd.score > S.games.build.best;
+    S.games.build.best = Math.max(S.games.build.best, Bd.score);
+    S.games.build.plays = (S.games.build.plays || 0) + 1;
+    var rec = touchDay(); rec.g = (rec.g || 0) + 1;
+    addXp(15 + Math.round(Bd.score / 30));
+    save(); renderTop();
+    $('#buildIdx').textContent = total;
+    $('#buildTarget').innerHTML = '<span class="bt-hint">خلصت الجمل</span>';
+    $('#buildPool').innerHTML = '';
+    $('#buildFoot').innerHTML =
+      '<div class="done-stats" style="margin:10px 0 14px">' +
+      '<div class="dstat2"><b>' + Bd.score + '</b><small>نقطة</small></div>' +
+      '<div class="dstat2"><b>' + total + '</b><small>جملة</small></div>' +
+      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.build.best) + '</b><small>أفضل</small></div>' +
+      '</div>' +
+      '<button class="btn primary big" id="buildAgain">جولة جديدة</button>' +
+      '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
+    var again = $('#buildAgain');
+    if (again) again.onclick = startBuild;
+  }
+  var buildClearBtn = $('#buildClear');
+  if (buildClearBtn) buildClearBtn.onclick = function () {
+    Bd.placed = [];
+    Bd.pool.forEach(function (x) { x.used = false; });
+    drawBuild();
+    $('#buildFoot').innerHTML = '';
+  };
+  var buildSkipBtn = $('#buildSkip');
+  if (buildSkipBtn) buildSkipBtn.onclick = function () {
+    if (!Bd.card) return;
+    $('#buildFoot').innerHTML = 'الجملة الصح: <b dir="ltr">' + esc(Bd.card.ex) + '</b>';
+    Bd.i++;
+    setTimeout(renderBuildQ, 1400);
+  };
 
   var placeRedoBtn = $('#placeRedo');
   if (placeRedoBtn) placeRedoBtn.addEventListener('click', startPlacement);
