@@ -109,6 +109,7 @@
 
       <div class="section-head">
         <h2>الحِزم</h2>
+        <button class="link-btn" data-go="search">بحث</button>
         <button class="link-btn" id="addDeckBtn">+ حزمة</button>
       </div>
       <div id="deckList" class="deck-list"></div>
@@ -299,6 +300,26 @@
         <button class="btn ghost" id="buildSkip">تخطي</button>
       </div>
       <div class="quiz-foot" id="buildFoot"></div>
+    </section>
+
+    <!-- ============ SEARCH ============ -->
+    <section class="view" id="view-search">
+      <div class="subhead">
+        <button class="icon-btn" data-back="home" aria-label="رجوع">→</button>
+        <div><h1>ابحث في الكلمات</h1><p id="searchCount">424 كلمة في التطبيق</p></div>
+      </div>
+      <input class="input" id="searchInput" type="search" placeholder="اكتب كلمة عربي أو إنجليزي…" autocomplete="off">
+      <div class="search-filters">
+        <select class="input select" id="searchDeck"></select>
+      </div>
+      <div class="chips" id="searchStatus">
+        <button class="chip on" data-st="all">الكل</button>
+        <button class="chip" data-st="new">جديد</button>
+        <button class="chip" data-st="learn">يتعلّم</button>
+        <button class="chip" data-st="review">مراجعة</button>
+        <button class="chip" data-st="mastered">متقن</button>
+      </div>
+      <div id="searchResults" class="card-rows"></div>
     </section>
 
     <!-- ============ TIPS ============ -->

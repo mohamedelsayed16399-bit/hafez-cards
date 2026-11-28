@@ -440,3 +440,11 @@ canvas{width:100%;display:block}
   .brand-name{font-size:16px}
   .off-chip{font-size:9.5px;padding:3px 6px}
 }
+
+/* ---------- search ---------- */
+.search-filters{display:flex;gap:8px;margin:10px 0 8px}
+.select{appearance:none;width:100%;padding:11px 12px;font-size:13px}
+#searchStatus{margin-bottom:12px}
+
+.td-quick{display:flex;padding:0 0 12px}
+.td-quick .btn{font-size:12px;padding:9px}
