@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '1.4.0';
+  var APP_VERSION = '1.5.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -154,6 +154,7 @@
       }
     }
     p.reps = (p.reps || 0) + 1;
+    if (grade === 0) p.agains = (p.agains || 0) + 1;
     p.last = t;
     return p;
   }
@@ -311,6 +312,7 @@
       else if (dest === 'match') startMatch();
       else if (dest === 'type') startTyping();
       else if (dest === 'review') startSession(null, {});
+      else if (dest === 'weak') startWeak();
       else show(dest);
       return;
     }
@@ -535,7 +537,8 @@
     var allow = opts.onlyNew ? Math.max(20, S.settings.newPerDay) : newAllowance();
     var news = opts.onlyNew ? pool.filter(function (c) { var p = S.cards[c.id]; return !p || !p.reps; }).slice(0, allow)
       : pool.filter(function (c) { var p = S.cards[c.id]; return !p || !p.reps; }).slice(0, allow);
-    var ids = due.map(function (c) { return c.id; }).concat(news.map(function (c) { return c.id; }));
+    var ids = (opts.ids && opts.ids.length) ? opts.ids.slice()
+      : due.map(function (c) { return c.id; }).concat(news.map(function (c) { return c.id; }));
     if (!ids.length) {
       toast(due.length === 0 ? 'مفيش كلمات مستحقة دلوقتي 🎉' : 'مفيش كلمات جديدة متاحة');
       if (currentView !== 'home') show('home');
@@ -681,8 +684,27 @@
     if (seen.length >= 8) return seen;
     return allCards();
   }
+  function weakList() {
+    return allCards().filter(function (c) {
+      var p = S.cards[c.id];
+      if (!p || !p.reps || p.st === 'new') return false;
+      return ((p.lapses || 0) + (p.agains || 0)) > 0 || p.ease < 2.45;
+    }).sort(function (a, b) {
+      var pa = S.cards[a.id], pb = S.cards[b.id];
+      var wa = (pa.lapses || 0) + (pa.agains || 0), wb = (pb.lapses || 0) + (pb.agains || 0);
+      return wb - wa || pa.ease - pb.ease;
+    });
+  }
+  function startWeak() {
+    var ids = weakList().slice(0, 20).map(function (c) { return c.id; });
+    if (!ids.length) { toast('مفيش كلمات صعبة عندك دلوقتي — جرّب لعبة أو راجع جديد'); return; }
+    startSession(null, { ids: ids });
+  }
   function renderGames() {
     renderTop();
+    var wl = weakList().length;
+    var wc = $('#weakCount');
+    if (wc) wc.textContent = wl ? (wl + ' كلمة') : 'مفيش';
     $('#quizBest').textContent = 'أفضل: ' + S.games.quiz.best;
     $('#matchBest').textContent = 'أفضل: ' + S.games.match.best;
     $('#typeBest').textContent = 'أفضل: ' + S.games.type.best;
