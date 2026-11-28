@@ -323,3 +323,33 @@ canvas{width:100%;display:block}
   .quick-grid{grid-template-columns:repeat(2,1fr)}
   .fc-word{font-size:30px}
 }
+
+/* ---------- word of the day ---------- */
+.wotd{margin-bottom:14px}
+.wotd-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.wotd-label{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.3px}
+.w-speak{width:34px;height:34px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.w-speak .ic{width:17px;height:17px}
+.wotd-en{font-size:27px;font-weight:800;direction:ltr;text-align:left;letter-spacing:-.4px;line-height:1.2}
+.wotd-ar{font-size:14px;color:var(--muted);margin-top:3px;font-weight:700}
+.wotd-ex{margin-top:9px;font-size:12.5px;color:var(--muted);line-height:1.75;display:flex;flex-direction:column;gap:3px}
+.wotd-ex b{color:var(--text);font-weight:600}
+
+/* ---------- listen game ---------- */
+.listen-q{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:18px}
+.listen-play{width:92px;height:92px;border-radius:50%;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(56,225,176,.22),rgba(56,225,176,.04));display:grid;place-items:center;color:var(--accent)}
+.listen-play .ic{width:38px;height:38px}
+.listen-play:active{transform:scale(.95)}
+
+/* ---------- badges ---------- */
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.badge{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;opacity:.6}
+.badge.got{opacity:1;border-color:rgba(56,225,176,.45);background:linear-gradient(160deg,rgba(56,225,176,.13),var(--surface2))}
+.badge .b-ic{color:var(--muted);display:flex}
+.badge.got .b-ic{color:var(--accent)}
+.badge .b-ic .ic{width:16px;height:16px}
+.badge b{font-size:12.5px;font-weight:800}
+.badge small{font-size:10.5px;color:var(--muted)}
+.b-bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}
+.b-bar i{display:block;height:100%;background:var(--accent);border-radius:4px}

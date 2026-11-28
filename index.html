@@ -94,6 +94,16 @@
         <button class="quick" data-go="type"><span class="q-ic"><svg class="ic"><use href="#i-keyboard"/></svg></span><b>كتابة</b><small>اكتب الكلمة</small></button>
       </div>
 
+      <div class="card wotd" id="wotd">
+        <div class="wotd-top">
+          <span class="wotd-label">كلمة اليوم</span>
+          <button class="w-speak" id="wotdSpeak" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>
+        </div>
+        <div class="wotd-en" id="wotdEn">word</div>
+        <div class="wotd-ar" id="wotdAr">كلمة</div>
+        <div class="wotd-ex" id="wotdEx"></div>
+      </div>
+
       <div class="section-head">
         <h2>الحِزم</h2>
         <button class="link-btn" id="addDeckBtn">+ حزمة</button>
@@ -206,6 +216,11 @@
           <div class="g-body"><b>تحدي اليوم</b><small>10 أسئلة ثابتة لكل يوم — نفس التحدي للكل</small></div>
           <div class="g-meta"><span id="dailyStatus">10 أسئلة</span></div>
         </button>
+        <button class="game-card g6" data-go="listen">
+          <div class="g-ic"><svg class="ic"><use href="#i-speaker"/></svg></div>
+          <div class="g-body"><b>اسمع واكتب</b><small>تسمع الكلمة وتكتبها — تدرّب أذنك على الإنجليزي</small></div>
+          <div class="g-meta"><span id="listenBest">أفضل: 0</span></div>
+        </button>
       </div>
       <div class="card mini-tip">
         <b>نصيحة:</b> الألعاب بتسحب الكلمات المستحقة الأول، فبتخلي المراجعة أسهل.
@@ -261,6 +276,27 @@
       <div class="quiz-foot" id="typeFoot"></div>
     </section>
 
+    <!-- ============ LISTEN ============ -->
+    <section class="view" id="view-listen">
+      <div class="game-head">
+        <button class="icon-btn" data-go="games" aria-label="خروج">✕</button>
+        <div class="g-score">السؤال <b id="listenIdx">1</b>/10</div>
+        <div class="g-combo" id="listenScore">0</div>
+      </div>
+      <div class="quiz-q card listen-q">
+        <div class="q-prompt-label">اسمع الكلمة واكتبها بالإنجليزي</div>
+        <button class="listen-play" id="listenPlay" aria-label="اسمع"><svg class="ic"><use href="#i-speaker"/></svg></button>
+        <div class="type-hint" id="listenHint">_ _ _ _</div>
+      </div>
+      <input class="input big-input" id="listenInput" type="text" dir="ltr" placeholder="type what you hear…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="type-actions">
+        <button class="btn primary" id="listenCheck">تحقّق</button>
+        <button class="btn ghost" id="listenReplay">اسمع تاني</button>
+        <button class="btn ghost" id="listenSkip">تخطي</button>
+      </div>
+      <div class="quiz-foot" id="listenFoot"></div>
+    </section>
+
     <!-- ============ STATS ============ -->
     <section class="view" id="view-stats">
       <h1 class="page-title">إحصائياتك</h1>
@@ -284,6 +320,10 @@
       <div class="card chart-card">
         <div class="chart-head"><b>أيام النشاط</b></div>
         <div class="heatmap" id="heatmap"></div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head"><b>الشارات</b><span id="badgeCount"></span></div>
+        <div class="badges" id="badges"></div>
       </div>
       <button class="btn primary big" id="shareBtn">شارك تقدّمك</button>
     </section>
