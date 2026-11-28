@@ -1002,5 +1002,210 @@ window.HAFEZ_DECKS = [
             "exAr": "بمشي من المكتب الساعة خمسة."
       }
 ]
+  },
+  {
+    "id": "callscript",
+    "title": "جمل المكالمة",
+    "subtitle": "جمل كاملة جاهزة للكول سنتر",
+    "icon": "🎙️",
+    "color": "#2EC4B6",
+    "cards": [
+      {
+        "en": "Thank you for calling, how can I help you?",
+        "ar": "شكرًا لاتصالك، أقدر أساعدك إزاي؟",
+        "pos": "جملة",
+        "ex": "Thank you for calling, how can I help you today?",
+        "exAr": "شكرًا لاتصالك، أقدر أساعدك إزاي النهارده؟"
+      },
+      {
+        "en": "May I have your name, please?",
+        "ar": "ممكن أعرف اسمك لو سمحت؟",
+        "pos": "جملة",
+        "ex": "May I have your name, please? I need it for the ticket.",
+        "exAr": "ممكن أعرف اسمك لو سمحت؟ محتاجه للتذكرة."
+      },
+      {
+        "en": "Could you spell that for me?",
+        "ar": "ممكن تقولي حروفها؟",
+        "pos": "جملة",
+        "ex": "Could you spell that for me? I want to be sure.",
+        "exAr": "ممكن تقولي حروفها؟ عايز أتأكد."
+      },
+      {
+        "en": "Thank you for waiting.",
+        "ar": "شكرًا إنك استنيت.",
+        "pos": "جملة",
+        "ex": "Thank you for waiting. I have your account now.",
+        "exAr": "شكرًا إنك استنيت. فتحت حسابك دلوقتي."
+      },
+      {
+        "en": "I apologize for the inconvenience.",
+        "ar": "بعتذر عن الإزعاج.",
+        "pos": "جملة",
+        "ex": "I apologize for the inconvenience. We will fix it today.",
+        "exAr": "بعتذر عن الإزعاج. هنصلحها النهارده."
+      },
+      {
+        "en": "I understand how you feel.",
+        "ar": "أنا فاهم إحساسك.",
+        "pos": "جملة",
+        "ex": "I understand how you feel, and I want to help.",
+        "exAr": "أنا فاهم إحساسك، وعايز أساعدك."
+      },
+      {
+        "en": "Could you speak a little slower?",
+        "ar": "ممكن تتكلم أبطأ شوية؟",
+        "pos": "جملة",
+        "ex": "Could you speak a little slower? The line is not clear.",
+        "exAr": "ممكن تتكلم أبطأ شوية؟ الخط مش واضح."
+      },
+      {
+        "en": "I will transfer you to my colleague.",
+        "ar": "هحولك لزميلي.",
+        "pos": "جملة",
+        "ex": "I will transfer you to my colleague in billing.",
+        "exAr": "هحولك لزميلي في الفواتير."
+      },
+      {
+        "en": "Please stay on the line.",
+        "ar": "لو سمحت خليك على الخط.",
+        "pos": "جملة",
+        "ex": "Please stay on the line while I transfer you.",
+        "exAr": "لو سمحت خليك على الخط لحد ما أحولك."
+      },
+      {
+        "en": "I will call you back within an hour.",
+        "ar": "هكلمك تاني خلال ساعة.",
+        "pos": "جملة",
+        "ex": "I will call you back within an hour with an update.",
+        "exAr": "هكلمك تاني خلال ساعة بآخر الأخبار."
+      },
+      {
+        "en": "Your ticket number is...",
+        "ar": "رقم تذكرتك هو...",
+        "pos": "جملة",
+        "ex": "Your ticket number is 4521. Please keep it.",
+        "exAr": "رقم تذكرتك هو 4521. احتفظ بيه من فضلك."
+      },
+      {
+        "en": "Have a nice day.",
+        "ar": "يومك سعيد.",
+        "pos": "جملة",
+        "ex": "Thank you again, and have a nice day.",
+        "exAr": "شكرًا تاني، ويومك سعيد."
+      },
+      {
+        "en": "Could you restart the router?",
+        "ar": "ممكن تعيد تشغيل الراوتر؟",
+        "pos": "جملة",
+        "ex": "Could you restart the router and wait two minutes?",
+        "exAr": "ممكن تعيد تشغيل الراوتر وتستنى دقيقتين؟"
+      },
+      {
+        "en": "Is the light on the router red?",
+        "ar": "النور في الراوتر أحمر؟",
+        "pos": "جملة",
+        "ex": "Is the light on the router red or green?",
+        "exAr": "النور في الراوتر أحمر ولا أخضر؟"
+      },
+      {
+        "en": "When did the problem start?",
+        "ar": "المشكلة بدأت امتى؟",
+        "pos": "جملة",
+        "ex": "When did the problem start? Was it today?",
+        "exAr": "المشكلة بدأت امتى؟ النهارده؟"
+      },
+      {
+        "en": "I have sent a technician to your address.",
+        "ar": "بعتّ فني لعنوانك.",
+        "pos": "جملة",
+        "ex": "I have sent a technician to your address. He will call you first.",
+        "exAr": "بعتّ فني لعنوانك. هيكلمك الأول."
+      },
+      {
+        "en": "The technician will arrive between two and four.",
+        "ar": "الفني هيوصل بين اتنين وأربعة.",
+        "pos": "جملة",
+        "ex": "The technician will arrive between two and four today.",
+        "exAr": "الفني هيوصل بين اتنين وأربعة النهارده."
+      },
+      {
+        "en": "Your bill is higher this month.",
+        "ar": "فاتورتك أعلى الشهر ده.",
+        "pos": "جملة",
+        "ex": "Your bill is higher this month because of extra data.",
+        "exAr": "فاتورتك أعلى الشهر ده بسبب باقة إضافية."
+      },
+      {
+        "en": "Your payment has been received.",
+        "ar": "دفعتك وصلت.",
+        "pos": "جملة",
+        "ex": "Your payment has been received. Thank you.",
+        "exAr": "دفعتك وصلت. شكرًا لك."
+      },
+      {
+        "en": "I can offer you a discount.",
+        "ar": "أقدر أعرض عليك خصم.",
+        "pos": "جملة",
+        "ex": "I can offer you a discount on the next bill.",
+        "exAr": "أقدر أعرض عليك خصم على الفاتورة الجاية."
+      },
+      {
+        "en": "That is against our policy.",
+        "ar": "ده ضد سياستنا.",
+        "pos": "جملة",
+        "ex": "I am sorry, that is against our policy.",
+        "exAr": "آسف، ده ضد سياستنا."
+      },
+      {
+        "en": "Let me talk to my supervisor.",
+        "ar": "خليني أكلم المشرف.",
+        "pos": "جملة",
+        "ex": "Let me talk to my supervisor and call you back.",
+        "exAr": "خليني أكلم المشرف وأكلمك تاني."
+      },
+      {
+        "en": "I would like to make a complaint.",
+        "ar": "عايز أقدم شكوى.",
+        "pos": "جملة",
+        "ex": "I would like to make a complaint about my service.",
+        "exAr": "عايز أقدم شكوى على الخدمة."
+      },
+      {
+        "en": "I have been waiting for days.",
+        "ar": "أنا مستني من أيام.",
+        "pos": "جملة",
+        "ex": "I have been waiting for days and nobody helped me.",
+        "exAr": "أنا مستني من أيام ومحدش ساعدني."
+      },
+      {
+        "en": "Can you confirm your phone number?",
+        "ar": "ممكن تأكد رقم تليفونك؟",
+        "pos": "جملة",
+        "ex": "Can you confirm your phone number for security?",
+        "exAr": "ممكن تأكد رقم تليفونك للأمان؟"
+      },
+      {
+        "en": "Your request has been completed.",
+        "ar": "طلبك اتنفذ.",
+        "pos": "جملة",
+        "ex": "Your request has been completed successfully.",
+        "exAr": "طلبك اتنفذ بنجاح."
+      },
+      {
+        "en": "We will send you a text message.",
+        "ar": "هنبعتلك رسالة نصية.",
+        "pos": "جملة",
+        "ex": "We will send you a text message with the details.",
+        "exAr": "هنبعتلك رسالة نصية فيها التفاصيل."
+      },
+      {
+        "en": "You will receive a survey after this call.",
+        "ar": "هتوصلك استبيان بعد المكالمة.",
+        "pos": "جملة",
+        "ex": "You will receive a short survey after this call.",
+        "exAr": "هتوصلك استبيان قصير بعد المكالمة."
+      }
+    ]
   }
 ];
