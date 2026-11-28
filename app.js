@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.2.0';
+  var APP_VERSION = '2.3.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2021,6 +2021,16 @@
 
   var placeRedoBtn = $('#placeRedo');
   if (placeRedoBtn) placeRedoBtn.addEventListener('click', startPlacement);
+
+  /* ---------------- offline indicator ---------------- */
+  function updateOnline() {
+    var chip = $('#offlineChip');
+    if (!chip) return;
+    chip.classList.toggle('hidden', navigator.onLine !== false);
+  }
+  window.addEventListener('online', function () { updateOnline(); toast('رجع النت'); });
+  window.addEventListener('offline', function () { updateOnline(); });
+  updateOnline();
 
   /* ---------------- boot ---------------- */
   function boot() {
