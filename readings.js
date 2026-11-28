@@ -136,11 +136,102 @@ window.HAFEZ_READINGS = [
    "بالليل أكلنا سمك في مكان صغير جنب المينا. صاحب المكان حكالنا حكايات عن البلد القديمة، وقعدنا لحد نص الليل.",
    "يوم السبت شربنا شاي في قهوة مشهورة واتفرجنا على الناس وهي ماشية. رجعنا البيت تعبانين بس مبسوطين، وابن عمي قال إنه هيجي تاني الصيف الجاي."
   ]
+ },
+ {
+  "id": "r7",
+  "level": "A2",
+  "titleAr": "في الصيدلية",
+  "titleEn": "At the Pharmacy",
+  "mins": 2,
+  "en": [
+   "My son had a headache and a high temperature, so I went to the pharmacy near our house.",
+   "The pharmacist asked me, \"How old is he? Does he have any other problem?\" I told her he is six years old.",
+   "She gave me a small bottle of medicine and said, \"Give him this every six hours after food.\"",
+   "\"Is it safe for children?\" I asked. She said, \"Yes, it is for children. But if he is not better in two days, see a doctor.\"",
+   "I paid sixty pounds and went home. My son took the medicine and slept for three hours.",
+   "In the evening his temperature was normal again, and he asked for some soup."
+  ],
+  "ar": [
+   "ابني كان عنده صداع وسخونية عالية، فرحت للصيدلية اللي جنب البيت.",
+   "الصيدلانية سألتني: «عنده كام سنة؟ عنده أي مشكلة تانية؟» قلت لها عنده ست سنين.",
+   "أدتني إزازة دوا صغيرة وقالت: «إديله ده كل ست ساعات بعد الأكل.»",
+   "سألتها: «ده أمان للأطفال؟» قالت: «أيوه، ده للأطفال. بس لو محسّنش في يومين، روح لدكتور.»",
+   "دفعت ستين جنيه ورجعت البيت. ابني خد الدوا ونام تلات ساعات.",
+   "بالليل حرارته رجعت طبيعية، وطلب شوربة."
+  ]
+ },
+ {
+  "id": "r8",
+  "level": "B1",
+  "titleAr": "شكوى على النت",
+  "titleEn": "A Complaint About the Internet",
+  "mins": 3,
+  "en": [
+   "On Tuesday evening the internet in our flat stopped working. I called the company and waited eight minutes before someone answered.",
+   "The agent asked for my account number and my address. Then she said, \"I can see a problem in your area. The engineers are working on it.\"",
+   "I told her, \"I work from home, and I have an important meeting in one hour. I need a solution now.\"",
+   "She offered me extra mobile data for three days, free of charge, so I could finish my meeting. I agreed.",
+   "She sent a message with the steps to activate the data. It worked in five minutes.",
+   "The internet came back the next morning. I was angry at the beginning, but the agent listened and helped, so I stayed with the company."
+  ],
+  "ar": [
+   "يوم التلات بالليل النت في الشقة وقف. اتصلت بالشركة واستنيت تمانية دقايق لحد ما حد رد.",
+   "الموظفة سألتني عن رقم الحساب والعنوان. بعدين قالت: «شايفة مشكلة في منطقتك. المهندسين بيشتغلوا عليها.»",
+   "قلت لها: «أنا بشتغل من البيت، وعندي اجتماع مهم بعد ساعة. محتاج حل دلوقتي.»",
+   "عرضت عليّا باقة نت موبايل زيادة تلات أيام ببلاش، عشان أقدر أخلص اجتماعي. وافقت.",
+   "بعتت رسالة بخطوات تشغيل الباقة. اشتغلت في خمس دقايق.",
+   "النت رجع تاني صباح اليوم اللي بعده. كنت متعصب في الأول، بس الموظفة سمعتني وساعدتني، ففضلت مع الشركة."
+  ]
+ },
+ {
+  "id": "r9",
+  "level": "B1",
+  "titleAr": "المحفظة المفقودة",
+  "titleEn": "The Lost Wallet",
+  "mins": 3,
+  "en": [
+   "Ahmed was walking to the bus stop when he saw a brown wallet on the ground. He picked it up and opened it.",
+   "Inside there was an identity card, a bank card and about three hundred pounds. The name on the card was Karim Hassan.",
+   "Ahmed looked around, but nobody was there. He thought for a minute and then decided to go to the police station near the market.",
+   "The officer wrote down the details and called the number on the identity card. Ten minutes later a young man arrived. He was running and very worried.",
+   "\"This is my wallet!\" he said. \"I lost it when I paid for a taxi. Thank you so much.\" He tried to give Ahmed fifty pounds, but Ahmed refused.",
+   "The officer smiled and said, \"Not everyone would do what you did.\" Ahmed went home late, but he felt good about his day."
+  ],
+  "ar": [
+   "أحمد كان ماشي على موقف الاتوبيس لما شاف محفظة بني على الأرض. شالها وفتحها.",
+   "كان جواها كارنيه وبطاقة بنك وحوالي تلاتمية جنيه. الاسم على الكارنيه كان كريم حسن.",
+   "أحمد بصّ حواليه، بس مفيش حد كان هناك. فكر دقيقة وبعدين قرر يروح قسم الشرطة اللي جنب السوق.",
+   "الظابط كتب التفاصيل واتصل بالرقم اللي على الكارنيه. بعد عشر دقايق وصل شاب. كان بيجري وقالقان جدًا.",
+   "«دي محفظتي!» قال. «أنا ضيعتها لما دفعت للأجرة. شكرًا جدًا ليك.» حاول يدّي أحمد خمسين جنيه، بس أحمد رفض.",
+   "الظابط ابتسم وقال: «مش كل الناس هتعمل اللي أنت عملته.» أحمد رجع البيت متأخر، بس حاسس إن يومه كان حلو."
+  ]
+ },
+ {
+  "id": "r10",
+  "level": "B1",
+  "titleAr": "الشغل من البيت",
+  "titleEn": "Working From Home",
+  "mins": 3,
+  "en": [
+   "Two years ago my company started a new system. We can work from home three days a week and go to the office only on Sunday and Wednesday.",
+   "At first I was happy, because I saved two hours of traffic every day. I woke up later and drank my coffee slowly.",
+   "But after a month I noticed a problem. I was working until midnight, because there was no clear end to the day.",
+   "I decided to make a plan. Now I start at nine in the morning, take a real break at one, and close my laptop at six.",
+   "I also bought a small table and a good chair, because working on the bed was bad for my back.",
+   "Working from home is easier now. I finish more work in less time, and I still see my team on Sunday, so I do not feel alone."
+  ],
+  "ar": [
+   "من سنتين شركتي بدأت نظام جديد. نقدر نشتغل من البيت تلات أيام في الأسبوع ونروح المكتب يوم الحد والأربع بس.",
+   "في الأول كنت مبسوط، لأني بوفر ساعتين زحمة كل يوم. كنت بصحى متأخر وأشرب قهوتي بالراحة.",
+   "بس بعد شهر لاحظت مشكلة. كنت بشتغل لحد نص الليل، لأن مفيش نهاية واضحة لليوم.",
+   "قررت أعمل خطة. دلوقتي ببدأ الساعة تسعة الصبح، باخد راحة حقيقية الساعة واحدة، وبقفل اللابتوب الساعة ستة.",
+   "كمان اشتريت ترابيزة صغيرة وكرسي كويس، لأن الشغل على السرير كان بيوجع ضهري.",
+   "الشغل من البيت بقى أسهل دلوقتي. بخلص شغل أكتر في وقت أقل، وبشوف فريقي يوم الحد، فمش حاسس إني لوحدي."
+  ]
  }
 ];
 
-window.HAFEZ_GLOSSARY = [
- {
+window.HAFEZ_GLOSSARY = {
   "the": "الـ",
   "a": "أداة تنكير (واحد)",
   "an": "أداة تنكير (واحد)",
@@ -301,5 +392,4 @@ window.HAFEZ_GLOSSARY = [
   "waited": "استنى",
   "start": "يبدأ",
   "stop": "يقف"
- }
-];
+ };

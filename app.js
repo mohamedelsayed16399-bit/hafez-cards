@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.4.0';
+  var APP_VERSION = '2.5.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -21,7 +21,7 @@
   function defaultState() {
     return {
       v: 1,
-      settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
+      settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, slowSpeech: false, theme: 'dark' },
       cards: {}, customDecks: [], days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
       games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 } },
       totals: { reviews: 0, correct: 0 },
@@ -240,7 +240,7 @@
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = S.settings.ttsRate || 0.9;
+      u.lang = 'en-US'; u.rate = (S.settings.slowSpeech ? 0.55 : (S.settings.ttsRate || 0.9));
       if (!voice) pickVoice();
       if (voice) u.voice = voice;
       window.speechSynthesis.speak(u);
@@ -489,7 +489,7 @@
     if (!d) return;
     var q = deckCtx.q.trim().toLowerCase();
     var rows = d.cards.filter(function (c) {
-      if (q && (c.en.toLowerCase().indexOf(q) < 0 && c.ar.indexOf(q) < 0)) return false;
+      if (q && (c.en.toLowerCase().indexOf(q) < 0 && normAr(c.ar).indexOf(normAr(q)) < 0)) return false;
       var st = statusOf(c.id);
       if (deckCtx.filter === 'all') return true;
       if (deckCtx.filter === 'learn') return st === 'learn';
@@ -1349,6 +1349,8 @@
     $('#setNew').value = s.newPerDay; $('#setNewVal').textContent = s.newPerDay;
     $('#setRev').value = s.reviewPerDay; $('#setRevVal').textContent = s.reviewPerDay;
     $('#setSound').checked = !!s.sound;
+    var slow = $('#setSlow');
+    if (slow) slow.checked = !!s.slowSpeech;
     $('#setTts').value = s.ttsRate; $('#setTtsVal').textContent = Number(s.ttsRate).toFixed(1) + '×';
     $$('#themeSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme') === s.theme); });
     $('#aboutBox').innerHTML =
@@ -1368,6 +1370,8 @@
     S.settings.ttsRate = +e.target.value; $('#setTtsVal').textContent = (+e.target.value).toFixed(1) + '×'; save();
   });
   $('#setTts').addEventListener('change', function () { speak('Good morning'); });
+  var setSlowEl = $('#setSlow');
+  if (setSlowEl) setSlowEl.addEventListener('change', function (e) { S.settings.slowSpeech = e.target.checked; save(); speak('Good morning'); });
   $$('#themeSeg button').forEach(function (b) {
     b.addEventListener('click', function () {
       S.settings.theme = b.getAttribute('data-theme'); save(); applyTheme(); renderSettings();
@@ -2040,6 +2044,18 @@
     toast('مراجعة سريعة — ' + ids.length + ' كلمة');
   }
 
+
+  function normAr(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .trim()
+      .toLowerCase();
+  }
   /* ---------------- global search ---------------- */
   var searchCtx = { q: '', deck: 'all', st: 'all' };
   function renderSearch() {
@@ -2064,7 +2080,7 @@
       var st = statusOf(c.id);
       if (searchCtx.st !== 'all' && st !== searchCtx.st) return false;
       if (!q) return true;
-      return c.en.toLowerCase().indexOf(q) >= 0 || c.ar.indexOf(searchCtx.q.trim()) >= 0 || c.ar.toLowerCase().indexOf(q) >= 0;
+      return c.en.toLowerCase().indexOf(q) >= 0 || normAr(c.ar).indexOf(normAr(searchCtx.q)) >= 0;
     });
     var total = rows.length;
     var shown = rows.slice(0, 120);
