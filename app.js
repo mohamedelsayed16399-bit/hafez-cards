@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.1.0';
+  var APP_VERSION = '2.2.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -280,6 +280,7 @@
     if (view !== 'quiz' && typeof Qz !== 'undefined' && Qz.timer) { clearInterval(Qz.timer); Qz.timer = null; Qz.locked = true; }
     if (view !== 'match' && typeof Mt !== 'undefined' && Mt.timer) { clearInterval(Mt.timer); Mt.timer = null; Mt.busy = true; }
     currentView = view;
+    if (!$('#modal').classList.contains('hidden')) closeModal();
     VIEWS.forEach(function (v) {
       var el = $('#view-' + v);
       if (el) el.classList.toggle('on', v === view);
@@ -358,7 +359,7 @@
     $('#dueMeta').textContent = due ? ('مستحق للمراجعة: ' + due)
       : (nextDue ? ('مفيش مستحق — أقرب مراجعة بعد ' + fmtIvl(nextDue - now())) : 'مفيش مستحق دلوقتي');
     $('#newMeta').textContent = 'جديدة متاحة: ' + Math.min(allow, news);
-    $('#qDue').textContent = due + ' كلمة';
+    $('#qDue').textContent = due ? (due + ' كلمة') : 'مفيش مستحق';
     var hour = new Date().getHours();
     $('#heroHi').textContent = hour < 12 ? 'صباح الخير' : hour < 18 ? 'نهارك سعيد' : 'مساء الخير';
     var sr = $('#startReview');
@@ -370,8 +371,7 @@
     var onb = $('#onboard');
     if (onb) onb.style.display = S.onboarded ? 'none' : '';
     renderWordOfDay();
-    renderPlan();
-    renderPlaceCta();
+    renderToday();
     renderDeckList();
     renderTip();
   }
@@ -389,10 +389,13 @@
       pct: deck.cards.length ? Math.round(mastered / deck.cards.length * 100) : 0,
       pctSeen: deck.cards.length ? Math.round(seen / deck.cards.length * 100) : 0 };
   }
+  var deckShowAll = false;
   function renderDeckList() {
     var wrap = $('#deckList');
     var html = '';
-    allDecks().forEach(function (d) {
+    var decks = allDecks();
+    var shown = (deckShowAll || decks.length <= 6) ? decks : decks.slice(0, 6);
+    shown.forEach(function (d) {
       var st = deckStats(d);
       html += '<button class="deck-item" data-deck="' + esc(d.id) + '" style="--c:' + esc(d.color || '#38E1B0') + '">' +
         '<div class="deck-ic">' + esc((d.title || 'ح').trim().charAt(0)) + '</div>' +
@@ -402,10 +405,15 @@
         '<div class="deck-prog"><i style="width:' + st.pctSeen + '%"></i></div></div>' +
         '<div class="deck-pct">' + st.pctSeen + '%</div></button>';
     });
+    if (!deckShowAll && decks.length > 6) {
+      html += '<button class="btn ghost wide show-all" id="deckShowAll">شوف كل الحزم (' + decks.length + ')</button>';
+    }
     wrap.innerHTML = html;
     $$('.deck-item', wrap).forEach(function (b) {
       b.addEventListener('click', function () { openDeck(b.getAttribute('data-deck')); });
     });
+    var sa = $('#deckShowAll');
+    if (sa) sa.onclick = function () { deckShowAll = true; renderDeckList(); };
   }
   var TIPS = [
     'المراجعة اليومية أهم من الكميات الكبيرة. 10 دقايق كل يوم أحسن من ساعتين مرة في الأسبوع.',
@@ -1826,25 +1834,46 @@
   });
 
 
-  /* ---------------- daily plan ---------------- */
-  function renderPlan() {
-    var box = $('#planCard');
+  /* ---------------- today card (plan + level + reading) ---------------- */
+  function renderToday() {
+    var box = $('#todayCard');
     if (!box) return;
     var due = dueList().length;
     var news = Math.min(newAllowance(), newList().length);
     var total = due + news;
-    if (!total) {
-      box.innerHTML = '<div class="pl-body"><b>خطة النهارده خلصت</b>' +
-        '<p>مفيش مراجعة مستحقة ولا كلمات جديدة متاحة. العب لعبة أو اقرأ نص قصير.</p></div>' +
-        '<button class="btn ghost" data-go="read">اقرأ نص</button>';
-      return;
+    var html = '';
+    if (total) {
+      var mins = Math.max(1, Math.round(total * 0.4));
+      html += '<div class="td-row"><span class="td-ic"><svg class="ic"><use href="#i-star"/></svg></span>' +
+        '<div class="td-body"><b>خطة النهارده</b><small>' + news + ' كلمة جديدة + ' + due + ' مراجعة ≈ ' + mins + ' دقيقة</small></div>' +
+        '<button class="btn primary td-btn" id="planStart">ابدأ</button></div>';
+    } else {
+      html += '<div class="td-row"><span class="td-ic done"><svg class="ic"><use href="#i-trophy"/></svg></span>' +
+        '<div class="td-body"><b>خطة النهارده خلصت</b><small>مفيش حاجة مستحقة — العب لعبة أو اقرأ نص</small></div></div>';
     }
-    var mins = Math.max(1, Math.round(total * 0.4));
-    box.innerHTML = '<div class="pl-body"><b>خطة النهارده</b>' +
-      '<p>' + news + ' كلمة جديدة + ' + due + ' مراجعة ≈ ' + mins + ' دقيقة</p></div>' +
-      '<button class="btn primary" id="planStart">ابدأ</button>';
-    var b = $('#planStart');
-    if (b) b.onclick = function () { startSession(null, {}); };
+    var p = S.placement;
+    if (p) {
+      html += '<div class="td-row"><span class="td-ic"><svg class="ic"><use href="#i-target"/></svg></span>' +
+        '<div class="td-body"><b>مستواك: ' + esc(p.level) + '</b><small>اختبار المستوى ' + p.score + '/' + p.total +
+        (p.deckTitle ? ' · ابدأ من «' + esc(p.deckTitle) + '»' : '') + '</small></div>' +
+        (p.deckId ? '<button class="btn ghost td-btn" data-deck-open="' + esc(p.deckId) + '">ابدأ</button>' : '') + '</div>';
+    } else {
+      html += '<div class="td-row"><span class="td-ic"><svg class="ic"><use href="#i-target"/></svg></span>' +
+        '<div class="td-body"><b>اعرف مستواك</b><small>20 سؤال يرشّح لك الحزمة اللي تبدأ منها</small></div>' +
+        '<button class="btn ghost td-btn" id="placeStart">اختبار</button></div>';
+    }
+    html += '<div class="td-row"><span class="td-ic"><svg class="ic"><use href="#i-book"/></svg></span>' +
+      '<div class="td-body"><b>اقرأ نص قصير</b><small>6 نصوص إنجليزي — اضغط أي كلمة تشوف معناها</small></div>' +
+      '<button class="btn ghost td-btn" data-go="read">اقرأ</button></div>';
+    box.innerHTML = html;
+    var ps = $('#planStart');
+    if (ps) ps.onclick = function () { startSession(null, {}); };
+    var st = $('#placeStart');
+    if (st) st.onclick = startPlacement;
+    var od = $('[data-deck-open]', box);
+    if (od) od.onclick = function () { openDeck(od.getAttribute('data-deck-open')); };
+    var rd2 = $('[data-go="read"]', box);
+    if (rd2) rd2.onclick = function () { show('read'); renderRead(); };
   }
 
   /* ---------------- sentence builder ---------------- */
