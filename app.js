@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.1.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -607,7 +607,13 @@
     show('done', { keepSession: true, render: false });
     $('#doneEmoji').innerHTML = '<svg class="ic"><use href="#i-' + (acc >= 85 ? 'trophy' : acc >= 60 ? 'star' : 'flame') + '"/></svg>';
     $('#doneTitle').textContent = acc >= 85 ? 'أداء ممتاز' : acc >= 60 ? 'خلصت الجلسة' : 'كمّل، لسه بتتعلم';
-    $('#doneSub').textContent = 'راجعت ' + Sess.done + ' بطاقة في ' + mins + ' دقيقة.';
+    var nextDue = null, t0 = now();
+    Object.keys(S.cards).forEach(function (id) {
+      var pr = S.cards[id];
+      if (pr && pr.due > t0 && (nextDue === null || pr.due < nextDue)) nextDue = pr.due;
+    });
+    $('#doneSub').textContent = 'راجعت ' + Sess.done + ' بطاقة في ' + mins + ' دقيقة.' +
+      (nextDue ? ' أقرب مراجعة بعد ' + fmtIvl(nextDue - t0) + '.' : '');
     $('#doneStats').innerHTML =
       '<div class="dstat2"><b>' + Sess.done + '</b><small>بطاقة</small></div>' +
       '<div class="dstat2"><b>' + acc + '%</b><small>إجابات صح</small></div>' +
