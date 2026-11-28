@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '1.5.0';
+  var APP_VERSION = '1.6.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -313,6 +313,7 @@
       else if (dest === 'type') startTyping();
       else if (dest === 'review') startSession(null, {});
       else if (dest === 'weak') startWeak();
+      else if (dest === 'daily') startDaily();
       else show(dest);
       return;
     }
@@ -705,6 +706,8 @@
     var wl = weakList().length;
     var wc = $('#weakCount');
     if (wc) wc.textContent = wl ? (wl + ' كلمة') : 'مفيش';
+    var ds = $('#dailyStatus');
+    if (ds) ds.textContent = dailyDone() ? ('خلصت ' + S.daily.right + '/10') : '10 أسئلة';
     $('#quizBest').textContent = 'أفضل: ' + S.games.quiz.best;
     $('#matchBest').textContent = 'أفضل: ' + S.games.match.best;
     $('#typeBest').textContent = 'أفضل: ' + S.games.type.best;
@@ -712,8 +715,34 @@
 
   /* ---- quiz ---- */
   var Qz = { items: [], i: 0, score: 0, combo: 1, left: 0, timer: null, locked: false, right: 0 };
-  function buildQuestions(n) {
-    var pool = shuffle(gamePool()).slice(0, Math.max(n * 2, n));
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function seededRng(seed) {
+    return function () {
+      seed = (seed + 0x6D2B79F5) >>> 0;
+      var t = seed;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function dailyCards() {
+    var rand = seededRng(hashSeed('hafez-daily-' + dayKey()));
+    var all = allCards();
+    var seen = all.filter(function (c) { var p = S.cards[c.id]; return p && p.reps; });
+    var base = seen.length >= 20 ? seen.slice() : all.slice();
+    for (var i = base.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var t = base[i]; base[i] = base[j]; base[j] = t;
+    }
+    return base.slice(0, 10);
+  }
+  function dailyDone() { return S.daily && S.daily.day === dayKey(); }
+  function buildQuestions(n, poolOverride) {
+    var pool = poolOverride ? poolOverride.slice() : shuffle(gamePool()).slice(0, Math.max(n * 2, n));
     var qs = [];
     for (var i = 0; i < pool.length && qs.length < n; i++) {
       var c = pool[i];
@@ -733,6 +762,14 @@
       qs.push({ card: c, dir: dir, prompt: dir === 'en2ar' ? c.en : c.ar, answer: correct, options: shuffle(opts) });
     }
     return qs;
+  }
+  function startDaily() {
+    if (dailyDone()) { toast('خلصت تحدي النهارده — نتيجتك ' + S.daily.right + '/10. شوفك بكرة'); return; }
+    var qs = buildQuestions(10, dailyCards());
+    if (!qs.length) { toast('محتاج كلمات أكتر الأول'); return; }
+    Qz = { items: qs, i: 0, score: 0, combo: 1, left: 12, timer: null, locked: false, right: 0, daily: true };
+    show('quiz', { keepSession: true, render: false });
+    renderQuizQuestion();
   }
   function startQuiz() {
     var qs = buildQuestions(10);
@@ -814,9 +851,10 @@
     S.games.quiz.plays = (S.games.quiz.plays || 0) + 1;
     var rec = touchDay(); rec.g = (rec.g || 0) + 1;
     addXp(20 + Qz.right * 6);
+    if (Qz.daily) { S.daily = { day: dayKey(), score: Qz.score, right: Qz.right }; addXp(40); }
     save();
     show('quiz', { keepSession: true, render: false });
-    $('#quizDir').textContent = 'نتيجة الاختبار';
+    $('#quizDir').textContent = Qz.daily ? 'نتيجة تحدي اليوم' : 'نتيجة الاختبار';
     $('#quizPrompt').textContent = Qz.score + ' نقطة';
     $('#quizPrompt').className = 'q-prompt';
     $('#quizOptions').innerHTML = '';
