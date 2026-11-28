@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '1.1.0';
+  var APP_VERSION = '1.2.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -196,7 +196,12 @@
     while (xp >= acc + need && lvl < 99) { acc += need; lvl++; need = Math.round(need * 1.28); }
     return { lvl: lvl, cur: xp - acc, need: need, pct: Math.round((xp - acc) / need * 100) };
   }
-  function addXp(n) { S.xp += n; }
+  function addXp(n) {
+    var before = levelInfo().lvl;
+    S.xp += n;
+    var after = levelInfo().lvl;
+    if (after > before && after > 1) setTimeout(function () { toast('وصلت للمستوى ' + after); }, 500);
+  }
   function retention() {
     var t = S.totals;
     if (!t.reviews) return 0;
@@ -418,6 +423,11 @@
       '<div class="dstat"><b>' + st.mastered + '</b><small>متقن</small></div>';
     $('#deckReviewBtn').textContent = 'راجع المستحق (' + st.due + ')';
     $('#deckNewBtn').textContent = 'تعلّم جديد (' + Math.min(st.new, newAllowance()) + ')';
+    $('#deckReviewBtn').disabled = st.due === 0;
+    $('#deckReviewBtn').style.opacity = st.due === 0 ? '.45' : '1';
+    var canNew = Math.min(st.new, newAllowance()) > 0;
+    $('#deckNewBtn').disabled = !canNew;
+    $('#deckNewBtn').style.opacity = canNew ? '1' : '.45';
     $('#deckSearch').value = deckCtx.q;
     $$('#deckFilters .chip').forEach(function (c) {
       c.classList.toggle('on', c.getAttribute('data-filter') === deckCtx.filter);
@@ -709,6 +719,9 @@
     $('#quizScore').textContent = Qz.score;
     $('#quizCombo').textContent = '×' + Qz.combo;
     $('#quizDir').textContent = q.dir === 'en2ar' ? 'اختر المعنى بالعربي' : 'اختر الكلمة الإنجليزية';
+    var qp = $('#quizPrompt');
+    qp.style.cursor = q.dir === 'en2ar' ? 'pointer' : '';
+    qp.title = q.dir === 'en2ar' ? 'اضغط للسماع' : '';
     $('#quizPrompt').textContent = q.prompt;
     $('#quizPrompt').className = 'q-prompt' + (q.dir === 'ar2en' ? ' ar' : '');
     $('#quizFoot').innerHTML = '';
@@ -719,6 +732,7 @@
     $$('#quizOptions .opt').forEach(function (b) {
       b.addEventListener('click', function () { answerQuiz(b.getAttribute('data-opt'), b); });
     });
+    $('#quizPrompt').onclick = function () { if (q.dir === 'en2ar') speak(q.prompt); };
     var bar = $('#quizTimer');
     bar.parentNode.style.display = '';
     Qz.left = 12;
@@ -905,6 +919,7 @@
       $('#typeScore').textContent = Ty.score;
       sndGood();
       $('#typeFoot').innerHTML = '<b style="color:var(--accent)">صح ✔</b> — ' + esc(Ty.card.en);
+      speak(Ty.card.en);
       $('#typeInput').disabled = true;
       $('#typeCheck').disabled = true;
       setTimeout(function () { Ty.i++; renderTypeQuestion(); }, 700);
