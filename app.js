@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '1.8.0';
+  var APP_VERSION = '1.9.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -272,7 +272,7 @@
   $('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
 
   var currentView = 'home';
-  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'stats', 'settings'];
+  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'stats', 'settings'];
   function show(view, opts) {
     opts = opts || {};
     if (VIEWS.indexOf(view) < 0) view = 'home';
@@ -284,7 +284,7 @@
       var el = $('#view-' + v);
       if (el) el.classList.toggle('on', v === view);
     });
-    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', stats: 'stats', settings: 'settings' };
+    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', stats: 'stats', settings: 'settings' };
     $$('#bottomNav button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-nav') === navMap[view]);
     });
@@ -299,6 +299,7 @@
     else if (view === 'deck') renderDeck();
     else if (view === 'games') renderGames();
     else if (view === 'stats') renderStats();
+    else if (view === 'read') renderRead();
     else if (view === 'settings') renderSettings();
   }
 
@@ -316,6 +317,7 @@
       else if (dest === 'daily') startDaily();
       else if (dest === 'listen') startListen();
       else if (dest === 'place') startPlacement();
+      else if (dest === 'read') { show('read'); renderRead(); }
       else show(dest);
       return;
     }
@@ -575,6 +577,11 @@
     $('#fcExAr').textContent = c.exAr || '';
     $('#fcPos').textContent = c.pos || '';
     $('#fcEx').style.display = c.ex ? '' : 'none';
+    var exS = $('#fcExSpeak');
+    if (exS) {
+      exS.style.display = c.ex ? '' : 'none';
+      exS.onclick = function (e) { e.stopPropagation(); if (c.ex) speak(c.ex); };
+    }
     $('#fcExAr').style.display = c.exAr ? '' : 'none';
     $('#fcPos').style.display = c.pos ? '' : 'none';
     var st = statusOf(c.id);
@@ -1712,6 +1719,106 @@
       if (s) s.onclick = startPlacement;
     }
   }
+
+
+  /* ---------------- reading ---------------- */
+  var READINGS = window.HAFEZ_READINGS || [];
+  var GLOSS = window.HAFEZ_GLOSSARY || {};
+  function readDone(id) { return !!(S.reading && S.reading[id]); }
+  function renderRead() {
+    var box = $('#readList');
+    if (!box) return;
+    $('#readBody').classList.add('hidden');
+    box.classList.remove('hidden');
+    $('#readHead').textContent = 'اقرأ';
+    $('#readSub').textContent = 'نصوص قصيرة — اضغط على أي كلمة تشوف معناها.';
+    box.innerHTML = READINGS.map(function (r) {
+      return '<button class="read-item" data-read="' + esc(r.id) + '">' +
+        '<span class="ri-lvl">' + esc(r.level) + '</span>' +
+        '<span class="ri-body"><b>' + esc(r.titleAr) + '</b><small dir="ltr">' + esc(r.titleEn) + ' · ' + r.mins + ' دقيقة</small></span>' +
+        (readDone(r.id) ? '<span class="ri-done">✓</span>' : '') + '</button>';
+    }).join('');
+    $$('#readList .read-item').forEach(function (b) {
+      b.onclick = function () { openReading(b.getAttribute('data-read')); };
+    });
+    hideWordPop();
+  }
+  function dictLookup(w) {
+    var k = String(w || '').toLowerCase().replace(/[^a-z']/g, '');
+    if (!k) return null;
+    var ci = cardIndex();
+    var ids = Object.keys(ci);
+    for (var i = 0; i < ids.length; i++) {
+      if (ci[ids[i]].en.toLowerCase() === k) return ci[ids[i]].ar;
+    }
+    return GLOSS[k] || null;
+  }
+  function hideWordPop() {
+    var el = $('#wordPop');
+    if (el) el.classList.add('hidden');
+  }
+  function showWordPop(word, meaning) {
+    var el = $('#wordPop');
+    if (!el) return;
+    el.innerHTML = '<b dir="ltr">' + esc(word) + '</b><span>' + (meaning ? esc(meaning) : 'مش في القاموس') + '</span>' +
+      '<button class="w-speak" id="wpSpeak" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>';
+    el.classList.remove('hidden');
+    var sp = $('#wpSpeak');
+    if (sp) sp.onclick = function (e) { e.stopPropagation(); speak(word); };
+  }
+  function openReading(id) {
+    var r = null;
+    READINGS.forEach(function (x) { if (x.id === id) r = x; });
+    if (!r) return;
+    $('#readList').classList.add('hidden');
+    $('#readBody').classList.remove('hidden');
+    $('#readHead').textContent = r.titleAr;
+    $('#readSub').textContent = r.titleEn + ' · ' + r.mins + ' دقيقة';
+    $('#readLvl').textContent = r.level;
+    $('#readMins').textContent = r.mins + ' دقيقة قراءة';
+    $('#readTitle').textContent = r.titleEn;
+    $('#readText').innerHTML = r.en.map(function (p) {
+      return '<p>' + p.split(/(\s+)/).map(function (tok) {
+        if (!tok.trim()) return tok;
+        var clean = tok.replace(/[^A-Za-z']/g, '');
+        if (!clean) return esc(tok);
+        return '<span class="w" data-w="' + esc(clean) + '">' + esc(tok) + '</span>';
+      }).join('') + '</p>';
+    }).join('');
+    $('#readAr').innerHTML = r.ar.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    $('#readAr').classList.add('hidden');
+    $('#readTrBtn').textContent = 'اعرض الترجمة العربية';
+    $$('#readText .w').forEach(function (w) {
+      w.onclick = function (e) {
+        e.stopPropagation();
+        $$('#readText .w.on').forEach(function (x) { x.classList.remove('on'); });
+        w.classList.add('on');
+        var word = w.getAttribute('data-w');
+        showWordPop(word, dictLookup(word));
+      };
+    });
+    $('#readSpeak').onclick = function (e) { e.stopPropagation(); speak(r.en.join(' ')); };
+    $('#readTrBtn').onclick = function () {
+      var ar = $('#readAr');
+      var show = ar.classList.contains('hidden');
+      ar.classList.toggle('hidden', !show);
+      $('#readTrBtn').textContent = show ? 'اخفِ الترجمة' : 'اعرض الترجمة العربية';
+    };
+    $('#readDone').onclick = function () {
+      if (!S.reading) S.reading = {};
+      var first = !S.reading[r.id];
+      S.reading[r.id] = dayKey();
+      if (first) addXp(25);
+      save(); renderTop();
+      toast(first ? 'قرأت نص جديد — +25 نقطة' : 'تمام، النص ده قريته قبل كده');
+      renderRead();
+    };
+    hideWordPop();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#wordPop') && !e.target.closest('#readText')) hideWordPop();
+  });
 
   var placeRedoBtn = $('#placeRedo');
   if (placeRedoBtn) placeRedoBtn.addEventListener('click', startPlacement);
