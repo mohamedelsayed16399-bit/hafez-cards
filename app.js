@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.5.0';
+  var APP_VERSION = '2.6.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -21,7 +21,7 @@
   function defaultState() {
     return {
       v: 1,
-      settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, slowSpeech: false, theme: 'dark' },
+      settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
       cards: {}, customDecks: [], days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
       games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 } },
       totals: { reviews: 0, correct: 0 },
@@ -38,6 +38,9 @@
       s.settings = Object.assign(d.settings, (p && p.settings) || {});
       s.games = Object.assign(d.games, (p && p.games) || {});
       s.totals = Object.assign(d.totals, (p && p.totals) || {});
+      // v2.6: the old slow-speech switch is now just a preset on the speed slider
+      if (s.settings.slowSpeech) { s.settings.ttsRate = 0.5; }
+      delete s.settings.slowSpeech;
       return s;
     } catch (e) { return defaultState(); }
   }
@@ -240,7 +243,7 @@
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = (S.settings.slowSpeech ? 0.55 : (S.settings.ttsRate || 0.9));
+      u.lang = 'en-US'; u.rate = (S.settings.ttsRate || 0.9);
       if (!voice) pickVoice();
       if (voice) u.voice = voice;
       window.speechSynthesis.speak(u);
@@ -1350,8 +1353,10 @@
     $('#setRev').value = s.reviewPerDay; $('#setRevVal').textContent = s.reviewPerDay;
     $('#setSound').checked = !!s.sound;
     var slow = $('#setSlow');
-    if (slow) slow.checked = !!s.slowSpeech;
+    if (slow) slow.checked = Number(s.ttsRate) <= 0.55;
     $('#setTts').value = s.ttsRate; $('#setTtsVal').textContent = Number(s.ttsRate).toFixed(1) + '×';
+    var hint = $('#setTtsHint');
+    if (hint) hint.textContent = Number(s.ttsRate) <= 0.55 ? 'ده المستوى البطيء للمبتدئين' : 'كل ما زوّدت، النطق يبقى أسرع';
     $$('#themeSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme') === s.theme); });
     $('#aboutBox').innerHTML =
       'حافظ — الإصدار ' + APP_VERSION + '<br>' +
@@ -1367,11 +1372,19 @@
   });
   $('#setSound').addEventListener('change', function (e) { S.settings.sound = e.target.checked; save(); if (e.target.checked) sndTap(); });
   $('#setTts').addEventListener('input', function (e) {
-    S.settings.ttsRate = +e.target.value; $('#setTtsVal').textContent = (+e.target.value).toFixed(1) + '×'; save();
+    S.settings.ttsRate = +e.target.value;
+    $('#setTtsVal').textContent = (+e.target.value).toFixed(1) + '×';
+    var slow = $('#setSlow'); if (slow) slow.checked = (+e.target.value) <= 0.55;
+    var hint = $('#setTtsHint');
+    if (hint) hint.textContent = (+e.target.value) <= 0.55 ? 'ده المستوى البطيء للمبتدئين' : 'كل ما زوّدت، النطق يبقى أسرع';
+    save();
   });
   $('#setTts').addEventListener('change', function () { speak('Good morning'); });
   var setSlowEl = $('#setSlow');
-  if (setSlowEl) setSlowEl.addEventListener('change', function (e) { S.settings.slowSpeech = e.target.checked; save(); speak('Good morning'); });
+  if (setSlowEl) setSlowEl.addEventListener('change', function (e) {
+    S.settings.ttsRate = e.target.checked ? 0.5 : 0.9;
+    save(); renderSettings(); speak('Good morning');
+  });
   $$('#themeSeg button').forEach(function (b) {
     b.addEventListener('click', function () {
       S.settings.theme = b.getAttribute('data-theme'); save(); applyTheme(); renderSettings();

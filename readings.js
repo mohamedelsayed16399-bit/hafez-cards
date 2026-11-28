@@ -228,7 +228,60 @@ window.HAFEZ_READINGS = [
    "كمان اشتريت ترابيزة صغيرة وكرسي كويس، لأن الشغل على السرير كان بيوجع ضهري.",
    "الشغل من البيت بقى أسهل دلوقتي. بخلص شغل أكتر في وقت أقل، وبشوف فريقي يوم الحد، فمش حاسس إني لوحدي."
   ]
+ },
+ {
+  "id": "r11",
+  "level": "B1",
+  "titleAr": "مكالمة مع عميل غاضب",
+  "titleEn": "A Call with an Angry Customer",
+  "mins": 3,
+  "en": [
+   "The phone rang at half past two. The screen showed that the customer had called four times today, so I took a deep breath before I answered.",
+   "\"I have been waiting for three days!\" the man shouted. \"Nobody fixed my line and nobody called me back.\"",
+   "I did not argue with him. I said, \"I am sorry about that, sir. I can see the problem now, and I will stay on the line until it is fixed.\"",
+   "He was still angry, but he stopped shouting. I asked him a few simple questions and wrote everything on the screen.",
+   "The line was cut outside his building. I sent a technician and told the customer he would arrive before six.",
+   "\"Will he really come this time?\" the man asked. I gave him the ticket number and my name.",
+   "At five o'clock the technician called me and said the line was working again. I called the customer back to check.",
+   "\"It works,\" he said. \"Thank you for calling me. The last person did not.\" That sentence stayed with me all day."
+  ],
+  "ar": [
+   "التليفون رن الساعة تلاتة ونص. الشاشة كانت بتقول إن العميل اتصل أربع مرات النهارده، فأخدت نفس عميق قبل ما أرد.",
+   "«أنا مستني تلات أيام!» الراجل كان بيزعق. «محدش صلّح خطي ومحدش كلّمني تاني.»",
+   "أنا ما اتخانقتش معاه. قلت: «أنا آسف على ده يا فندم. أنا شايف المشكلة دلوقتي، وهفضل معاك على الخط لحد ما تتحل.»",
+   "كان لسه متعصب، بس بطّل يزعق. سألته كام سؤال بسيط وكتبت كل حاجة على الشاشة.",
+   "الخط كان مقطوع بره العمارة بتاعته. بعت فني وقولت للعميل إنه هيوصل قبل ستة.",
+   "«هو فعلاً هيجي المرة دي؟» الراجل سأل. إديته رقم التذكرة واسمي.",
+   "الساعة خمسة الفني كلمني وقال إن الخط رجع يشتغل. أنا كلمت العميل تاني أتأكد.",
+   "«شغال»، قال. «شكرًا إنك كلمتني. اللي قبلك ما عملش كده.» الجملة دي فضلت في دماغي اليوم كله."
+  ]
+ },
+ {
+  "id": "r12",
+  "level": "A2",
+  "titleAr": "في المواصلات",
+  "titleEn": "On the Way to Work",
+  "mins": 2,
+  "en": [
+   "Every morning I take the bus to work. The stop is five minutes from my house, near the bakery.",
+   "The bus is usually full at eight o'clock. Sometimes I have to stand for twenty minutes.",
+   "Today a woman with a small child got on the bus. I gave her my seat and she said, \"Thank you, that is very kind.\"",
+   "The child looked out of the window and counted the cars. He counted to twelve and then started again.",
+   "At the bridge the traffic stopped. The driver said, \"There is an accident in front of us. We will wait ten minutes.\"",
+   "Some people were angry, but most of them looked at their phones. I listened to a short English lesson in my headphones.",
+   "I arrived at work five minutes late. My manager only said, \"Sit down and start. The bus is always late.\""
+  ],
+  "ar": [
+   "كل صباح بركب الأتوبيس للشغل. الموقف على خمس دقايق من بيتي، جنب الفرن.",
+   "الأتوبيس عادةً بيكون مليان الساعة تمانية. ساعات بلاقي نفسي واقف عشرين دقيقة.",
+   "النهارده ست معاها طفل صغير ركبت. أنا قعدتها في مكاني وقالت: «شكرًا، ده لطف كبير.»",
+   "الطفل كان بيبص من الشباك ويعدّ العربيات. عدّ لحد اتناشر وبعدين بدأ من الأول.",
+   "عند الكوبري المرور وقف. السواق قال: «في حادثة قدامنا. هنستنى عشر دقايق.»",
+   "ناس اتضايقت، بس أغلبهم بصّوا على موبايلاتهم. أنا سمعت درس إنجليزي قصير في السماعات.",
+   "وصلت الشغل متأخر خمس دقايق. المدير قال بس: «اقعد وابدأ. الأتوبيس دايمًا متأخر.»"
+  ]
  }
+
 ];
 
 window.HAFEZ_GLOSSARY = {
@@ -391,5 +444,36 @@ window.HAFEZ_GLOSSARY = {
   "wait": "يستنى",
   "waited": "استنى",
   "start": "يبدأ",
-  "stop": "يقف"
- };
+  "stop": "يقف",
+  "shout": "يزعق",
+  "shouted": "زعق",
+  "angry": "متعصب",
+  "customer": "عميل",
+  "line": "خط",
+  "fixed": "صلّح",
+  "fix": "يصلح",
+  "technician": "فني",
+  "ticket": "تذكرة",
+  "deep breath": "نفس عميق",
+  "argue": "يتخانق",
+  "check": "يتأكد",
+  "seat": "مقعد/مكان",
+  "bus": "أتوبيس",
+  "stop": "موقف",
+  "traffic": "مرور",
+  "accident": "حادثة",
+  "driver": "سواق",
+  "bridge": "كوبري",
+  "headphones": "سماعات",
+  "late": "متأخر",
+  "early": "مبكر",
+  "arrive": "يوصل",
+  "arrived": "وصل",
+  "usually": "عادةً",
+  "sometimes": "ساعات",
+  "manager": "مدير",
+  "kind": "لطيف",
+  "count": "يعدّ",
+  "counted": "عدّ",
+  "wait": "يستنى"
+};
