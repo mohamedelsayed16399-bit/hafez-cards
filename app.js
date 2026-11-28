@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.0.0';
+  var APP_VERSION = '2.1.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -272,7 +272,7 @@
   $('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
 
   var currentView = 'home';
-  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'build', 'stats', 'settings'];
+  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'build', 'tips', 'stats', 'settings'];
   function show(view, opts) {
     opts = opts || {};
     if (VIEWS.indexOf(view) < 0) view = 'home';
@@ -284,7 +284,7 @@
       var el = $('#view-' + v);
       if (el) el.classList.toggle('on', v === view);
     });
-    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', build: 'games', stats: 'stats', settings: 'settings' };
+    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', build: 'games', tips: 'settings', stats: 'stats', settings: 'settings' };
     $$('#bottomNav button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-nav') === navMap[view]);
     });
@@ -300,6 +300,7 @@
     else if (view === 'games') renderGames();
     else if (view === 'stats') renderStats();
     else if (view === 'read') renderRead();
+    else if (view === 'tips') renderTips();
     else if (view === 'settings') renderSettings();
   }
 
@@ -1954,6 +1955,40 @@
     Bd.i++;
     setTimeout(renderBuildQ, 1400);
   };
+
+
+  /* ---------------- tips ---------------- */
+  var TIPS_LIST = [
+    { t: 'الفعل بعد he / she / it بياخد s', b: 'في المضارع البسيط، لو الفاعل هو أو هي أو شيء مفرد، ضيف s للفعل. مع I / you / we / they الفعل بيفضل زي ما هو.',
+      ex: 'She works in a call center.', exAr: 'هي بتشتغل في كول سنتر.' },
+    { t: 'الحدث دلوقتي: am / is / are + الفعل + ing', b: 'لو بتتكلم عن حاجة بتحصل في اللحظة دي، استخدم المضارع المستمر مش المضارع البسيط.',
+      ex: 'I am waiting for the bus.', exAr: 'أنا مستني الاتوبيس دلوقتي.' },
+    { t: 'الماضي: الفعل + ed أو التصريف التاني', b: 'الأفعال المنتظمة بتاخد ed، وغير المنتظمة ليها شكل تاني لازم يتحفظ (go ← went، buy ← bought).',
+      ex: 'I called him yesterday.', exAr: 'كلمته امبارح.' },
+    { t: 'a / an / the', b: 'a أو an لأي حاجة بتذكرها أول مرة (an قبل صوت متحرك)، و the للحاجة المعروفة أو اللي اتكلمت عنها قبل كده.',
+      ex: 'I ate an apple. The apple was sweet.', exAr: 'أكلت تفاحة. التفاحة كانت حلوة.' },
+    { t: 'at / on / in للوقت', b: 'at للساعة، on لليوم، in للشهر أو السنة.',
+      ex: 'The meeting is at nine on Monday.', exAr: 'الاجتماع الساعة تسعة يوم الاتنين.' },
+    { t: 'السؤال بـ Do / Does', b: 'في المضارع البسيط السؤال بيبدأ بـ Do مع I/you/we/they و Does مع he/she/it، والفعل بيرجع لأصله.',
+      ex: 'Does he work here?', exAr: 'هو بيشتغل هنا؟' },
+    { t: 'some / any', b: 'some في الجملة العادية والإيجابية، any في النفي والسؤال.',
+      ex: 'I need some water. I don\'t have any money.', exAr: 'محتاج شوية مية. معنديش فلوس.' },
+    { t: 'المقارنة: big → bigger → the biggest', b: 'للصفات القصيرة ضيف er وبعدها the + est. للصفات الطويلة استخدم more و the most.',
+      ex: 'This room is bigger than mine.', exAr: 'الأوضة دي أكبر من أوضتي.' }
+  ];
+  function renderTips() {
+    var box = $('#tipsList');
+    if (!box) return;
+    box.innerHTML = TIPS_LIST.map(function (x, i) {
+      return '<div class="tip-item"><h3>' + (i + 1) + '. ' + esc(x.t) + '</h3>' +
+        '<p>' + esc(x.b) + '</p>' +
+        '<div class="tip-ex"><div style="flex:1"><b>' + esc(x.ex) + '</b><small>' + esc(x.exAr) + '</small></div>' +
+        '<button class="w-speak tip-speak" data-ex="' + i + '" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button></div></div>';
+    }).join('');
+    $$('#tipsList .tip-speak').forEach(function (b) {
+      b.onclick = function () { speak(TIPS_LIST[+b.getAttribute('data-ex')].ex); };
+    });
+  }
 
   var placeRedoBtn = $('#placeRedo');
   if (placeRedoBtn) placeRedoBtn.addEventListener('click', startPlacement);

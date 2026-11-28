@@ -424,5 +424,583 @@ window.HAFEZ_DECKS = [
       { en: "Never mind", ar: "ولا يهمك", pos: "عبارة" },
       { en: "Speak slowly, please", ar: "اتكلم بالراحة لو سمحت", pos: "عبارة" }
     ]
+  },
+  {
+    id: "support",
+    title: "خدمة العملاء",
+    subtitle: "مصطلحات الكول سنتر والشكاوى",
+    icon: "☎️",
+    color: "#5B9DFF",
+    cards: [
+      {
+            "en": "caller",
+            "ar": "المتصل",
+            "pos": "اسم",
+            "ex": "The caller is waiting on line two.",
+            "exAr": "المتصل مستني على الخط التاني."
+      },
+      {
+            "en": "hold on",
+            "ar": "استنى لحظة",
+            "pos": "عبارة",
+            "ex": "Could you hold on for a moment, please?",
+            "exAr": "ممكن تستنى لحظة لو سمحت؟"
+      },
+      {
+            "en": "line",
+            "ar": "خط",
+            "pos": "اسم",
+            "ex": "The line is very bad today.",
+            "exAr": "الخط وحش جداً النهارده."
+      },
+      {
+            "en": "transfer",
+            "ar": "يحوّل",
+            "pos": "فعل",
+            "ex": "I will transfer you to my manager.",
+            "exAr": "هحوّلك للمدير."
+      },
+      {
+            "en": "department",
+            "ar": "قسم",
+            "pos": "اسم",
+            "ex": "That department is closed now.",
+            "exAr": "القسم ده مقفول دلوقتي."
+      },
+      {
+            "en": "reference number",
+            "ar": "رقم مرجعي",
+            "pos": "عبارة",
+            "ex": "Please give me your reference number.",
+            "exAr": "لو سمحت اديني الرقم المرجعي."
+      },
+      {
+            "en": "complaint",
+            "ar": "شكوى",
+            "pos": "اسم",
+            "ex": "I want to make a complaint about the service.",
+            "exAr": "عايز أقدم شكوى عن الخدمة."
+      },
+      {
+            "en": "apologize",
+            "ar": "يعتذر",
+            "pos": "فعل",
+            "ex": "I apologize for the delay.",
+            "exAr": "أنا بعتذر عن التأخير."
+      },
+      {
+            "en": "solve",
+            "ar": "يحل",
+            "pos": "فعل",
+            "ex": "We will solve the problem today.",
+            "exAr": "هنحل المشكلة النهارده."
+      },
+      {
+            "en": "explain",
+            "ar": "يشرح",
+            "pos": "فعل",
+            "ex": "Let me explain the steps to you.",
+            "exAr": "خليني أشرحلك الخطوات."
+      },
+      {
+            "en": "confirm",
+            "ar": "يؤكد",
+            "pos": "فعل",
+            "ex": "Can you confirm your address?",
+            "exAr": "ممكن تأكد عنوانك؟"
+      },
+      {
+            "en": "available",
+            "ar": "متاح",
+            "pos": "صفة",
+            "ex": "The service is available in your area.",
+            "exAr": "الخدمة متاحة في منطقتك."
+      },
+      {
+            "en": "unavailable",
+            "ar": "غير متاح",
+            "pos": "صفة",
+            "ex": "That option is unavailable right now.",
+            "exAr": "الاختيار ده غير متاح دلوقتي."
+      },
+      {
+            "en": "technical support",
+            "ar": "دعم فني",
+            "pos": "عبارة",
+            "ex": "I will connect you to technical support.",
+            "exAr": "هوصلك بالدعم الفني."
+      },
+      {
+            "en": "connection",
+            "ar": "اتصال",
+            "pos": "اسم",
+            "ex": "Your connection is weak.",
+            "exAr": "اتصالك ضعيف."
+      },
+      {
+            "en": "restart",
+            "ar": "يعيد التشغيل",
+            "pos": "فعل",
+            "ex": "Please restart your phone.",
+            "exAr": "لو سمحت أعد تشغيل تليفونك."
+      },
+      {
+            "en": "settings",
+            "ar": "إعدادات",
+            "pos": "اسم",
+            "ex": "Open the settings and choose network.",
+            "exAr": "افتح الإعدادات واختار الشبكة."
+      },
+      {
+            "en": "password",
+            "ar": "كلمة السر",
+            "pos": "اسم",
+            "ex": "I forgot my password.",
+            "exAr": "نسيت كلمة السر."
+      },
+      {
+            "en": "account",
+            "ar": "حساب",
+            "pos": "اسم",
+            "ex": "Your account is active now.",
+            "exAr": "حسابك شغال دلوقتي."
+      },
+      {
+            "en": "balance",
+            "ar": "رصيد",
+            "pos": "اسم",
+            "ex": "Your balance is twenty pounds.",
+            "exAr": "رصيدك عشرين جنيه."
+      },
+      {
+            "en": "invoice",
+            "ar": "فاتورة",
+            "pos": "اسم",
+            "ex": "The invoice will arrive by email.",
+            "exAr": "الفاتورة هتوصلك على الإيميل."
+      },
+      {
+            "en": "refund",
+            "ar": "استرداد",
+            "pos": "اسم",
+            "ex": "You will get a refund in three days.",
+            "exAr": "هتاخد استرداد في تلات أيام."
+      },
+      {
+            "en": "delay",
+            "ar": "تأخير",
+            "pos": "اسم",
+            "ex": "Sorry for the delay, sir.",
+            "exAr": "آسف على التأخير يا فندم."
+      },
+      {
+            "en": "customer",
+            "ar": "عميل",
+            "pos": "اسم",
+            "ex": "The customer is not happy with the price.",
+            "exAr": "العميل مش مبسوط من السعر."
+      },
+      {
+            "en": "satisfied",
+            "ar": "راضي",
+            "pos": "صفة",
+            "ex": "I hope you are satisfied with our service.",
+            "exAr": "أتمنى تكون راضي عن خدمتنا."
+      },
+      {
+            "en": "follow up",
+            "ar": "يتابع",
+            "pos": "عبارة",
+            "ex": "I will follow up on your request.",
+            "exAr": "هتابع طلبك."
+      },
+      {
+            "en": "request",
+            "ar": "طلب",
+            "pos": "اسم",
+            "ex": "Your request is under review.",
+            "exAr": "طلبك تحت المراجعة."
+      },
+      {
+            "en": "review",
+            "ar": "يراجع",
+            "pos": "فعل",
+            "ex": "We are reviewing your case now.",
+            "exAr": "إحنا بنراجع حالتك دلوقتي."
+      },
+      {
+            "en": "case",
+            "ar": "حالة",
+            "pos": "اسم",
+            "ex": "I opened a case for you.",
+            "exAr": "فتحتلك حالة."
+      },
+      {
+            "en": "escalate",
+            "ar": "يصعّد",
+            "pos": "فعل",
+            "ex": "I will escalate this to the team leader.",
+            "exAr": "هصعّد الموضوع لقائد الفريق."
+      },
+      {
+            "en": "team leader",
+            "ar": "قائد الفريق",
+            "pos": "عبارة",
+            "ex": "The team leader will call you back.",
+            "exAr": "قائد الفريق هيكلمك تاني."
+      },
+      {
+            "en": "call back",
+            "ar": "يعاود الاتصال",
+            "pos": "عبارة",
+            "ex": "I will call you back in ten minutes.",
+            "exAr": "هكلمك تاني بعد عشر دقايق."
+      },
+      {
+            "en": "waiting time",
+            "ar": "وقت الانتظار",
+            "pos": "عبارة",
+            "ex": "The waiting time is about five minutes.",
+            "exAr": "وقت الانتظار حوالي خمس دقايق."
+      },
+      {
+            "en": "slow down",
+            "ar": "يهدي السرعة",
+            "pos": "عبارة",
+            "ex": "Could you slow down a little, please?",
+            "exAr": "ممكن تهدي شوية لو سمحت؟"
+      },
+      {
+            "en": "repeat",
+            "ar": "يعيد",
+            "pos": "فعل",
+            "ex": "Could you repeat that, please?",
+            "exAr": "ممكن تعيد كده تاني لو سمحت؟"
+      },
+      {
+            "en": "spell",
+            "ar": "يوضح الحروف",
+            "pos": "فعل",
+            "ex": "Can you spell your name for me?",
+            "exAr": "ممكن توضحلي حروف اسمك؟"
+      },
+      {
+            "en": "details",
+            "ar": "تفاصيل",
+            "pos": "اسم",
+            "ex": "Please send me the details.",
+            "exAr": "لو سمحت ابعتهولي التفاصيل."
+      },
+      {
+            "en": "agree",
+            "ar": "يوافق",
+            "pos": "فعل",
+            "ex": "Do you agree with this solution?",
+            "exAr": "موافق على الحل ده؟"
+      },
+      {
+            "en": "option",
+            "ar": "خيار",
+            "pos": "اسم",
+            "ex": "We have another option for you.",
+            "exAr": "عندنا خيار تاني ليك."
+      },
+      {
+            "en": "final",
+            "ar": "نهائي",
+            "pos": "صفة",
+            "ex": "This is our final offer.",
+            "exAr": "ده عرضنا النهائي."
+      }
+]
+  },
+  {
+    id: "workverbs",
+    title: "أفعال الشغل واليوم",
+    subtitle: "أفعال بتستخدمها كل يوم",
+    icon: "⚡",
+    color: "#FFB84D",
+    cards: [
+      {
+            "en": "send",
+            "ar": "يبعت",
+            "pos": "فعل",
+            "ex": "Send me the report before noon.",
+            "exAr": "ابعتلي التقرير قبل الضهر."
+      },
+      {
+            "en": "receive",
+            "ar": "يستلم",
+            "pos": "فعل",
+            "ex": "Did you receive my message?",
+            "exAr": "استلمت رسالتي؟"
+      },
+      {
+            "en": "finish",
+            "ar": "يخلص",
+            "pos": "فعل",
+            "ex": "I finish work at six.",
+            "exAr": "أنا بخلص شغل الساعة ستة."
+      },
+      {
+            "en": "prepare",
+            "ar": "يجهّز",
+            "pos": "فعل",
+            "ex": "She prepares the files every morning.",
+            "exAr": "هي بتجهز الملفات كل صباح."
+      },
+      {
+            "en": "check",
+            "ar": "يتأكد / يراجع",
+            "pos": "فعل",
+            "ex": "Check the number before you call.",
+            "exAr": "راجع الرقم قبل ما تكلم."
+      },
+      {
+            "en": "change",
+            "ar": "يغيّر",
+            "pos": "فعل",
+            "ex": "We changed the plan yesterday.",
+            "exAr": "غيّرنا الخطة امبارح."
+      },
+      {
+            "en": "improve",
+            "ar": "يحسّن",
+            "pos": "فعل",
+            "ex": "I want to improve my English.",
+            "exAr": "عايز أحسّن إنجليزيتي."
+      },
+      {
+            "en": "practice",
+            "ar": "يتدرب",
+            "pos": "فعل",
+            "ex": "Practice ten minutes every day.",
+            "exAr": "اتدرب عشر دقايق كل يوم."
+      },
+      {
+            "en": "learn",
+            "ar": "يتعلم",
+            "pos": "فعل",
+            "ex": "He learns five new words a day.",
+            "exAr": "هو بيتعلم خمس كلمات جديدة في اليوم."
+      },
+      {
+            "en": "teach",
+            "ar": "يعلّم",
+            "pos": "فعل",
+            "ex": "My friend teaches me grammar.",
+            "exAr": "صاحبي بيعلمني جرامر."
+      },
+      {
+            "en": "remember",
+            "ar": "يفتكر",
+            "pos": "فعل",
+            "ex": "I remember your voice.",
+            "exAr": "أنا فاكر صوتك."
+      },
+      {
+            "en": "forget",
+            "ar": "ينسى",
+            "pos": "فعل",
+            "ex": "Don't forget the meeting.",
+            "exAr": "متنساش الاجتماع."
+      },
+      {
+            "en": "decide",
+            "ar": "يقرر",
+            "pos": "فعل",
+            "ex": "We decided to start early.",
+            "exAr": "قررنا نبدأ بدري."
+      },
+      {
+            "en": "try",
+            "ar": "يحاول",
+            "pos": "فعل",
+            "ex": "Try again tomorrow.",
+            "exAr": "حاول تاني بكرة."
+      },
+      {
+            "en": "continue",
+            "ar": "يكمل",
+            "pos": "فعل",
+            "ex": "Please continue with the next question.",
+            "exAr": "لو سمحت كمّل بالسؤال اللي بعده."
+      },
+      {
+            "en": "stop",
+            "ar": "يوقف",
+            "pos": "فعل",
+            "ex": "The bus stopped near the market.",
+            "exAr": "الاتوبيس وقف جنب السوق."
+      },
+      {
+            "en": "open",
+            "ar": "يفتح",
+            "pos": "فعل",
+            "ex": "Open the window, please.",
+            "exAr": "افتح الشباك لو سمحت."
+      },
+      {
+            "en": "close",
+            "ar": "يقفل",
+            "pos": "فعل",
+            "ex": "The shop closes at nine.",
+            "exAr": "المحل بيقفل الساعة تسعة."
+      },
+      {
+            "en": "bring",
+            "ar": "يجيب",
+            "pos": "فعل",
+            "ex": "Bring your passport with you.",
+            "exAr": "هات الباسبور معاك."
+      },
+      {
+            "en": "keep",
+            "ar": "يحتفظ",
+            "pos": "فعل",
+            "ex": "Keep the receipt in your bag.",
+            "exAr": "سيب الفاتورة في شنطتك."
+      },
+      {
+            "en": "show",
+            "ar": "يورّي",
+            "pos": "فعل",
+            "ex": "Show me the picture, please.",
+            "exAr": "ورّيني الصورة لو سمحت."
+      },
+      {
+            "en": "call",
+            "ar": "يكلم / يتصل",
+            "pos": "فعل",
+            "ex": "Call me when you arrive.",
+            "exAr": "كلمني لما توصل."
+      },
+      {
+            "en": "visit",
+            "ar": "يزور",
+            "pos": "فعل",
+            "ex": "We visit my family every Friday.",
+            "exAr": "بنزور أهلي كل جمعة."
+      },
+      {
+            "en": "travel",
+            "ar": "يسافر",
+            "pos": "فعل",
+            "ex": "They travel to Cairo by train.",
+            "exAr": "بيسافروا القاهرة بالقطر."
+      },
+      {
+            "en": "drive",
+            "ar": "يسوق",
+            "pos": "فعل",
+            "ex": "He drives carefully at night.",
+            "exAr": "هو بيسوق بحرص بالليل."
+      },
+      {
+            "en": "carry",
+            "ar": "يشيل",
+            "pos": "فعل",
+            "ex": "Can you carry this bag?",
+            "exAr": "ممكن تشيل الشنطة دي؟"
+      },
+      {
+            "en": "build",
+            "ar": "يبني",
+            "pos": "فعل",
+            "ex": "They build a new school here.",
+            "exAr": "بيبنوا مدرسة جديدة هنا."
+      },
+      {
+            "en": "break",
+            "ar": "يكسر",
+            "pos": "فعل",
+            "ex": "Be careful, don't break the glass.",
+            "exAr": "خد بالك، متكسرش الكوباية."
+      },
+      {
+            "en": "fix",
+            "ar": "يصلّح",
+            "pos": "فعل",
+            "ex": "The engineer fixed the line.",
+            "exAr": "المهندس صلّح الخط."
+      },
+      {
+            "en": "clean",
+            "ar": "ينضف",
+            "pos": "فعل",
+            "ex": "I clean my room on Saturday.",
+            "exAr": "بنضف أوضتي يوم السبت."
+      },
+      {
+            "en": "cook",
+            "ar": "يطبخ",
+            "pos": "فعل",
+            "ex": "My mother cooks very well.",
+            "exAr": "أمي بتطبخ حلو جداً."
+      },
+      {
+            "en": "wash",
+            "ar": "يغسل",
+            "pos": "فعل",
+            "ex": "Wash your hands before eating.",
+            "exAr": "اغسل إيديك قبل الأكل."
+      },
+      {
+            "en": "pay",
+            "ar": "يدفع",
+            "pos": "فعل",
+            "ex": "I paid the bill this morning.",
+            "exAr": "دفعت الفاتورة الصبح."
+      },
+      {
+            "en": "save",
+            "ar": "يوفّر",
+            "pos": "فعل",
+            "ex": "I save money every month.",
+            "exAr": "بوفر فلوس كل شهر."
+      },
+      {
+            "en": "spend",
+            "ar": "يصرف",
+            "pos": "فعل",
+            "ex": "Don't spend all your money today.",
+            "exAr": "متصرفش كل فلوسك النهارده."
+      },
+      {
+            "en": "choose",
+            "ar": "يختار",
+            "pos": "فعل",
+            "ex": "Choose one card from the list.",
+            "exAr": "اختار كارت واحد من القائمة."
+      },
+      {
+            "en": "plan",
+            "ar": "يخطط",
+            "pos": "فعل",
+            "ex": "We plan to travel next month.",
+            "exAr": "بنخطط نسافر الشهر الجاي."
+      },
+      {
+            "en": "meet",
+            "ar": "يقابل",
+            "pos": "فعل",
+            "ex": "I will meet the manager at ten.",
+            "exAr": "هقابل المدير الساعة عشرة."
+      },
+      {
+            "en": "arrive",
+            "ar": "يوصل",
+            "pos": "فعل",
+            "ex": "The train arrives at eight.",
+            "exAr": "القطر بيوصل الساعة تمانية."
+      },
+      {
+            "en": "leave",
+            "ar": "يسيب / يمشي",
+            "pos": "فعل",
+            "ex": "I leave the office at five.",
+            "exAr": "بمشي من المكتب الساعة خمسة."
+      }
+]
   }
 ];
