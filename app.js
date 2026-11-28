@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '1.7.0';
+  var APP_VERSION = '1.8.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -272,7 +272,7 @@
   $('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
 
   var currentView = 'home';
-  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'stats', 'settings'];
+  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'stats', 'settings'];
   function show(view, opts) {
     opts = opts || {};
     if (VIEWS.indexOf(view) < 0) view = 'home';
@@ -284,11 +284,11 @@
       var el = $('#view-' + v);
       if (el) el.classList.toggle('on', v === view);
     });
-    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', stats: 'stats', settings: 'settings' };
+    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', stats: 'stats', settings: 'settings' };
     $$('#bottomNav button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-nav') === navMap[view]);
     });
-    var focusMode = (view === 'review' || view === 'quiz' || view === 'match' || view === 'type' || view === 'listen' || view === 'done');
+    var focusMode = (view === 'review' || view === 'quiz' || view === 'match' || view === 'type' || view === 'listen' || view === 'place' || view === 'done');
     $('#topbar').style.display = focusMode ? 'none' : '';
     $('#bottomNav').style.display = focusMode ? 'none' : '';
     window.scrollTo(0, 0);
@@ -315,6 +315,7 @@
       else if (dest === 'weak') startWeak();
       else if (dest === 'daily') startDaily();
       else if (dest === 'listen') startListen();
+      else if (dest === 'place') startPlacement();
       else show(dest);
       return;
     }
@@ -365,6 +366,7 @@
     var onb = $('#onboard');
     if (onb) onb.style.display = S.onboarded ? 'none' : '';
     renderWordOfDay();
+    renderPlaceCta();
     renderDeckList();
     renderTip();
   }
@@ -488,9 +490,17 @@
       var label = { new: 'جديد', learn: 'يتعلّم', review: 'مراجعة', mastered: 'متقن' }[st];
       html += '<div class="crow" data-card="' + esc(c.id) + '">' +
         '<div class="cw"><span class="en">' + esc(c.en) + '</span><span class="ar">' + esc(c.ar) + '</span></div>' +
-        '<span class="st ' + st + '">' + label + '</span></div>';
+        '<span class="st ' + st + '">' + label + '</span>' +
+        '<button class="row-speak" data-say="' + esc(c.id) + '" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button></div>';
     });
     $('#cardRows').innerHTML = html;
+    $$('#cardRows .row-speak').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var cc = cardIndex()[b.getAttribute('data-say')];
+        if (cc) speak(cc.en);
+      });
+    });
     $$('#cardRows .crow').forEach(function (row) {
       row.addEventListener('click', function () {
         var c = CARD_MAP[row.getAttribute('data-card')] || cardIndex()[row.getAttribute('data-card')];
@@ -1587,6 +1597,124 @@
   $('#listenInput').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); checkListen(); }
   });
+
+
+  /* ---------------- placement test ---------------- */
+  var Pl = { items: [], i: 0, right: 0 };
+  function placementCards() {
+    var decks = allDecks().filter(function (d) { return d.cards.length >= 4; });
+    var out = [];
+    var per = Math.max(2, Math.ceil(20 / Math.max(1, decks.length)));
+    decks.forEach(function (d) {
+      var n = Math.min(per, d.cards.length);
+      for (var k = 0; k < n; k++) {
+        var idx = Math.min(d.cards.length - 1, Math.floor((k + 0.5) * d.cards.length / n));
+        out.push(d.cards[idx]);
+      }
+    });
+    return shuffle(out).slice(0, 20);
+  }
+  function startPlacement() {
+    var cards = placementCards();
+    var qs = buildQuestions(cards.length, cards);
+    if (qs.length < 8) { toast('محتاج كلمات أكتر الأول'); return; }
+    Pl = { items: qs, i: 0, right: 0 };
+    show('place', { keepSession: true, render: false });
+    renderPlaceQ();
+  }
+  function renderPlaceQ() {
+    if (Pl.i >= Pl.items.length) { finishPlacement(); return; }
+    var q = Pl.items[Pl.i];
+    $('#placeIdx').textContent = Pl.i + 1;
+    $('#placeScore').textContent = Pl.right;
+    $('#placeDir').textContent = q.dir === 'en2ar' ? 'اختار المعنى بالعربي' : 'اختار الكلمة الإنجليزية';
+    var el = $('#placePrompt');
+    el.textContent = q.prompt;
+    el.className = 'q-prompt' + (q.dir === 'ar2en' ? ' ar' : '');
+    el.onclick = function () { if (q.dir === 'en2ar') speak(q.prompt); };
+    $('#placeFoot').innerHTML = '';
+    $('#placeOptions').innerHTML = q.options.map(function (o, idx) {
+      return '<button class="opt ' + (q.dir === 'ar2en' ? 'ltr' : '') + '" data-opt="' + idx + '">' + esc(o) + '</button>';
+    }).join('');
+    $$('#placeOptions .opt').forEach(function (b) {
+      b.onclick = function () {
+        var picked = q.options[+b.getAttribute('data-opt')];
+        var ok = picked === q.answer;
+        $$('#placeOptions .opt').forEach(function (x) {
+          x.disabled = true;
+          if (x.textContent === q.answer) x.classList.add('right');
+          if (x === b && !ok) x.classList.add('wrong');
+        });
+        if (ok) { Pl.right++; sndGood(); } else sndBad();
+        $('#placeScore').textContent = Pl.right;
+        setTimeout(function () { Pl.i++; renderPlaceQ(); }, ok ? 260 : 800);
+      };
+    });
+  }
+  function levelFor(right, total) {
+    var pct = total ? right / total : 0;
+    if (pct < 0.4) return { level: 'مبتدئ', deck: 'daily' };
+    if (pct < 0.65) return { level: 'أساسي', deck: 'phrases' };
+    if (pct < 0.85) return { level: 'متوسط', deck: 'travel' };
+    return { level: 'متقدم', deck: 'service' };
+  }
+  function finishPlacement() {
+    var total = Pl.items.length;
+    var lv = levelFor(Pl.right, total);
+    var d = getDeck(lv.deck);
+    if (!d) {
+      var ds = allDecks();
+      d = ds.reduce(function (x, y) { return deckStats(y).pctSeen < deckStats(x).pctSeen ? y : x; }, ds[0]);
+    }
+    S.placement = { score: Pl.right, total: total, level: lv.level, deckId: d ? d.id : null, deckTitle: d ? d.title : '', day: dayKey() };
+    addXp(30);
+    save(); renderTop();
+    $('#placeIdx').textContent = total;
+    $('#placeDir').textContent = 'نتيجتك';
+    var pr = $('#placePrompt');
+    pr.textContent = lv.level;
+    pr.className = 'q-prompt';
+    pr.onclick = null;
+    $('#placeOptions').innerHTML = '';
+    $('#placeFoot').innerHTML =
+      '<div class="done-stats" style="margin:6px 0 14px">' +
+      '<div class="dstat2"><b>' + Pl.right + '/' + total + '</b><small>صح</small></div>' +
+      '<div class="dstat2"><b>' + Math.round(Pl.right / total * 100) + '%</b><small>دقة</small></div>' +
+      '<div class="dstat2"><b>' + esc(lv.level) + '</b><small>مستواك</small></div>' +
+      '</div>' +
+      (d ? '<p class="fine center" style="margin-bottom:10px">الأنسب لك تبدأ من حزمة «' + esc(d.title) + '»</p>' : '') +
+      (d ? '<button class="btn primary big" id="placeGo">ابدأ من حزمة «' + esc(d.title) + '»</button>' : '') +
+      '<button class="btn ghost big" id="placeAgain">أعد الاختبار</button>' +
+      '<button class="btn ghost big" data-go="home">الرئيسية</button>';
+    if (d) $('#placeGo').onclick = function () { openDeck(d.id); };
+    $('#placeAgain').onclick = startPlacement;
+  }
+  function renderPlaceCta() {
+    var box = $('#placeCta');
+    if (!box) return;
+    var p = S.placement;
+    if (p) {
+      box.innerHTML = '<div class="pc-body"><b>مستواك: ' + esc(p.level) + '</b>' +
+        '<p>' + (p.deckTitle ? 'الأنسب لك حزمة «' + esc(p.deckTitle) + '»' : 'اختار حزمة من تحت') +
+        ' · نتيجة اختبار المستوى ' + p.score + '/' + p.total + '</p></div>' +
+        '<div class="pc-actions">' +
+        (p.deckId ? '<button class="btn primary" data-deck-open="' + esc(p.deckId) + '">ابدأ من هنا</button>' : '') +
+        '<button class="btn ghost" id="placeRedo2">أعد الاختبار</button></div>';
+      var o = $('[data-deck-open]', box);
+      if (o) o.onclick = function () { openDeck(o.getAttribute('data-deck-open')); };
+      var r = $('#placeRedo2');
+      if (r) r.onclick = startPlacement;
+    } else {
+      box.innerHTML = '<div class="pc-body"><b>مش عارف تبدأ منين؟</b>' +
+        '<p>اختبار قصير 20 سؤال يقولك مستواك ويرشّح لك الحزمة المناسبة — دقيقتين.</p></div>' +
+        '<button class="btn primary" id="placeStart">ابدأ الاختبار</button>';
+      var s = $('#placeStart');
+      if (s) s.onclick = startPlacement;
+    }
+  }
+
+  var placeRedoBtn = $('#placeRedo');
+  if (placeRedoBtn) placeRedoBtn.addEventListener('click', startPlacement);
 
   /* ---------------- boot ---------------- */
   function boot() {

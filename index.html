@@ -87,6 +87,8 @@
         <button class="btn ghost wide" id="onboardOk">تمام، فهمت</button>
       </div>
 
+      <div class="card place-cta" id="placeCta"></div>
+
       <div class="quick-grid">
         <button class="quick" data-go="review"><span class="q-ic"><svg class="ic"><use href="#i-target"/></svg></span><b>مراجعة</b><small id="qDue">0 كلمة</small></button>
         <button class="quick" data-go="quiz"><span class="q-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><b>اختبار سريع</b><small>10 أسئلة</small></button>
@@ -276,6 +278,21 @@
       <div class="quiz-foot" id="typeFoot"></div>
     </section>
 
+    <!-- ============ PLACEMENT TEST ============ -->
+    <section class="view" id="view-place">
+      <div class="game-head">
+        <button class="icon-btn" data-go="home" aria-label="خروج">✕</button>
+        <div class="g-score">السؤال <b id="placeIdx">1</b>/20</div>
+        <div class="g-combo" id="placeScore">0</div>
+      </div>
+      <div class="quiz-q card">
+        <div class="q-prompt-label" id="placeDir">اختار المعنى الصح</div>
+        <div class="q-prompt" id="placePrompt">word</div>
+      </div>
+      <div class="options" id="placeOptions"></div>
+      <div class="quiz-foot" id="placeFoot"></div>
+    </section>
+
     <!-- ============ LISTEN ============ -->
     <section class="view" id="view-listen">
       <div class="game-head">
@@ -362,6 +379,7 @@
 
       <div class="card set-card">
         <div class="set-title">البيانات</div>
+        <button class="btn ghost wide" id="placeRedo">اختبار تحديد المستوى</button>
         <button class="btn ghost wide" id="exportBtn">تصدير نسخة احتياطية (JSON)</button>
         <button class="btn ghost wide" id="importBtn">استيراد نسخة احتياطية</button>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
