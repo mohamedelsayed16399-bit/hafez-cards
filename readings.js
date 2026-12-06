@@ -664,5 +664,9 @@ window.HAFEZ_GLOSSARY = {
   "shouting": "بيزعق",
   "stopped": "وقف",
   "swim": "يعوم",
-  "woke": "صحي"
+  "woke": "صحي",
+  "smell": "رائحة",
+  "engineers": "مهندسون",
+  "exactly": "بالضبط",
+  "afternoon": "بعد الظهر"
 };
