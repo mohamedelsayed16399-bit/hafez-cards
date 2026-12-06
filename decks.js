@@ -2171,4 +2171,147 @@ window.HAFEZ_DECKS = [
       }
     ]
   }
+,
+  {
+    "id": "city",
+    "title": "المدينة والطبيعة",
+    "subtitle": "أماكن في المدينة والبحر والزرع",
+    "icon": "🌳",
+    "color": "#7CC6FF",
+    "cards": [
+      {
+        "en": "mosque",
+        "ar": "مسجد",
+        "pos": "اسم",
+        "ex": "The mosque is near the market.",
+        "exAr": "الجامع قريب من السوق."
+      },
+      {
+        "en": "village",
+        "ar": "قرية",
+        "pos": "اسم",
+        "ex": "My grandfather lives in a small village.",
+        "exAr": "جدي عايش في قرية صغيرة."
+      },
+      {
+        "en": "cinema",
+        "ar": "سينما",
+        "pos": "اسم",
+        "ex": "We go to the cinema on Friday.",
+        "exAr": "بنروح السينما يوم الجمعة."
+      },
+      {
+        "en": "bakery",
+        "ar": "فرن",
+        "pos": "اسم",
+        "ex": "The bread from this bakery is fresh.",
+        "exAr": "العيش من الفرن ده طازج."
+      },
+      {
+        "en": "museum",
+        "ar": "متحف",
+        "pos": "اسم",
+        "ex": "The museum opens at nine.",
+        "exAr": "المتحف بيفتح الساعة تسعة."
+      },
+      {
+        "en": "gym",
+        "ar": "جيم",
+        "pos": "اسم",
+        "ex": "He goes to the gym every evening.",
+        "exAr": "بيروح الجيم كل مساء."
+      },
+      {
+        "en": "restaurant",
+        "ar": "مطعم",
+        "pos": "اسم",
+        "ex": "This restaurant has good fish.",
+        "exAr": "المطعم ده سمكه حلو."
+      },
+      {
+        "en": "butcher",
+        "ar": "جزّار",
+        "pos": "اسم",
+        "ex": "The butcher gave me fresh meat.",
+        "exAr": "الجزّار أداني لحم طازج."
+      },
+      {
+        "en": "supermarket",
+        "ar": "سوبرماركت",
+        "pos": "اسم",
+        "ex": "The supermarket is open all night.",
+        "exAr": "السوبرماركت فاتح طول الليل."
+      },
+      {
+        "en": "factory",
+        "ar": "مصنع",
+        "pos": "اسم",
+        "ex": "My uncle works in a factory.",
+        "exAr": "عمي بيشتغل في مصنع."
+      },
+      {
+        "en": "river",
+        "ar": "نهر",
+        "pos": "اسم",
+        "ex": "The Nile is a long river.",
+        "exAr": "النيل نهر طويل."
+      },
+      {
+        "en": "library",
+        "ar": "مكتبة",
+        "pos": "اسم",
+        "ex": "I study in the library.",
+        "exAr": "بذاكر في المكتبة."
+      },
+      {
+        "en": "club",
+        "ar": "نادي",
+        "pos": "اسم",
+        "ex": "The club has a swimming pool.",
+        "exAr": "النادي فيه حمام سباحة."
+      },
+      {
+        "en": "beach",
+        "ar": "بلاج",
+        "pos": "اسم",
+        "ex": "We spent the day at the beach.",
+        "exAr": "قضينا اليوم على البلاج."
+      },
+      {
+        "en": "flower",
+        "ar": "ورد",
+        "pos": "اسم",
+        "ex": "She bought a red flower.",
+        "exAr": "اشترت وردة حمراء."
+      },
+      {
+        "en": "star",
+        "ar": "نجمة",
+        "pos": "اسم",
+        "ex": "There is one bright star in the sky.",
+        "exAr": "في نجمة لامعة في السما."
+      },
+      {
+        "en": "grass",
+        "ar": "نجيلة",
+        "pos": "اسم",
+        "ex": "The children sat on the grass.",
+        "exAr": "الأطفال قعدوا على النجيلة."
+      },
+      {
+        "en": "farm",
+        "ar": "عزبة",
+        "pos": "اسم",
+        "ex": "The farm is outside the city.",
+        "exAr": "العزبة برة المدينة."
+      },
+      {
+        "en": "sea",
+        "ar": "بحر",
+        "pos": "اسم",
+        "ex": "The sea is calm today.",
+        "exAr": "البحر هادي النهارده."
+      }
+    ]
+  }
 ];
