@@ -773,8 +773,24 @@ window.HAFEZ_DECKS = [
             "pos": "صفة",
             "ex": "This is our final offer.",
             "exAr": "ده عرضنا النهائي."
-      }
-]
+      },
+      { en: "client", ar: "زبون", pos: "اسم", ex: "The client wants a faster connection.", exAr: "العميل عايز نت أسرع." },
+      { en: "colleague", ar: "زميل", pos: "اسم", ex: "I will ask my colleague.", exAr: "هسأل زميلي." },
+      { en: "repair", ar: "تصليح", pos: "اسم", ex: "The repair will take two days.", exAr: "التصليح هياخد يومين." },
+      { en: "payment", ar: "دفع", pos: "اسم", ex: "Your payment was received.", exAr: "تم استلام الدفع." },
+      { en: "cancel", ar: "لغى", pos: "فعل", ex: "I need to cancel my order.", exAr: "محتاج ألغي طلبي." },
+      { en: "replace", ar: "بدّل", pos: "فعل", ex: "We will replace the router.", exAr: "هنبدّل الراوتر." },
+      { en: "renew", ar: "جدّد", pos: "فعل", ex: "I want to renew my subscription.", exAr: "عايز أجدّد اشتراكي." },
+      { en: "appointment", ar: "معاد", pos: "اسم", ex: "Your appointment is on Sunday.", exAr: "معادك يوم الحد." },
+      { en: "code", ar: "شفرة", pos: "اسم", ex: "Please enter the code on the screen.", exAr: "ادخل الشفرة اللي على الشاشة." },
+      { en: "identity", ar: "هوية", pos: "اسم", ex: "We need to verify your identity.", exAr: "لازم نتأكد من هويتك." },
+      { en: "urgent", ar: "مستعجل", pos: "صفة", ex: "This case is urgent.", exAr: "الحالة دي مستعجلة." },
+      { en: "resolve", ar: "حلّ", pos: "فعل", ex: "We will resolve the problem today.", exAr: "هنحل المشكلة النهاردة." },
+      { en: "provide", ar: "وفّر", pos: "فعل", ex: "Please provide your phone number.", exAr: "من فضلك وفّر رقم تليفونك." },
+      { en: "offer", ar: "قدّم", pos: "فعل", ex: "I can offer you a discount.", exAr: "أقدر أقدم لك خصم." },
+      { en: "cable", ar: "كبل", pos: "اسم", ex: "Check the cable behind the router.", exAr: "اتأكد من الكبل اللي ورا الراوتر." },
+      { en: "technician", ar: "فني", pos: "اسم", ex: "The technician is on the way.", exAr: "الفني في الطريق." },
+    ]
   },
   {
     id: "workverbs",
