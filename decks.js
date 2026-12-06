@@ -1207,5 +1207,30 @@ window.HAFEZ_DECKS = [
         "exAr": "هتوصلك استبيان قصير بعد المكالمة."
       }
     ]
+  },
+  {
+    id: "cefr-b1",
+    title: "مستوى B1 — كلمات وسيطة",
+    subtitle: "حزمة بمستوى CEFR B1: كلمات للشغل والسفر والكلام اليومي المتقدم",
+    icon: "🎯",
+    color: "#F5A623",
+    cards: [
+      { en: "achieve", ar: "يحقق", pos: "فعل", ex: "You can achieve your goals with patience.", exAr: "تقدر تحقق أهدافك بالصبر." },
+      { en: "advice", ar: "نصيحة", pos: "اسم", ex: "My father gave me good advice.", exAr: "والدي اداني نصيحة كويسة." },
+      { en: "allow", ar: "يسمح", pos: "فعل", ex: "They allow visitors until nine.", exAr: "بيسمحوا بالزيارة لحد الساعة تسعة." },
+      { en: "appear", ar: "يظهر", pos: "فعل", ex: "He appears calm, but he is nervous.", exAr: "بيظهر هادي لكنه متوتر." },
+      { en: "apply", ar: "يقدّم / يطبّق", pos: "فعل", ex: "I will apply for the job tomorrow.", exAr: "هقدم على الشغل بكرة." },
+      { en: "avoid", ar: "يتجنب", pos: "فعل", ex: "Avoid the traffic by leaving early.", exAr: "تجنب الزحمة واخرج بدري." },
+      { en: "belong", ar: "ينتمي", pos: "فعل", ex: "This book belongs to my sister.", exAr: "الكتاب ده بتاع أختي." },
+      { en: "benefit", ar: "فايدة / يستفيد", pos: "اسم", ex: "Exercise has many benefits.", exAr: "الرياضة ليها فوايد كتير." },
+      { en: "borrow", ar: "يستلف", pos: "فعل", ex: "Can I borrow your pen?", exAr: "ممكن أستلف قلمك؟" },
+      { en: "brave", ar: "شجاع", pos: "صفة", ex: "The brave firefighter saved the child.", exAr: "رجل الإطفاء الشجاع أنقذ الطفل." },
+      { en: "budget", ar: "ميزانية", pos: "اسم", ex: "We need a budget for the trip.", exAr: "محتاجين ميزانية للرحلة." },
+      { en: "career", ar: "مسيرة مهنية", pos: "اسم", ex: "She built a successful career.", exAr: "بنت مسيرة مهنية ناجحة." },
+      { en: "complain", ar: "يشتكي", pos: "فعل", ex: "Guests complained about the noise.", exAr: "النزلاء اشتكوا من الدوشة." },
+      { en: "confident", ar: "واثق", pos: "صفة", ex: "Be confident when you speak.", exAr: "خليك واثق وانت بتتكلم." },
+      { en: "decision", ar: "قرار", pos: "اسم", ex: "It was a difficult decision.", exAr: "كان قرار صعب." },
+      { en: "deliver", ar: "يوصّل / يسلّم", pos: "فعل", ex: "They deliver food in thirty minutes.", exAr: "بيوصلوا الأكل في نص ساعة." }
+    ]
   }
 ];
