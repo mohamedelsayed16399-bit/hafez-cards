@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.17.0';
+  var APP_VERSION = '2.18.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -277,7 +277,7 @@
   $('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
 
   var currentView = 'home';
-  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'build', 'tips', 'search', 'stats', 'settings'];
+  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'build', 'tips', 'search', 'stats', 'settings', 'tf'];
   function show(view, opts) {
     opts = opts || {};
     if (VIEWS.indexOf(view) < 0) view = 'home';
@@ -290,11 +290,11 @@
       var el = $('#view-' + v);
       if (el) el.classList.toggle('on', v === view);
     });
-    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', build: 'games', tips: 'settings', search: 'home', stats: 'stats', settings: 'settings' };
+    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', build: 'games', tf: 'games', tips: 'settings', search: 'home', stats: 'stats', settings: 'settings' };
     $$('#bottomNav button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-nav') === navMap[view]);
     });
-    var focusMode = (view === 'review' || view === 'quiz' || view === 'match' || view === 'type' || view === 'listen' || view === 'place' || view === 'build' || view === 'done');
+    var focusMode = (view === 'review' || view === 'quiz' || view === 'match' || view === 'type' || view === 'listen' || view === 'place' || view === 'build' || view === 'tf' || view === 'done');
     $('#topbar').style.display = focusMode ? 'none' : '';
     $('#bottomNav').style.display = focusMode ? 'none' : '';
     window.scrollTo(0, 0);
@@ -327,6 +327,7 @@
       else if (dest === 'place') startPlacement();
       else if (dest === 'read') { show('read'); renderRead(); }
       else if (dest === 'build') startBuild();
+      else if (dest === 'tf') startTF();
       else if (dest === 'search') { show('search'); renderSearch(); }
       else show(dest);
       return;
@@ -334,6 +335,97 @@
     var back = e.target.closest('[data-back]');
     if (back) { show(back.getAttribute('data-back')); return; }
   });
+
+
+  /* ---- true / false speed game ---- */
+  var Tf = { items: [], i: 0, score: 0, right: 0, combo: 1, left: 30, timer: null, isTrue: true, card: null, locked: false };
+  function startTF() {
+    var pool = shuffle(gamePool()).filter(function (c) { return c.en && c.ar && c.en.length <= 18; });
+    if (pool.length < 6) { toast('محتاج كلمات أكتر في التطبيق'); return; }
+    if (Tf.timer) { clearInterval(Tf.timer); Tf.timer = null; }
+    Tf = { items: pool, i: 0, score: 0, right: 0, combo: 1, left: 30, timer: null, isTrue: true, card: null, locked: false };
+    show('tf', { keepSession: true, render: false });
+    $('#tfScore').textContent = '0';
+    $('#tfFoot').innerHTML = '';
+    var ta = document.querySelector('#view-tf .type-actions'); if (ta) ta.style.display = '';
+    var lbls2 = document.querySelectorAll('#view-tf .q-prompt-label');
+    for (var lj = 0; lj < lbls2.length; lj++) lbls2[lj].style.display = '';
+    renderTF();
+    Tf.timer = setInterval(tickTF, 100);
+  }
+  function tickTF() {
+    if (currentView !== 'tf') { if (Tf.timer) { clearInterval(Tf.timer); Tf.timer = null; } return; }
+    Tf.left -= 0.1;
+    if (Tf.left <= 0) { Tf.left = 0; renderTFBar(); finishTF(); return; }
+    renderTFBar();
+  }
+  function renderTFBar() {
+    var bar = $('#tfBar'); if (bar) bar.style.width = (Tf.left / 30 * 100) + '%';
+    var t = $('#tfTime'); if (t) t.textContent = Math.ceil(Tf.left) + 'ث';
+  }
+  function renderTF() {
+    var c = Tf.items[Tf.i % Tf.items.length];
+    Tf.card = c;
+    Tf.isTrue = Math.random() < 0.55;
+    var shown = c.ar;
+    if (!Tf.isTrue && Tf.items.length > 1) {
+      var other = Tf.items[(Tf.i + 1 + Math.floor(Math.random() * (Tf.items.length - 1))) % Tf.items.length];
+      if (other && other.ar && other.ar !== c.ar) shown = other.ar; else Tf.isTrue = true;
+    }
+    $('#tfWord').textContent = c.en;
+    $('#tfMeaning').textContent = shown;
+    Tf.locked = false;
+    renderTFBar();
+  }
+  function answerTF(saysTrue) {
+    if (Tf.locked || !Tf.card) return;
+    Tf.locked = true;
+    var ok = (saysTrue === Tf.isTrue);
+    if (ok) {
+      Tf.right++;
+      Tf.score += 10 * Math.min(Tf.combo, 5);
+      Tf.combo = Math.min(5, Tf.combo + 1);
+      sndGood();
+      $('#tfFoot').innerHTML = '<b style="color:var(--accent)">صح</b>';
+    } else {
+      Tf.score = Math.max(0, Tf.score - 5);
+      Tf.combo = 1;
+      sndBad();
+      $('#tfFoot').innerHTML = '<b style="color:var(--danger)">غلط</b> — <b dir="ltr">' + esc(Tf.card.en) + '</b> = ' + esc(Tf.card.ar);
+    }
+    $('#tfScore').textContent = Tf.score;
+    Tf.i++;
+    setTimeout(function () { if (Tf.timer && currentView === 'tf') renderTF(); }, 430);
+  }
+  function finishTF() {
+    if (Tf.timer) { clearInterval(Tf.timer); Tf.timer = null; }
+    S.games.tf = S.games.tf || { best: 0, plays: 0 };
+    var prevBest = S.games.tf.best || 0;
+    var isBest = Tf.score > prevBest;
+    S.games.tf.best = Math.max(prevBest, Tf.score);
+    S.games.tf.plays = (S.games.tf.plays || 0) + 1;
+    var rec = touchDay(); rec.g = (rec.g || 0) + 1;
+    addXp(10 + Math.round(Tf.score / 20));
+    save(); renderTop();
+    $('#tfWord').textContent = '⏱';
+    $('#tfMeaning').textContent = Tf.score + ' نقطة';
+    var ta2 = document.querySelector('#view-tf .type-actions'); if (ta2) ta2.style.display = 'none';
+    var lbls = document.querySelectorAll('#view-tf .q-prompt-label');
+    for (var li = 0; li < lbls.length; li++) lbls[li].style.display = 'none';
+    $('#tfFoot').innerHTML =
+      '<div class="done-stats" style="margin:6px 0 14px">' +
+      '<div class="dstat2"><b>' + Tf.score + '</b><small>نقطة</small></div>' +
+      '<div class="dstat2"><b>' + Tf.right + '</b><small>صح</small></div>' +
+      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.tf.best) + '</b><small>أفضل نتيجة</small></div>' +
+      '</div>' +
+      '<button class="btn primary big" id="tfAgain">العب تاني</button>' +
+      '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
+    var ag = $('#tfAgain'); if (ag) ag.onclick = function () { startTF(); };
+    var best = $('#tfBest'); if (best) best.textContent = 'أفضل: ' + S.games.tf.best;
+  }
+  var tfY = $('#tfYes'), tfN = $('#tfNo');
+  if (tfY) tfY.addEventListener('click', function () { answerTF(true); });
+  if (tfN) tfN.addEventListener('click', function () { answerTF(false); });
 
   /* ---------------- home ---------------- */
   function renderTop() {
@@ -857,6 +949,8 @@
     if (lb) lb.textContent = 'أفضل: ' + ((S.games.listen && S.games.listen.best) || 0);
     var bb = $('#buildBest');
     if (bb) bb.textContent = 'أفضل: ' + ((S.games.build && S.games.build.best) || 0);
+    var tb = $('#tfBest');
+    if (tb) tb.textContent = 'أفضل: ' + ((S.games.tf && S.games.tf.best) || 0);
   }
 
   /* ---- quiz ---- */

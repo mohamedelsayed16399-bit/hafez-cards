@@ -245,6 +245,11 @@
           <div class="g-body"><b>رتّب الجملة</b><small>كلمات مشوّشة — رتّبها واكوّن الجملة الصح</small></div>
           <div class="g-meta"><span id="buildBest">أفضل: 0</span></div>
         </button>
+        <button class="game-card g1" data-go="tf">
+          <div class="g-ic"><svg class="ic"><use href="#i-flame"/></svg></div>
+          <div class="g-body"><b>سريع أو خطأ</b><small>كلمة ومعناها — صح ولا غلط قبل ما الوقت يخلص</small></div>
+          <div class="g-meta"><span id="tfBest">أفضل: 0</span></div>
+        </button>
       </div>
       <div class="card mini-tip">
         <b>نصيحة:</b> الألعاب بتسحب الكلمات المستحقة الأول، فبتخلي المراجعة أسهل.
@@ -407,6 +412,25 @@
     </section>
 
     <!-- ============ STATS ============ -->
+    <section class="view" id="view-tf">
+      <div class="game-head">
+        <button class="icon-btn" data-go="games" aria-label="رجوع">✕</button>
+        <div class="g-score">النقاط: <b id="tfScore">0</b></div>
+        <div class="g-combo" id="tfTime">30ث</div>
+      </div>
+      <div class="timerbar"><i id="tfBar"></i></div>
+      <div class="quiz-q card">
+        <div class="q-prompt-label">الكلمة</div>
+        <div class="q-prompt" id="tfWord">word</div>
+        <div class="q-prompt-label" style="margin-top:16px">المعنى</div>
+        <div class="q-prompt ar" id="tfMeaning">كلمة</div>
+      </div>
+      <div class="type-actions">
+        <button class="btn" id="tfNo" style="border-color:rgba(255,107,107,.5);color:#FF9B9B">✗ غلط</button>
+        <button class="btn" id="tfYes" style="border-color:rgba(56,225,176,.55);color:var(--accent)">✓ صح</button>
+      </div>
+      <div class="quiz-foot" id="tfFoot"></div>
+    </section>
     <section class="view" id="view-stats">
       <h1 class="page-title">إحصائياتك</h1>
       <p class="page-sub" id="statsSub">كل رقم هنا من مراجعاتك الحقيقية.</p>

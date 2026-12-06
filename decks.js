@@ -2311,7 +2311,11 @@ window.HAFEZ_DECKS = [
         "pos": "اسم",
         "ex": "The sea is calm today.",
         "exAr": "البحر هادي النهارده."
-      }
-    ]
+      },
+        { "en": "moon", "ar": "قمر", "pos": "اسم", "ex": "The moon is bright tonight.", "exAr": "القمر منوّر الليلة." },
+        { "en": "snow", "ar": "ثلج", "pos": "اسم", "ex": "There is snow on the mountain.", "exAr": "في تلج على الجبل." },
+        { "en": "summer", "ar": "الصيف", "pos": "اسم", "ex": "Summer is very hot in Egypt.", "exAr": "الصيف حر جداً في مصر." },
+        { "en": "mountain", "ar": "جبل", "pos": "اسم", "ex": "We climbed the mountain.", "exAr": "طلعنا الجبل." },
+      ]
   }
 ];
