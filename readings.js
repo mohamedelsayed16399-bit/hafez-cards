@@ -668,5 +668,9 @@ window.HAFEZ_GLOSSARY = {
   "smell": "رائحة",
   "engineers": "مهندسون",
   "exactly": "بالضبط",
-  "afternoon": "بعد الظهر"
+  "afternoon": "بعد الظهر",
+  "stay": "يفضل (عامية)",
+  "look": "يبص (عامية)",
+  "menu": "منيو (عامية)",
+  "sky": "سما (عامية)"
 };
