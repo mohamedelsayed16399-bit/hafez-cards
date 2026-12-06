@@ -663,7 +663,7 @@ window.HAFEZ_GLOSSARY = {
   "saved": "وفّر/حفظ",
   "shouting": "بيزعق",
   "stopped": "وقف",
-  "swim": "يعوم",
+  "swim": "يعوم (عامية)",
   "woke": "صحي",
   "smell": "رائحة",
   "engineers": "مهندسون",
@@ -672,5 +672,6 @@ window.HAFEZ_GLOSSARY = {
   "stay": "يفضل (عامية)",
   "look": "يبص (عامية)",
   "menu": "منيو (عامية)",
-  "sky": "سما (عامية)"
+  "sky": "سما (عامية)",
+  "nobody": "محدش (عامية)"
 };
