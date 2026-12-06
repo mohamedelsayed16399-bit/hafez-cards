@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.12.4';
+  var APP_VERSION = '2.13.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -686,7 +686,7 @@
     var previews = [0, 1, 2, 3].map(function (g) { return fmtIvl(previewInterval(c, g)); });
     $('#iv0').textContent = previews[0]; $('#iv1').textContent = previews[1];
     $('#iv2').textContent = previews[2]; $('#iv3').textContent = previews[3];
-    $('#reviewCounter').textContent = (Sess.done) + '/' + Sess.total;
+    $('#reviewCounter').textContent = (Sess.i + 1) + '/' + Sess.total;
     $('#reviewBar').style.width = Math.round(Sess.done / Sess.total * 100) + '%';
     $('#reviewFoot').textContent = 'البطاقة ' + (Sess.i + 1) + ' من ' + Sess.ids.length + ' في الطابور';
   }
@@ -738,6 +738,7 @@
     var mins = Math.max(1, Math.round((now() - Sess.startedAt) / MIN));
     var xpGain = S.xp - Sess.xp0;
     var acc = Sess.done ? Math.round(Sess.correct / Sess.done * 100) : 0;
+    if (Sess.done > 0) S.onboarded = true;   // finished a session -> stop showing the "how to start" card
     save();
     show('done', { keepSession: true, render: false });
     $('#doneEmoji').innerHTML = '<svg class="ic"><use href="#i-' + (acc >= 85 ? 'trophy' : acc >= 60 ? 'star' : 'flame') + '"/></svg>';
