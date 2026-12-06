@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.13.0';
+  var APP_VERSION = '2.13.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -350,8 +350,9 @@
     var allow = newAllowance();
     var news = newList().length;
     var todayRec = S.days[dayKey()] || { r: 0, n: 0 };
-    var goal = Math.max(1, S.settings.newPerDay + 10);
     var done = todayRec.r;
+    var todayWork = due + Math.min(allow, news);
+    var goal = Math.max(1, done + todayWork);
     $('#goalDone').textContent = done;
     $('#goalTarget').textContent = goal;
     var pct = clamp(done / goal, 0, 1);
@@ -402,6 +403,8 @@
     var wrap = $('#deckList');
     var html = '';
     var decks = allDecks();
+    var mine = (S.customDecks || []).filter(function (d) { return d.cards && d.cards.length; });
+    if (mine.length) decks = mine.concat(BUILTIN);
     var shown = (deckShowAll || decks.length <= 6) ? decks : decks.slice(0, 6);
     shown.forEach(function (d) {
       var st = deckStats(d);
