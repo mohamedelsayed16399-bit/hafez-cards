@@ -449,3 +449,8 @@ canvas{width:100%;display:block}
 
 .td-quick{display:flex;padding:0 0 12px}
 .td-quick .btn{font-size:12px;padding:9px}
+.home-actions{display:flex;gap:8px;margin:0 0 14px}
+.home-actions .btn{flex:1;padding:10px 6px;font-size:13px;min-height:40px}
+.backup-nudge{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin-bottom:14px}
+.backup-nudge small{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.6}
+.backup-nudge .btn{white-space:nowrap;padding:10px 12px}

@@ -90,6 +90,16 @@
 
       <div class="card today-card" id="todayCard"></div>
 
+      <div class="home-actions" id="homeActions">
+        <button class="btn ghost" id="homeAddWord">+ كلمة</button>
+        <button class="btn ghost hidden" id="homeInstall">ثبّت التطبيق</button>
+        <button class="btn ghost" id="homeShare">شارك حافظ</button>
+      </div>
+      <div class="card backup-nudge hidden" id="backupNudge">
+        <div><b>نسخة احتياطية</b><small>عدّى أسبوع على آخر نسخة نزّلتها. نزّلها دلوقتي وتبقى في أمان.</small></div>
+        <button class="btn primary" id="backupNow">نزّل النسخة</button>
+      </div>
+
       <div class="quick-grid">
         <button class="quick" data-go="review"><span class="q-ic"><svg class="ic"><use href="#i-target"/></svg></span><b>مراجعة</b><small id="qDue">0 كلمة</small></button>
         <button class="quick" data-go="quiz"><span class="q-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><b>اختبار سريع</b><small>10 أسئلة</small></button>
@@ -464,6 +474,8 @@
         <button class="btn ghost wide" id="placeRedo">اختبار تحديد المستوى</button>
         <button class="btn ghost wide" id="exportBtn">تصدير نسخة احتياطية (JSON)</button>
         <button class="btn ghost wide" id="importBtn">استيراد نسخة احتياطية</button>
+        <button class="btn ghost wide hidden" id="autoRestoreBtn">رجّع آخر نسخة تلقائية</button>
+        <p class="fine" id="autoBackupInfo">بنحفظ نسخة تلقائية على الجهاز كل أسبوع. النسخة اللي بتنزّلها بإيدك هي الأضمن.</p>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
         <button class="btn ghost wide" id="csvBtn">استيراد بطاقات من CSV</button>
         <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden>

@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.9.0';
+  var APP_VERSION = '2.10.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -343,6 +343,7 @@
   }
   function renderHome() {
     renderTop();
+    renderHomeExtras();
     var due = dueList().length;
     var allow = newAllowance();
     var news = newList().length;
@@ -1091,13 +1092,20 @@
     var ok = $('#modalOk');
     ok.textContent = 'حفظ';
     ok.className = 'btn primary';
-    modalOk = function () {
+    var submit = function () {
       var vals = fields.map(function (f, i) { return ($('#fm' + i).value || '').trim(); });
       for (var i = 0; i < vals.length; i++) {
-        if (!vals[i] && !fields[i].optional) { toast('املأ: ' + fields[i].label); $('#modal').classList.remove('hidden'); return; }
+        if (!vals[i] && !fields[i].optional) {
+          toast('املأ: ' + fields[i].label);
+          $('#modal').classList.remove('hidden');
+          modalOk = submit; // keep the form alive after a failed check
+          var bad = $('#fm' + i); if (bad) bad.focus();
+          return;
+        }
       }
       onSubmit(vals);
     };
+    modalOk = submit;
     $('#modal').classList.remove('hidden');
     setTimeout(function () { var el = $('#fm0'); if (el) el.focus(); }, 60);
   }
@@ -1355,6 +1363,7 @@
     var slow = $('#setSlow');
     if (slow) slow.checked = Number(s.ttsRate) <= 0.55;
     $('#setTts').value = s.ttsRate; $('#setTtsVal').textContent = Number(s.ttsRate).toFixed(1) + '×';
+    renderAutoBackup();
     var hint = $('#setTtsHint');
     if (hint) hint.textContent = Number(s.ttsRate) <= 0.55 ? 'ده المستوى البطيء للمبتدئين' : 'كل ما زوّدت، النطق يبقى أسرع';
     $$('#themeSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme') === s.theme); });
@@ -1409,6 +1418,7 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
   $('#exportBtn').addEventListener('click', function () {
+    S.lastExport = now(); save();
     var data = { app: 'hafez', version: APP_VERSION, exportedAt: new Date().toISOString(), state: S };
     download('hafez-backup-' + dayKey() + '.json', JSON.stringify(data, null, 2));
     toast('النسخة اتحفظت');
@@ -1462,6 +1472,135 @@
     }, true);
   });
 
+
+  /* ---------------- share target, quick add, backup ---------------- */
+  var SHARED_DECK = 'deck:shared';
+  function sharedDeck() {
+    var d = null;
+    S.customDecks.forEach(function (x) { if (x.id === SHARED_DECK) d = x; });
+    if (!d) {
+      d = { id: SHARED_DECK, title: 'كلماتي', subtitle: 'كلمات ضفتها بإيدك أو شاركتها من تطبيقات تانية', icon: '📌', color: '#F5A623', builtin: false, cards: [] };
+      S.customDecks.push(d);
+    }
+    return d;
+  }
+  function hasArabic(t) { return /[\u0600-\u06FF]/.test(t); }
+  // turn shared text into a list of {en, ar}. One word per line, or "word - meaning" per line.
+  function parseShared(title, text) {
+    var raw = String(text || title || '').replace(/https?:\/\/\S+/g, ' ').trim();
+    if (!raw) return [];
+    var lines = raw.split(/\r?\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 40);
+    var out = [];
+    lines.forEach(function (l) {
+      var m = l.match(/^(.+?)\s*(?:[-–—=:،;|\t])\s*(.+)$/);
+      var en = l, ar = '';
+      if (m) {
+        if (hasArabic(m[2]) && !hasArabic(m[1])) { en = m[1]; ar = m[2]; }
+        else if (hasArabic(m[1]) && !hasArabic(m[2])) { en = m[2]; ar = m[1]; }
+      } else if (hasArabic(l)) {
+        return; // Arabic only line has no English to learn
+      }
+      en = en.replace(/^["'“”‘’(\[]+|["'“”‘’.,!?;:)\]]+$/g, '').trim();
+      if (!en || en.length > 120) return;
+      if (!ar) { var k = dictLookup(en); if (k) ar = k; }
+      out.push({ en: en, ar: ar });
+    });
+    return out;
+  }
+  function addWordFlow(queue, idx, added) {
+    queue = queue && queue.length ? queue : [{ en: '', ar: '' }];
+    idx = idx || 0; added = added || 0;
+    var it = queue[idx];
+    var left = queue.length - idx;
+    formModal('كلمة جديدة' + (queue.length > 1 ? ' (' + (idx + 1) + ' من ' + queue.length + ')' : ''), [
+      { label: 'الكلمة بالإنجليزي', placeholder: 'word', dir: 'ltr', value: it.en },
+      { label: 'المعنى بالعربي' + (it.ar ? '' : ' (اكتبه)'), placeholder: 'كلمة', value: it.ar },
+      { label: 'جملة مثال (اختياري)', placeholder: 'Example sentence', dir: 'ltr', optional: true }
+    ], function (v) {
+      var d = sharedDeck();
+      var dup = d.cards.some(function (c) { return c.en.toLowerCase() === v[0].toLowerCase(); });
+      if (!dup) {
+        d.cards.push({ id: 'custom:' + uid('c'), deck: d.id, en: v[0], ar: v[1], pos: '', ex: v[2], exAr: '' });
+        S.addedWords = (S.addedWords || 0) + 1;
+        added++;
+      }
+      save();
+      if (left > 1) { closeModal(); setTimeout(function () { addWordFlow(queue, idx + 1, added); }, 80); return; }
+      closeModal(); cardIndex(); renderHome();
+      toast(dup && !added ? 'الكلمة موجودة عندك' : 'اتضافت ' + added + ' في «كلماتي»');
+    });
+  }
+  function handleShareLaunch() {
+    var q = '';
+    try { q = location.search || ''; } catch (e) {}
+    if (!q || q.length < 2) return;
+    var sp;
+    try { sp = new URLSearchParams(q); } catch (e) { return; }
+    var title = sp.get('title') || '', text = sp.get('text') || '';
+    if (!title && !text) return;
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    S.sharedCount = (S.sharedCount || 0) + 1; save();
+    var items = parseShared(title, text);
+    if (!items.length) { toast('مفيش كلمة إنجليزي في اللي اتشارك'); return; }
+    S.onboarded = true;
+    var ob = $('#onboard'); if (ob) ob.style.display = 'none';
+    addWordFlow(items, 0, 0);
+  }
+  $('#homeAddWord').addEventListener('click', function () { addWordFlow(null); });
+
+  function renderHomeExtras() {
+    var inst = $('#homeInstall');
+    var standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+    if (inst) inst.classList.toggle('hidden', standalone || (navigator.standalone === true));
+    var nudge = $('#backupNudge');
+    if (nudge) {
+      var since = S.lastExport || S.createdAt || now();
+      var show = (S.totals && S.totals.reviews >= 20) && (now() - since > 7 * DAY);
+      nudge.classList.toggle('hidden', !show);
+    }
+  }
+  $('#homeInstall').addEventListener('click', function () { $('#installBtn').click(); });
+  $('#homeShare').addEventListener('click', function () {
+    var url = 'https://mohamedelsayed16399-bit.github.io/hafez-cards/';
+    var text = 'حافظ: بطاقات إنجليزي بتشتغل بدون نت، فيها كلمات الشغل والسفر وألعاب. مجاني.';
+    if (navigator.share) { navigator.share({ title: 'حافظ', text: text, url: url }).catch(function () {}); return; }
+    var full = text + ' ' + url;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(function () { toast('الرابط اتنسخ'); }, function () { toast(url); });
+    } else { toast(url); }
+  });
+  $('#backupNow').addEventListener('click', function () { $('#exportBtn').click(); renderHomeExtras(); });
+
+  var AUTO_KEY = 'hafez.backup.v1';
+  function autoSnapshot() {
+    try {
+      var cur = JSON.parse(localStorage.getItem(AUTO_KEY) || 'null');
+      var worth = (S.totals && S.totals.reviews > 0) || S.customDecks.length;
+      if (!worth) return;
+      if (cur && now() - cur.at < 7 * DAY) return;
+      localStorage.setItem(AUTO_KEY, JSON.stringify({ at: now(), version: APP_VERSION, state: S }));
+    } catch (e) {}
+  }
+  function autoBackupInfo() {
+    try { return JSON.parse(localStorage.getItem(AUTO_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function renderAutoBackup() {
+    var b = autoBackupInfo(), btn = $('#autoRestoreBtn'), info = $('#autoBackupInfo');
+    if (!btn || !info) return;
+    btn.classList.toggle('hidden', !b);
+    if (b) {
+      var d = new Date(b.at);
+      btn.textContent = 'رجّع آخر نسخة تلقائية (' + d.getDate() + '/' + (d.getMonth() + 1) + ')';
+    }
+  }
+  $('#autoRestoreBtn').addEventListener('click', function () {
+    var b = autoBackupInfo(); if (!b || !b.state) return;
+    confirmBox('استرجاع النسخة التلقائية', 'هيتبدّل تقدّمك الحالي بالنسخة المحفوظة تلقائيًا من ' + new Date(b.at).toLocaleDateString('ar-EG') + '. متأكد؟', 'استرجع', function () {
+      S = Object.assign(defaultState(), b.state); S.settings = Object.assign(defaultState().settings, b.state.settings || {});
+      save(); applyTheme(); cardIndex(); show('home'); toast('اترجّعت النسخة');
+    }, true);
+  });
+
   /* ---------------- install / pwa ---------------- */
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -1481,7 +1620,7 @@
       toast('من قائمة المتصفح: إضافة إلى الشاشة الرئيسية');
     }
   });
-  window.addEventListener('appinstalled', function () { toast('اتثبّت على الشاشة الرئيسية'); });
+  window.addEventListener('appinstalled', function () { toast('اتثبّت على الشاشة الرئيسية'); renderHomeExtras(); });
 
 
   /* ---------------- word of the day ---------------- */
@@ -2161,7 +2300,9 @@
   function boot() {
     applyTheme();
     cardIndex();
+    autoSnapshot();
     show('home');
+    handleShareLaunch();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('sw.js').catch(function () {});
     }
