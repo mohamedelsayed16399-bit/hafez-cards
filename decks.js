@@ -1232,5 +1232,937 @@ window.HAFEZ_DECKS = [
       { en: "decision", ar: "قرار", pos: "اسم", ex: "It was a difficult decision.", exAr: "كان قرار صعب." },
       { en: "deliver", ar: "يوصّل / يسلّم", pos: "فعل", ex: "They deliver food in thirty minutes.", exAr: "بيوصلوا الأكل في نص ساعة." }
     ]
+  },
+  {
+    "id": "money",
+    "title": "فلوس وتسوق",
+    "subtitle": "البيع والشراء والبنك والفواتير",
+    "icon": "📚",
+    "color": "#E8B931",
+    "cards": [
+      {
+        "en": "discount",
+        "ar": "خصم",
+        "pos": "اسم",
+        "ex": "There is a ten percent discount today.",
+        "exAr": "فيه خصم عشرة في المية النهارده."
+      },
+      {
+        "en": "receipt",
+        "ar": "إيصال",
+        "pos": "اسم",
+        "ex": "Please keep the receipt.",
+        "exAr": "احتفظ بالإيصال لو سمحت."
+      },
+      {
+        "en": "cash",
+        "ar": "كاش / نقدي",
+        "pos": "اسم",
+        "ex": "Do you pay by cash or by card?",
+        "exAr": "بتدفع كاش ولا بالكارت؟"
+      },
+      {
+        "en": "coin",
+        "ar": "عملة معدنية",
+        "pos": "اسم",
+        "ex": "I only have one coin.",
+        "exAr": "معايا عملة واحدة بس."
+      },
+      {
+        "en": "afford",
+        "ar": "يقدر يشتري",
+        "pos": "فعل",
+        "ex": "I cannot afford a new car.",
+        "exAr": "مش قادر أشتري عربية جديدة."
+      },
+      {
+        "en": "earn",
+        "ar": "يكسب",
+        "pos": "فعل",
+        "ex": "She earns a good salary.",
+        "exAr": "هي بتكسب مرتب كويس."
+      },
+      {
+        "en": "loan",
+        "ar": "قرض",
+        "pos": "اسم",
+        "ex": "He took a loan to buy a flat.",
+        "exAr": "خد قرض عشان يشتري شقة."
+      },
+      {
+        "en": "debt",
+        "ar": "دين",
+        "pos": "اسم",
+        "ex": "I want to pay my debts this year.",
+        "exAr": "عايز أسدد ديوني السنة دي."
+      },
+      {
+        "en": "owe",
+        "ar": "مدين بـ",
+        "pos": "فعل",
+        "ex": "I owe you fifty pounds.",
+        "exAr": "أنا مدين لك بخمسين جنيه."
+      },
+      {
+        "en": "size",
+        "ar": "مقاس",
+        "pos": "اسم",
+        "ex": "What size do you wear?",
+        "exAr": "بتلبس مقاس كام؟"
+      },
+      {
+        "en": "fit",
+        "ar": "يظبط / مناسب",
+        "pos": "فعل",
+        "ex": "These shoes do not fit me.",
+        "exAr": "الجزمة دي مش مظبوطة على رجلي."
+      },
+      {
+        "en": "try on",
+        "ar": "يجرّب لبس",
+        "pos": "عبارة",
+        "ex": "Can I try on this jacket?",
+        "exAr": "ممكن أجرب الجاكيت ده؟"
+      },
+      {
+        "en": "queue",
+        "ar": "طابور",
+        "pos": "اسم",
+        "ex": "There was a long queue at the bank.",
+        "exAr": "كان فيه طابور طويل في البنك."
+      },
+      {
+        "en": "order",
+        "ar": "طلب / يطلب",
+        "pos": "اسم",
+        "ex": "I want to cancel my order.",
+        "exAr": "عايز ألغي طلبي."
+      },
+      {
+        "en": "delivery",
+        "ar": "توصيل",
+        "pos": "اسم",
+        "ex": "Delivery takes three days.",
+        "exAr": "التوصيل بياخد تلات أيام."
+      },
+      {
+        "en": "shipping",
+        "ar": "شحن",
+        "pos": "اسم",
+        "ex": "Shipping is free for orders over two hundred pounds.",
+        "exAr": "الشحن مجاني للطلبات فوق مئتين جنيه."
+      },
+      {
+        "en": "cart",
+        "ar": "عربية التسوق / سلة",
+        "pos": "اسم",
+        "ex": "I added the shoes to my cart.",
+        "exAr": "ضفت الجزمة في السلة."
+      },
+      {
+        "en": "warranty",
+        "ar": "ضمان",
+        "pos": "اسم",
+        "ex": "The laptop has a two year warranty.",
+        "exAr": "اللابتوب عليه ضمان سنتين."
+      },
+      {
+        "en": "brand",
+        "ar": "ماركة",
+        "pos": "اسم",
+        "ex": "Which brand do you prefer?",
+        "exAr": "بتفضل أنهي ماركة؟"
+      },
+      {
+        "en": "bargain",
+        "ar": "فرصة / يفاصل",
+        "pos": "اسم",
+        "ex": "At that price it is a bargain.",
+        "exAr": "بالسعر ده دي فرصة."
+      },
+      {
+        "en": "tax",
+        "ar": "ضريبة",
+        "pos": "اسم",
+        "ex": "The price includes tax.",
+        "exAr": "السعر شامل الضريبة."
+      },
+      {
+        "en": "fee",
+        "ar": "رسوم",
+        "pos": "اسم",
+        "ex": "There is a small fee for this service.",
+        "exAr": "فيه رسوم بسيطة على الخدمة دي."
+      },
+      {
+        "en": "subscription",
+        "ar": "اشتراك",
+        "pos": "اسم",
+        "ex": "I cancelled my subscription last week.",
+        "exAr": "لغيت اشتراكي الأسبوع اللي فات."
+      },
+      {
+        "en": "deposit",
+        "ar": "يودّع / عربون",
+        "pos": "اسم",
+        "ex": "You need to pay a deposit first.",
+        "exAr": "لازم تدفع عربون الأول."
+      },
+      {
+        "en": "withdraw",
+        "ar": "يسحب",
+        "pos": "فعل",
+        "ex": "I withdrew some cash from the machine.",
+        "exAr": "سحبت شوية كاش من الماكينة."
+      },
+      {
+        "en": "income",
+        "ar": "دخل",
+        "pos": "اسم",
+        "ex": "Her income is low.",
+        "exAr": "دخلها قليل."
+      },
+      {
+        "en": "profit",
+        "ar": "ربح",
+        "pos": "اسم",
+        "ex": "The shop made a big profit.",
+        "exAr": "المحل حقق ربح كبير."
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "title": "التكنولوجيا والنت",
+    "subtitle": "الموبايل والتطبيقات والإنترنت",
+    "icon": "📚",
+    "color": "#4FC3F7",
+    "cards": [
+      {
+        "en": "username",
+        "ar": "اسم المستخدم",
+        "pos": "اسم",
+        "ex": "Type your username here.",
+        "exAr": "اكتب اسم المستخدم هنا."
+      },
+      {
+        "en": "download",
+        "ar": "ينزّل",
+        "pos": "فعل",
+        "ex": "I downloaded the app yesterday.",
+        "exAr": "نزلت التطبيق إمبارح."
+      },
+      {
+        "en": "upload",
+        "ar": "يرفع",
+        "pos": "فعل",
+        "ex": "Upload the file before noon.",
+        "exAr": "ارفع الملف قبل الضهر."
+      },
+      {
+        "en": "install",
+        "ar": "يثبّت",
+        "pos": "فعل",
+        "ex": "I need to install the update.",
+        "exAr": "لازم أثبت التحديث."
+      },
+      {
+        "en": "update",
+        "ar": "تحديث",
+        "pos": "اسم",
+        "ex": "The update fixed the problem.",
+        "exAr": "التحديث حل المشكلة."
+      },
+      {
+        "en": "battery",
+        "ar": "بطارية",
+        "pos": "اسم",
+        "ex": "My phone battery is almost dead.",
+        "exAr": "بطارية موبايلي قربت تخلص."
+      },
+      {
+        "en": "charger",
+        "ar": "شاحن",
+        "pos": "اسم",
+        "ex": "Do you have a charger?",
+        "exAr": "معاك شاحن؟"
+      },
+      {
+        "en": "website",
+        "ar": "موقع إلكتروني",
+        "pos": "اسم",
+        "ex": "Visit our website for more information.",
+        "exAr": "زور موقعنا لمعلومات أكتر."
+      },
+      {
+        "en": "link",
+        "ar": "رابط",
+        "pos": "اسم",
+        "ex": "Click the link in the message.",
+        "exAr": "اضغط على الرابط في الرسالة."
+      },
+      {
+        "en": "attachment",
+        "ar": "مرفق",
+        "pos": "اسم",
+        "ex": "Open the attachment, please.",
+        "exAr": "افتح المرفق لو سمحت."
+      },
+      {
+        "en": "folder",
+        "ar": "مجلد",
+        "pos": "اسم",
+        "ex": "Put the photos in a new folder.",
+        "exAr": "حط الصور في مجلد جديد."
+      },
+      {
+        "en": "delete",
+        "ar": "يمسح",
+        "pos": "فعل",
+        "ex": "Do not delete that message.",
+        "exAr": "ماتمسحش الرسالة دي."
+      },
+      {
+        "en": "search",
+        "ar": "يبحث",
+        "pos": "فعل",
+        "ex": "I searched online for a cheap flight.",
+        "exAr": "بحثت على النت عن طيارة رخيصة."
+      },
+      {
+        "en": "online",
+        "ar": "أونلاين",
+        "pos": "ظرف",
+        "ex": "You can pay online.",
+        "exAr": "تقدر تدفع أونلاين."
+      },
+      {
+        "en": "offline",
+        "ar": "أوفلاين",
+        "pos": "صفة",
+        "ex": "The app also works offline.",
+        "exAr": "التطبيق بيشتغل أوفلاين كمان."
+      },
+      {
+        "en": "signal",
+        "ar": "إشارة / شبكة",
+        "pos": "اسم",
+        "ex": "There is no signal in the lift.",
+        "exAr": "مفيش شبكة في الأسانسير."
+      },
+      {
+        "en": "network",
+        "ar": "شبكة",
+        "pos": "اسم",
+        "ex": "The network is down.",
+        "exAr": "الشبكة واقعة."
+      },
+      {
+        "en": "connect",
+        "ar": "يتصل / يوصّل",
+        "pos": "فعل",
+        "ex": "I cannot connect to the internet.",
+        "exAr": "مش قادر أتصل بالنت."
+      },
+      {
+        "en": "wifi",
+        "ar": "واي فاي",
+        "pos": "اسم",
+        "ex": "What is the wifi password?",
+        "exAr": "إيه باسورد الواي فاي؟"
+      },
+      {
+        "en": "speed",
+        "ar": "سرعة",
+        "pos": "اسم",
+        "ex": "My internet speed is very low.",
+        "exAr": "سرعة النت عندي بطيئة جدًا."
+      },
+      {
+        "en": "error",
+        "ar": "خطأ",
+        "pos": "اسم",
+        "ex": "An error appeared on the screen.",
+        "exAr": "ظهر خطأ على الشاشة."
+      },
+      {
+        "en": "bug",
+        "ar": "عيب في البرنامج",
+        "pos": "اسم",
+        "ex": "We found a bug in the app.",
+        "exAr": "لقينا عيب في التطبيق."
+      },
+      {
+        "en": "turn on",
+        "ar": "يشغّل",
+        "pos": "عبارة",
+        "ex": "Turn on the light, please.",
+        "exAr": "شغل النور لو سمحت."
+      },
+      {
+        "en": "turn off",
+        "ar": "يطفي",
+        "pos": "عبارة",
+        "ex": "Turn off your phone in the cinema.",
+        "exAr": "اقفل موبايلك في السينما."
+      },
+      {
+        "en": "log in",
+        "ar": "يسجّل دخول",
+        "pos": "عبارة",
+        "ex": "I cannot log in to my account.",
+        "exAr": "مش قادر أسجل دخول لحسابي."
+      },
+      {
+        "en": "log out",
+        "ar": "يسجّل خروج",
+        "pos": "عبارة",
+        "ex": "Remember to log out.",
+        "exAr": "افتكر تسجل خروج."
+      },
+      {
+        "en": "sign up",
+        "ar": "يشترك / ينشئ حساب",
+        "pos": "عبارة",
+        "ex": "Sign up to get a free trial.",
+        "exAr": "اشترك عشان تاخد تجربة مجانية."
+      },
+      {
+        "en": "notification",
+        "ar": "إشعار",
+        "pos": "اسم",
+        "ex": "I got a notification from the bank.",
+        "exAr": "جالي إشعار من البنك."
+      },
+      {
+        "en": "setting",
+        "ar": "إعداد",
+        "pos": "اسم",
+        "ex": "Change the setting in the menu.",
+        "exAr": "غيّر الإعداد من القايمة."
+      },
+      {
+        "en": "camera",
+        "ar": "كاميرا",
+        "pos": "اسم",
+        "ex": "The camera on this phone is great.",
+        "exAr": "الكاميرا في الموبايل ده ممتازة."
+      },
+      {
+        "en": "photo",
+        "ar": "صورة",
+        "pos": "اسم",
+        "ex": "Send me the photo.",
+        "exAr": "ابعتلي الصورة."
+      },
+      {
+        "en": "video",
+        "ar": "فيديو",
+        "pos": "اسم",
+        "ex": "I watched a short video.",
+        "exAr": "اتفرجت على فيديو قصير."
+      },
+      {
+        "en": "app",
+        "ar": "تطبيق",
+        "pos": "اسم",
+        "ex": "This app is free.",
+        "exAr": "التطبيق ده مجاني."
+      },
+      {
+        "en": "program",
+        "ar": "برنامج",
+        "pos": "اسم",
+        "ex": "I use this program at work.",
+        "exAr": "بستخدم البرنامج ده في الشغل."
+      },
+      {
+        "en": "printer",
+        "ar": "طابعة",
+        "pos": "اسم",
+        "ex": "The printer is out of paper.",
+        "exAr": "الطابعة خلص منها الورق."
+      }
+    ]
+  },
+  {
+    "id": "feel",
+    "title": "مشاعر وشخصية",
+    "subtitle": "وصف الإحساس والطباع",
+    "icon": "📚",
+    "color": "#F06292",
+    "cards": [
+      {
+        "en": "proud",
+        "ar": "فخور",
+        "pos": "صفة",
+        "ex": "I am proud of my brother.",
+        "exAr": "أنا فخور بأخويا."
+      },
+      {
+        "en": "jealous",
+        "ar": "غيران",
+        "pos": "صفة",
+        "ex": "She was jealous of her friend.",
+        "exAr": "كانت غيرانة من صاحبتها."
+      },
+      {
+        "en": "lonely",
+        "ar": "وحيد",
+        "pos": "صفة",
+        "ex": "He feels lonely in the new city.",
+        "exAr": "حاسس إنه وحيد في المدينة الجديدة."
+      },
+      {
+        "en": "embarrassed",
+        "ar": "محرج",
+        "pos": "صفة",
+        "ex": "I was embarrassed when I forgot his name.",
+        "exAr": "اتحرجت لما نسيت اسمه."
+      },
+      {
+        "en": "disappointed",
+        "ar": "خايب الأمل",
+        "pos": "صفة",
+        "ex": "We were disappointed with the result.",
+        "exAr": "اتخيب أملنا في النتيجة."
+      },
+      {
+        "en": "excited",
+        "ar": "متحمس",
+        "pos": "صفة",
+        "ex": "I am excited about the trip.",
+        "exAr": "أنا متحمس للرحلة."
+      },
+      {
+        "en": "bored",
+        "ar": "زهقان",
+        "pos": "صفة",
+        "ex": "The children are bored.",
+        "exAr": "الأطفال زهقانين."
+      },
+      {
+        "en": "stressed",
+        "ar": "متوتر / تحت ضغط",
+        "pos": "صفة",
+        "ex": "I feel stressed before exams.",
+        "exAr": "بحس بضغط قبل الامتحانات."
+      },
+      {
+        "en": "relaxed",
+        "ar": "مرتاح",
+        "pos": "صفة",
+        "ex": "He looks relaxed on holiday.",
+        "exAr": "باين مرتاح في الإجازة."
+      },
+      {
+        "en": "calm",
+        "ar": "هادي",
+        "pos": "صفة",
+        "ex": "Stay calm and speak slowly.",
+        "exAr": "خليك هادي وتكلم ببطء."
+      },
+      {
+        "en": "upset",
+        "ar": "زعلان",
+        "pos": "صفة",
+        "ex": "She is upset about the news.",
+        "exAr": "هي زعلانة من الخبر."
+      },
+      {
+        "en": "scared",
+        "ar": "خايف",
+        "pos": "صفة",
+        "ex": "The child is scared of dogs.",
+        "exAr": "الطفل خايف من الكلاب."
+      },
+      {
+        "en": "surprised",
+        "ar": "متفاجئ",
+        "pos": "صفة",
+        "ex": "I was surprised to see him there.",
+        "exAr": "اتفاجئت لما شفته هناك."
+      },
+      {
+        "en": "patient",
+        "ar": "صبور",
+        "pos": "صفة",
+        "ex": "You need to be patient with kids.",
+        "exAr": "لازم تبقى صبور مع الأطفال."
+      },
+      {
+        "en": "polite",
+        "ar": "مؤدب",
+        "pos": "صفة",
+        "ex": "He is always polite to customers.",
+        "exAr": "هو دايمًا مؤدب مع العملاء."
+      },
+      {
+        "en": "rude",
+        "ar": "وقح",
+        "pos": "صفة",
+        "ex": "It is rude to interrupt people.",
+        "exAr": "مقاطعة الناس قلة ذوق."
+      },
+      {
+        "en": "honest",
+        "ar": "أمين / صادق",
+        "pos": "صفة",
+        "ex": "Please be honest with me.",
+        "exAr": "من فضلك كن صريح معايا."
+      },
+      {
+        "en": "shy",
+        "ar": "خجول",
+        "pos": "صفة",
+        "ex": "My sister is very shy.",
+        "exAr": "أختي خجولة جدًا."
+      },
+      {
+        "en": "friendly",
+        "ar": "ودود",
+        "pos": "صفة",
+        "ex": "The staff were very friendly.",
+        "exAr": "الموظفين كانوا ودودين جدًا."
+      },
+      {
+        "en": "generous",
+        "ar": "كريم",
+        "pos": "صفة",
+        "ex": "He is generous with his friends.",
+        "exAr": "هو كريم مع صحابه."
+      },
+      {
+        "en": "lazy",
+        "ar": "كسول",
+        "pos": "صفة",
+        "ex": "I felt lazy on Friday.",
+        "exAr": "حسيت بكسل يوم الجمعة."
+      },
+      {
+        "en": "hard-working",
+        "ar": "مجتهد",
+        "pos": "صفة",
+        "ex": "She is a hard-working student.",
+        "exAr": "هي طالبة مجتهدة."
+      },
+      {
+        "en": "careful",
+        "ar": "حريص",
+        "pos": "صفة",
+        "ex": "Be careful on the stairs.",
+        "exAr": "خلي بالك على السلم."
+      },
+      {
+        "en": "careless",
+        "ar": "مهمل",
+        "pos": "صفة",
+        "ex": "A careless mistake cost us money.",
+        "exAr": "غلطة إهمال كلفتنا فلوس."
+      },
+      {
+        "en": "creative",
+        "ar": "مبدع",
+        "pos": "صفة",
+        "ex": "She has a creative mind.",
+        "exAr": "عندها عقل مبدع."
+      },
+      {
+        "en": "mood",
+        "ar": "مزاج",
+        "pos": "اسم",
+        "ex": "He is in a good mood today.",
+        "exAr": "هو مزاجه كويس النهارده."
+      },
+      {
+        "en": "feeling",
+        "ar": "إحساس",
+        "pos": "اسم",
+        "ex": "I have a good feeling about this.",
+        "exAr": "عندي إحساس كويس تجاه ده."
+      },
+      {
+        "en": "trust",
+        "ar": "يثق",
+        "pos": "فعل",
+        "ex": "I trust my manager.",
+        "exAr": "أنا واثق في مديري."
+      },
+      {
+        "en": "worry",
+        "ar": "يقلق",
+        "pos": "فعل",
+        "ex": "Do not worry, it is fine.",
+        "exAr": "ماتقلقش، الموضوع تمام."
+      },
+      {
+        "en": "hope",
+        "ar": "يأمل",
+        "pos": "فعل",
+        "ex": "I hope you feel better soon.",
+        "exAr": "أتمنى تبقى أحسن قريب."
+      },
+      {
+        "en": "miss",
+        "ar": "يفتقد / يفوّت",
+        "pos": "فعل",
+        "ex": "I miss my family.",
+        "exAr": "وحشتني عيلتي."
+      },
+      {
+        "en": "enjoy",
+        "ar": "يستمتع",
+        "pos": "فعل",
+        "ex": "I enjoy walking by the sea.",
+        "exAr": "بستمتع بالمشي جنب البحر."
+      }
+    ]
+  },
+  {
+    "id": "link",
+    "title": "كلمات الربط والظروف",
+    "subtitle": "كلمات تربط الجمل وتوضح التكرار والوقت",
+    "icon": "📚",
+    "color": "#81C784",
+    "cards": [
+      {
+        "en": "however",
+        "ar": "لكن / ومع ذلك",
+        "pos": "رابط",
+        "ex": "It is cheap. However, it is not good.",
+        "exAr": "رخيص. لكن مش كويس."
+      },
+      {
+        "en": "although",
+        "ar": "رغم إن",
+        "pos": "رابط",
+        "ex": "Although it was late, we kept working.",
+        "exAr": "رغم إن الوقت اتأخر، كملنا شغل."
+      },
+      {
+        "en": "because of",
+        "ar": "بسبب",
+        "pos": "رابط",
+        "ex": "We stayed home because of the rain.",
+        "exAr": "قعدنا في البيت بسبب المطر."
+      },
+      {
+        "en": "therefore",
+        "ar": "لذلك",
+        "pos": "رابط",
+        "ex": "It was closed, therefore we left.",
+        "exAr": "كان مقفول، علشان كده مشينا."
+      },
+      {
+        "en": "besides",
+        "ar": "فضلًا عن / كمان",
+        "pos": "رابط",
+        "ex": "Besides, it is too far.",
+        "exAr": "وبعدين، هو بعيد أوي."
+      },
+      {
+        "en": "instead",
+        "ar": "بدل كده",
+        "pos": "ظرف",
+        "ex": "We took a taxi instead.",
+        "exAr": "خدنا تاكسي بدل كده."
+      },
+      {
+        "en": "instead of",
+        "ar": "بدل",
+        "pos": "رابط",
+        "ex": "Drink water instead of soda.",
+        "exAr": "اشرب مية بدل الصودا."
+      },
+      {
+        "en": "unless",
+        "ar": "إلا إذا",
+        "pos": "رابط",
+        "ex": "I will not go unless you come.",
+        "exAr": "مش هروح إلا لو جيت."
+      },
+      {
+        "en": "while",
+        "ar": "بينما / وقت ما",
+        "pos": "رابط",
+        "ex": "I listened to music while I worked.",
+        "exAr": "سمعت موسيقى وأنا بشتغل."
+      },
+      {
+        "en": "during",
+        "ar": "أثناء",
+        "pos": "رابط",
+        "ex": "Please stay quiet during the film.",
+        "exAr": "اسكت أثناء الفيلم لو سمحت."
+      },
+      {
+        "en": "before",
+        "ar": "قبل",
+        "pos": "رابط",
+        "ex": "Call me before you leave.",
+        "exAr": "كلمني قبل ما تمشي."
+      },
+      {
+        "en": "after",
+        "ar": "بعد",
+        "pos": "رابط",
+        "ex": "We ate after the meeting.",
+        "exAr": "أكلنا بعد الاجتماع."
+      },
+      {
+        "en": "since",
+        "ar": "منذ / لأن",
+        "pos": "رابط",
+        "ex": "I have lived here since 2020.",
+        "exAr": "عايش هنا من سنة ألفين وعشرين."
+      },
+      {
+        "en": "until",
+        "ar": "حتى",
+        "pos": "رابط",
+        "ex": "Wait here until I come back.",
+        "exAr": "استنى هنا لحد ما أرجع."
+      },
+      {
+        "en": "as soon as",
+        "ar": "بمجرد",
+        "pos": "رابط",
+        "ex": "Call me as soon as you arrive.",
+        "exAr": "كلمني أول ما توصل."
+      },
+      {
+        "en": "so",
+        "ar": "علشان كده / لذلك",
+        "pos": "رابط",
+        "ex": "I was hungry, so I ate.",
+        "exAr": "كنت جعان، فأكلت."
+      },
+      {
+        "en": "but",
+        "ar": "لكن",
+        "pos": "رابط",
+        "ex": "I like tea but not coffee.",
+        "exAr": "بحب الشاي بس مش القهوة."
+      },
+      {
+        "en": "or",
+        "ar": "أو",
+        "pos": "رابط",
+        "ex": "Tea or coffee?",
+        "exAr": "شاي ولا قهوة؟"
+      },
+      {
+        "en": "both",
+        "ar": "الاتنين",
+        "pos": "ضمير",
+        "ex": "Both answers are correct.",
+        "exAr": "الإجابتين صح."
+      },
+      {
+        "en": "either",
+        "ar": "واحد من الاتنين",
+        "pos": "ضمير",
+        "ex": "You can have either one.",
+        "exAr": "تقدر تاخد أي واحد فيهم."
+      },
+      {
+        "en": "neither",
+        "ar": "ولا واحد",
+        "pos": "ضمير",
+        "ex": "Neither of them came.",
+        "exAr": "ولا واحد فيهم جه."
+      },
+      {
+        "en": "maybe",
+        "ar": "يمكن",
+        "pos": "ظرف",
+        "ex": "Maybe we can meet on Sunday.",
+        "exAr": "يمكن نتقابل يوم الأحد."
+      },
+      {
+        "en": "probably",
+        "ar": "غالبًا",
+        "pos": "ظرف",
+        "ex": "It will probably rain tonight.",
+        "exAr": "غالبًا هتمطر الليلة."
+      },
+      {
+        "en": "actually",
+        "ar": "في الحقيقة",
+        "pos": "ظرف",
+        "ex": "Actually, I do not like fish.",
+        "exAr": "في الحقيقة أنا مابحبش السمك."
+      },
+      {
+        "en": "usually",
+        "ar": "عادةً",
+        "pos": "ظرف",
+        "ex": "I usually wake up at six.",
+        "exAr": "عادةً بصحى الساعة ستة."
+      },
+      {
+        "en": "often",
+        "ar": "كتير",
+        "pos": "ظرف",
+        "ex": "We often eat out on Fridays.",
+        "exAr": "بنأكل بره كتير يوم الجمعة."
+      },
+      {
+        "en": "already",
+        "ar": "بالفعل",
+        "pos": "ظرف",
+        "ex": "I have already eaten.",
+        "exAr": "أنا أكلت فعلًا."
+      },
+      {
+        "en": "yet",
+        "ar": "لسه / حتى الآن",
+        "pos": "ظرف",
+        "ex": "Have you finished yet?",
+        "exAr": "خلصت لسه؟"
+      },
+      {
+        "en": "just",
+        "ar": "لسه / فقط",
+        "pos": "ظرف",
+        "ex": "I have just arrived.",
+        "exAr": "أنا لسه واصل."
+      },
+      {
+        "en": "almost",
+        "ar": "تقريبًا",
+        "pos": "ظرف",
+        "ex": "We are almost there.",
+        "exAr": "إحنا قربنا نوصل."
+      },
+      {
+        "en": "quite",
+        "ar": "إلى حد ما",
+        "pos": "ظرف",
+        "ex": "The film was quite good.",
+        "exAr": "الفيلم كان حلو نوعًا ما."
+      },
+      {
+        "en": "too",
+        "ar": "زيادة عن اللزوم",
+        "pos": "ظرف",
+        "ex": "This coffee is too hot.",
+        "exAr": "القهوة دي سخنة أوي."
+      },
+      {
+        "en": "enough",
+        "ar": "كفاية",
+        "pos": "ظرف",
+        "ex": "Is this enough?",
+        "exAr": "ده كفاية؟"
+      },
+      {
+        "en": "anymore",
+        "ar": "بعد كده / لم يعد",
+        "pos": "ظرف",
+        "ex": "I do not live there anymore.",
+        "exAr": "مابقيتش عايش هناك."
+      }
+    ]
   }
 ];

@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.8.0';
+  var APP_VERSION = '2.9.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -1883,7 +1883,7 @@
         '<button class="btn ghost td-btn" id="placeStart">اختبار</button></div>';
     }
     html += '<div class="td-row"><span class="td-ic"><svg class="ic"><use href="#i-book"/></svg></span>' +
-      '<div class="td-body"><b>اقرأ نص قصير</b><small>6 نصوص إنجليزي — اضغط أي كلمة تشوف معناها</small></div>' +
+      '<div class="td-body"><b>اقرأ نص قصير</b><small>' + READINGS.length + ' نصًا إنجليزيًا — اضغط أي كلمة تشوف معناها</small></div>' +
       '<button class="btn ghost td-btn" data-go="read">اقرأ</button></div>';
     box.innerHTML = html;
     var ps = $('#planStart');
