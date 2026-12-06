@@ -1256,7 +1256,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "cash",
-        "ar": "كاش / نقدي",
+        "ar": "نقد (كاش)",
         "pos": "اسم",
         "ex": "Do you pay by cash or by card?",
         "exAr": "بتدفع كاش ولا بالكارت؟"
@@ -1267,13 +1267,6 @@ window.HAFEZ_DECKS = [
         "pos": "اسم",
         "ex": "I only have one coin.",
         "exAr": "معايا عملة واحدة بس."
-      },
-      {
-        "en": "afford",
-        "ar": "يقدر يشتري",
-        "pos": "فعل",
-        "ex": "I cannot afford a new car.",
-        "exAr": "مش قادر أشتري عربية جديدة."
       },
       {
         "en": "earn",
@@ -1297,13 +1290,6 @@ window.HAFEZ_DECKS = [
         "exAr": "عايز أسدد ديوني السنة دي."
       },
       {
-        "en": "owe",
-        "ar": "مدين بـ",
-        "pos": "فعل",
-        "ex": "I owe you fifty pounds.",
-        "exAr": "أنا مدين لك بخمسين جنيه."
-      },
-      {
         "en": "size",
         "ar": "مقاس",
         "pos": "اسم",
@@ -1312,17 +1298,10 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "fit",
-        "ar": "يظبط / مناسب",
+        "ar": "يناسب",
         "pos": "فعل",
         "ex": "These shoes do not fit me.",
         "exAr": "الجزمة دي مش مظبوطة على رجلي."
-      },
-      {
-        "en": "try on",
-        "ar": "يجرّب لبس",
-        "pos": "عبارة",
-        "ex": "Can I try on this jacket?",
-        "exAr": "ممكن أجرب الجاكيت ده؟"
       },
       {
         "en": "queue",
@@ -1333,7 +1312,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "order",
-        "ar": "طلب / يطلب",
+        "ar": "طلب",
         "pos": "اسم",
         "ex": "I want to cancel my order.",
         "exAr": "عايز ألغي طلبي."
@@ -1346,18 +1325,11 @@ window.HAFEZ_DECKS = [
         "exAr": "التوصيل بياخد تلات أيام."
       },
       {
-        "en": "shipping",
-        "ar": "شحن",
-        "pos": "اسم",
-        "ex": "Shipping is free for orders over two hundred pounds.",
-        "exAr": "الشحن مجاني للطلبات فوق مئتين جنيه."
-      },
-      {
         "en": "cart",
-        "ar": "عربية التسوق / سلة",
+        "ar": "عربة",
         "pos": "اسم",
-        "ex": "I added the shoes to my cart.",
-        "exAr": "ضفت الجزمة في السلة."
+        "ex": "The farmer pushed the cart to the market.",
+        "exAr": "الفلاح دفع العربة للسوق."
       },
       {
         "en": "warranty",
@@ -1375,7 +1347,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "bargain",
-        "ar": "فرصة / يفاصل",
+        "ar": "صفقة",
         "pos": "اسم",
         "ex": "At that price it is a bargain.",
         "exAr": "بالسعر ده دي فرصة."
@@ -1403,7 +1375,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "deposit",
-        "ar": "يودّع / عربون",
+        "ar": "عربون / وديعة",
         "pos": "اسم",
         "ex": "You need to pay a deposit first.",
         "exAr": "لازم تدفع عربون الأول."
@@ -1453,20 +1425,6 @@ window.HAFEZ_DECKS = [
         "exAr": "نزلت التطبيق إمبارح."
       },
       {
-        "en": "upload",
-        "ar": "يرفع",
-        "pos": "فعل",
-        "ex": "Upload the file before noon.",
-        "exAr": "ارفع الملف قبل الضهر."
-      },
-      {
-        "en": "install",
-        "ar": "يثبّت",
-        "pos": "فعل",
-        "ex": "I need to install the update.",
-        "exAr": "لازم أثبت التحديث."
-      },
-      {
         "en": "update",
         "ar": "تحديث",
         "pos": "اسم",
@@ -1489,7 +1447,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "website",
-        "ar": "موقع إلكتروني",
+        "ar": "موقع ويب",
         "pos": "اسم",
         "ex": "Visit our website for more information.",
         "exAr": "زور موقعنا لمعلومات أكتر."
@@ -1517,7 +1475,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "delete",
-        "ar": "يمسح",
+        "ar": "يحذف",
         "pos": "فعل",
         "ex": "Do not delete that message.",
         "exAr": "ماتمسحش الرسالة دي."
@@ -1530,25 +1488,18 @@ window.HAFEZ_DECKS = [
         "exAr": "بحثت على النت عن طيارة رخيصة."
       },
       {
-        "en": "online",
-        "ar": "أونلاين",
-        "pos": "ظرف",
-        "ex": "You can pay online.",
-        "exAr": "تقدر تدفع أونلاين."
-      },
-      {
         "en": "offline",
-        "ar": "أوفلاين",
+        "ar": "غير متصل (أوفلاين)",
         "pos": "صفة",
         "ex": "The app also works offline.",
         "exAr": "التطبيق بيشتغل أوفلاين كمان."
       },
       {
         "en": "signal",
-        "ar": "إشارة / شبكة",
+        "ar": "إشارة",
         "pos": "اسم",
         "ex": "There is no signal in the lift.",
-        "exAr": "مفيش شبكة في الأسانسير."
+        "exAr": "مفيش إشارة في الأسانسير."
       },
       {
         "en": "network",
@@ -1559,7 +1510,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "connect",
-        "ar": "يتصل / يوصّل",
+        "ar": "يتصل (بـ) / يوصل",
         "pos": "فعل",
         "ex": "I cannot connect to the internet.",
         "exAr": "مش قادر أتصل بالنت."
@@ -1587,7 +1538,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "bug",
-        "ar": "عيب في البرنامج",
+        "ar": "خطأ (في البرنامج)",
         "pos": "اسم",
         "ex": "We found a bug in the app.",
         "exAr": "لقينا عيب في التطبيق."
@@ -1601,31 +1552,10 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "turn off",
-        "ar": "يطفي",
+        "ar": "يطفئ",
         "pos": "عبارة",
         "ex": "Turn off your phone in the cinema.",
         "exAr": "اقفل موبايلك في السينما."
-      },
-      {
-        "en": "log in",
-        "ar": "يسجّل دخول",
-        "pos": "عبارة",
-        "ex": "I cannot log in to my account.",
-        "exAr": "مش قادر أسجل دخول لحسابي."
-      },
-      {
-        "en": "log out",
-        "ar": "يسجّل خروج",
-        "pos": "عبارة",
-        "ex": "Remember to log out.",
-        "exAr": "افتكر تسجل خروج."
-      },
-      {
-        "en": "sign up",
-        "ar": "يشترك / ينشئ حساب",
-        "pos": "عبارة",
-        "ex": "Sign up to get a free trial.",
-        "exAr": "اشترك عشان تاخد تجربة مجانية."
       },
       {
         "en": "notification",
@@ -1701,7 +1631,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "jealous",
-        "ar": "غيران",
+        "ar": "غيور",
         "pos": "صفة",
         "ex": "She was jealous of her friend.",
         "exAr": "كانت غيرانة من صاحبتها."
@@ -1722,7 +1652,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "disappointed",
-        "ar": "خايب الأمل",
+        "ar": "خائب الأمل",
         "pos": "صفة",
         "ex": "We were disappointed with the result.",
         "exAr": "اتخيب أملنا في النتيجة."
@@ -1736,14 +1666,14 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "bored",
-        "ar": "زهقان",
+        "ar": "ضجر / ملول",
         "pos": "صفة",
         "ex": "The children are bored.",
         "exAr": "الأطفال زهقانين."
       },
       {
         "en": "stressed",
-        "ar": "متوتر / تحت ضغط",
+        "ar": "متوتر / مرهق",
         "pos": "صفة",
         "ex": "I feel stressed before exams.",
         "exAr": "بحس بضغط قبل الامتحانات."
@@ -1757,28 +1687,28 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "calm",
-        "ar": "هادي",
+        "ar": "هادئ",
         "pos": "صفة",
         "ex": "Stay calm and speak slowly.",
         "exAr": "خليك هادي وتكلم ببطء."
       },
       {
         "en": "upset",
-        "ar": "زعلان",
+        "ar": "مستاء",
         "pos": "صفة",
         "ex": "She is upset about the news.",
         "exAr": "هي زعلانة من الخبر."
       },
       {
         "en": "scared",
-        "ar": "خايف",
+        "ar": "خائف",
         "pos": "صفة",
         "ex": "The child is scared of dogs.",
         "exAr": "الطفل خايف من الكلاب."
       },
       {
         "en": "surprised",
-        "ar": "متفاجئ",
+        "ar": "مندهش",
         "pos": "صفة",
         "ex": "I was surprised to see him there.",
         "exAr": "اتفاجئت لما شفته هناك."
@@ -1799,14 +1729,14 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "rude",
-        "ar": "وقح",
+        "ar": "فظّ",
         "pos": "صفة",
         "ex": "It is rude to interrupt people.",
         "exAr": "مقاطعة الناس قلة ذوق."
       },
       {
         "en": "honest",
-        "ar": "أمين / صادق",
+        "ar": "صادق",
         "pos": "صفة",
         "ex": "Please be honest with me.",
         "exAr": "من فضلك كن صريح معايا."
@@ -1820,7 +1750,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "friendly",
-        "ar": "ودود",
+        "ar": "ودود / لطيف",
         "pos": "صفة",
         "ex": "The staff were very friendly.",
         "exAr": "الموظفين كانوا ودودين جدًا."
@@ -1834,7 +1764,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "lazy",
-        "ar": "كسول",
+        "ar": "كسلان",
         "pos": "صفة",
         "ex": "I felt lazy on Friday.",
         "exAr": "حسيت بكسل يوم الجمعة."
@@ -1848,7 +1778,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "careful",
-        "ar": "حريص",
+        "ar": "حريص / حذر",
         "pos": "صفة",
         "ex": "Be careful on the stairs.",
         "exAr": "خلي بالك على السلم."
@@ -1904,7 +1834,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "miss",
-        "ar": "يفتقد / يفوّت",
+        "ar": "يشتاق / يفتقد / يفوّت",
         "pos": "فعل",
         "ex": "I miss my family.",
         "exAr": "وحشتني عيلتي."
@@ -1927,7 +1857,7 @@ window.HAFEZ_DECKS = [
     "cards": [
       {
         "en": "however",
-        "ar": "لكن / ومع ذلك",
+        "ar": "لكن",
         "pos": "رابط",
         "ex": "It is cheap. However, it is not good.",
         "exAr": "رخيص. لكن مش كويس."
@@ -1955,21 +1885,21 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "besides",
-        "ar": "فضلًا عن / كمان",
+        "ar": "علاوة على ذلك",
         "pos": "رابط",
         "ex": "Besides, it is too far.",
         "exAr": "وبعدين، هو بعيد أوي."
       },
       {
         "en": "instead",
-        "ar": "بدل كده",
+        "ar": "بدلًا من",
         "pos": "ظرف",
         "ex": "We took a taxi instead.",
         "exAr": "خدنا تاكسي بدل كده."
       },
       {
         "en": "instead of",
-        "ar": "بدل",
+        "ar": "بدلًا من",
         "pos": "رابط",
         "ex": "Drink water instead of soda.",
         "exAr": "اشرب مية بدل الصودا."
@@ -1983,7 +1913,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "while",
-        "ar": "بينما / وقت ما",
+        "ar": "بينما",
         "pos": "رابط",
         "ex": "I listened to music while I worked.",
         "exAr": "سمعت موسيقى وأنا بشتغل."
@@ -2011,7 +1941,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "since",
-        "ar": "منذ / لأن",
+        "ar": "منذ",
         "pos": "رابط",
         "ex": "I have lived here since 2020.",
         "exAr": "عايش هنا من سنة ألفين وعشرين."
@@ -2032,7 +1962,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "so",
-        "ar": "علشان كده / لذلك",
+        "ar": "لذا / فـ",
         "pos": "رابط",
         "ex": "I was hungry, so I ate.",
         "exAr": "كنت جعان، فأكلت."
@@ -2053,42 +1983,28 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "both",
-        "ar": "الاتنين",
+        "ar": "كِلا",
         "pos": "ضمير",
         "ex": "Both answers are correct.",
         "exAr": "الإجابتين صح."
       },
       {
-        "en": "either",
-        "ar": "واحد من الاتنين",
-        "pos": "ضمير",
-        "ex": "You can have either one.",
-        "exAr": "تقدر تاخد أي واحد فيهم."
-      },
-      {
-        "en": "neither",
-        "ar": "ولا واحد",
-        "pos": "ضمير",
-        "ex": "Neither of them came.",
-        "exAr": "ولا واحد فيهم جه."
-      },
-      {
         "en": "maybe",
-        "ar": "يمكن",
+        "ar": "ربما",
         "pos": "ظرف",
         "ex": "Maybe we can meet on Sunday.",
         "exAr": "يمكن نتقابل يوم الأحد."
       },
       {
         "en": "probably",
-        "ar": "غالبًا",
+        "ar": "من المحتمل",
         "pos": "ظرف",
         "ex": "It will probably rain tonight.",
         "exAr": "غالبًا هتمطر الليلة."
       },
       {
         "en": "actually",
-        "ar": "في الحقيقة",
+        "ar": "فعلًا",
         "pos": "ظرف",
         "ex": "Actually, I do not like fish.",
         "exAr": "في الحقيقة أنا مابحبش السمك."
@@ -2102,7 +2018,7 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "often",
-        "ar": "كتير",
+        "ar": "كثيرًا",
         "pos": "ظرف",
         "ex": "We often eat out on Fridays.",
         "exAr": "بنأكل بره كتير يوم الجمعة."
@@ -2116,17 +2032,17 @@ window.HAFEZ_DECKS = [
       },
       {
         "en": "yet",
-        "ar": "لسه / حتى الآن",
+        "ar": "حتى الآن",
         "pos": "ظرف",
         "ex": "Have you finished yet?",
         "exAr": "خلصت لسه؟"
       },
       {
         "en": "just",
-        "ar": "لسه / فقط",
+        "ar": "فقط",
         "pos": "ظرف",
-        "ex": "I have just arrived.",
-        "exAr": "أنا لسه واصل."
+        "ex": "It is just a small problem.",
+        "exAr": "دي مجرد مشكلة صغيرة."
       },
       {
         "en": "almost",
@@ -2136,32 +2052,18 @@ window.HAFEZ_DECKS = [
         "exAr": "إحنا قربنا نوصل."
       },
       {
-        "en": "quite",
-        "ar": "إلى حد ما",
-        "pos": "ظرف",
-        "ex": "The film was quite good.",
-        "exAr": "الفيلم كان حلو نوعًا ما."
-      },
-      {
         "en": "too",
-        "ar": "زيادة عن اللزوم",
+        "ar": "أكثر من اللازم",
         "pos": "ظرف",
         "ex": "This coffee is too hot.",
         "exAr": "القهوة دي سخنة أوي."
       },
       {
         "en": "enough",
-        "ar": "كفاية",
+        "ar": "كافٍ",
         "pos": "ظرف",
         "ex": "Is this enough?",
         "exAr": "ده كفاية؟"
-      },
-      {
-        "en": "anymore",
-        "ar": "بعد كده / لم يعد",
-        "pos": "ظرف",
-        "ex": "I do not live there anymore.",
-        "exAr": "مابقيتش عايش هناك."
       }
     ]
   }
