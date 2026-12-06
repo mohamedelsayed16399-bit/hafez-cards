@@ -10,6 +10,20 @@
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .miss-card{display:flex;align-items:center;gap:12px;width:100%;text-align:right;margin-top:12px;padding:14px;
+      border-radius:16px;border:1px solid rgba(255,107,107,.35);background:linear-gradient(135deg,rgba(255,107,107,.14),rgba(255,107,107,.04));
+      color:var(--text);font-family:inherit;min-height:64px;cursor:pointer}
+    .miss-card:active{transform:scale(.985)}
+    .miss-card .miss-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+      background:rgba(255,107,107,.18);color:#FF9B9B;flex:0 0 auto}
+    .miss-card .miss-body{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+    .miss-card .miss-body b{font-size:15px}
+    .miss-card .miss-body small{font-size:12px;color:var(--muted);line-height:1.45}
+    .miss-card .miss-go{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#FF9B9B;flex:0 0 auto}
+    .miss-card .miss-go b{font-size:19px;line-height:1}
+  </style>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -77,6 +91,12 @@
         </div>
         <button class="btn primary big" id="startReview">ابدأ المراجعة</button>
       </div>
+
+      <button class="miss-card hidden" id="missCard">
+        <span class="miss-ic"><svg class="ic"><use href="#i-flame"/></svg></span>
+        <span class="miss-body"><b>كلمات بتغلط فيها</b><small id="missMeta">مراجعة سريعة تثبّتهم</small></span>
+        <span class="miss-go"><b id="missCount">0</b><span>راجع</span></span>
+      </button>
 
       <div class="card onboard" id="onboard">
         <b>٣ خطوات وتبدأ</b>

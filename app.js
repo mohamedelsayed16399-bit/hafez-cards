@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.18.0';
+  var APP_VERSION = '2.19.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -23,7 +23,8 @@
       v: 1,
       settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
       cards: {}, customDecks: [], overrides: {}, days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
-      games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 } },
+      games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 }, tf: { best: 0, plays: 0 } },
+      miss: {},
       totals: { reviews: 0, correct: 0 },
       createdAt: now()
     };
@@ -38,6 +39,7 @@
       s.settings = Object.assign(d.settings, (p && p.settings) || {});
       s.games = Object.assign(d.games, (p && p.games) || {});
       s.totals = Object.assign(d.totals, (p && p.totals) || {});
+      s.miss = Object.assign({}, (p && p.miss) || {});
       // v2.6: the old slow-speech switch is now just a preset on the speed slider
       if (s.settings.slowSpeech) { s.settings.ttsRate = 0.5; }
       delete s.settings.slowSpeech;
@@ -382,12 +384,14 @@
     Tf.locked = true;
     var ok = (saysTrue === Tf.isTrue);
     if (ok) {
+      missClear(Tf.card.id);
       Tf.right++;
       Tf.score += 10 * Math.min(Tf.combo, 5);
       Tf.combo = Math.min(5, Tf.combo + 1);
       sndGood();
       $('#tfFoot').innerHTML = '<b style="color:var(--accent)">صح</b>';
     } else {
+      missAdd(Tf.card.id);
       Tf.score = Math.max(0, Tf.score - 5);
       Tf.combo = 1;
       sndBad();
@@ -423,6 +427,8 @@
     var ag = $('#tfAgain'); if (ag) ag.onclick = function () { startTF(); };
     var best = $('#tfBest'); if (best) best.textContent = 'أفضل: ' + S.games.tf.best;
   }
+  var missBtn = $('#missCard');
+  if (missBtn) missBtn.addEventListener('click', startMissReview);
   var tfY = $('#tfYes'), tfN = $('#tfNo');
   if (tfY) tfY.addEventListener('click', function () { answerTF(true); });
   if (tfN) tfN.addEventListener('click', function () { answerTF(false); });
@@ -435,6 +441,37 @@
     $('#xpFill').style.width = clamp(lv.pct, 0, 100) + '%';
     $('#xpPill').title = 'المستوى ' + lv.lvl + ' — ' + lv.cur + '/' + lv.need + ' نقطة';
   }
+  /* ---- words the learner keeps getting wrong ---- */
+  function missAdd(id) {
+    if (!id) return;
+    S.miss = S.miss || {};
+    S.miss[id] = (S.miss[id] || 0) + 1;
+  }
+  function missClear(id) {
+    if (S.miss && S.miss[id]) { delete S.miss[id]; }
+  }
+  function missIds() {
+    var m = S.miss || {};
+    var idx = cardIndex();
+    return Object.keys(m).filter(function (id) { return m[id] > 0 && (CARD_MAP[id] || idx[id]); })
+      .sort(function (a, b) { return m[b] - m[a]; }).slice(0, 20);
+  }
+  function renderMiss() {
+    var el = $('#missCard');
+    if (!el) return;
+    var ids = missIds();
+    if (!ids.length) { el.classList.add('hidden'); return; }
+    el.classList.remove('hidden');
+    $('#missCount').textContent = ids.length;
+    $('#missMeta').textContent = ids.length === 1 ? 'لسه بتلغبطك — راجعها دلوقتي'
+      : 'مراجعة سريعة تثبّتهم من غير ما تنساهم';
+  }
+  function startMissReview() {
+    var ids = missIds();
+    if (!ids.length) { toast('مفيش كلمات في القائمة 👌'); return; }
+    startSession(allDecks().map(function (d) { return d.id; }), { ids: ids });
+  }
+
   function renderHome() {
     renderTop();
     renderHomeExtras();
@@ -472,6 +509,7 @@
     var onb = $('#onboard');
     if (onb) onb.style.display = S.onboarded ? 'none' : '';
     renderWordOfDay();
+    renderMiss();
     renderToday();
     renderDeckList();
     renderTip();
@@ -834,7 +872,7 @@
     Sess.done++;
     if (grade >= 1) Sess.correct++;
     Sess.combo = grade >= 1 ? (Sess.combo || 0) + 1 : 0;
-    if (grade === 0) sndBad(); else sndGood();
+    if (grade === 0) { sndBad(); missAdd(id); } else { sndGood(); missClear(id); }
     xpFloat(gain, grade >= 1);
     renderCombo();
     // put a failed card back later in this session
@@ -1065,6 +1103,7 @@
       if (b === btn && !ok) b.classList.add('wrong');
     });
     if (ok) {
+      missClear(q.card.id);
       Qz.right++;
       Qz.score += 100 * Qz.combo;
       Qz.combo = Math.min(5, Qz.combo + 1);
@@ -1074,6 +1113,7 @@
       if (p && p.reps && p.due <= now()) { schedule(q.card, 2); save(); }
     } else {
       Qz.combo = 1;
+      missAdd(q.card.id);
       sndBad();
     }
     $('#quizScore').textContent = Qz.score;
