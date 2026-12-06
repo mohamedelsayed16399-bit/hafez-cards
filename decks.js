@@ -56,7 +56,16 @@ window.HAFEZ_DECKS = [
       { en: "school", ar: "مدرسة", pos: "اسم", ex: "The children walk to school.", exAr: "الأطفال يروحوا المدرسة مشي." },
       { en: "teacher", ar: "مدرس", pos: "اسم", ex: "Our teacher explains everything clearly.", exAr: "مدرسنا يشرح كل حاجة بوضوح." },
       { en: "student", ar: "طالب", pos: "اسم", ex: "She is a student at the university.", exAr: "هي طالبة في الجامعة." },
-      { en: "book", ar: "كتاب", pos: "اسم", ex: "This book changed my mind.", exAr: "الكتاب ده غيّر تفكيري." }
+      { en: "book", ar: "كتاب", pos: "اسم", ex: "This book changed my mind.", exAr: "الكتاب ده غيّر تفكيري." },
+      { en: "roof", ar: "سطح", pos: "اسم" },
+      { en: "fork", ar: "شوكة", pos: "اسم" },
+      { en: "plate", ar: "طبق", pos: "اسم" },
+      { en: "bottle", ar: "إزازة", pos: "اسم" },
+      { en: "glass", ar: "كاس", pos: "اسم" },
+      { en: "floor", ar: "أرضية", pos: "اسم" },
+      { en: "knife", ar: "سكينة", pos: "اسم" },
+      { en: "garden", ar: "جنينة", pos: "اسم" },
+      { en: "brush", ar: "فرشة", pos: "اسم" },
     ]
   },
   {
@@ -115,7 +124,19 @@ window.HAFEZ_DECKS = [
       { en: "answer", ar: "يجيب", pos: "فعل", ex: "Please answer the question.", exAr: "جاوب على السؤال لو سمحت." },
       { en: "ask", ar: "يسأل", pos: "فعل", ex: "Ask me anything you want.", exAr: "اسألني أي حاجة تحبها." },
       { en: "send", ar: "يرسل", pos: "فعل", ex: "Send me the file, please.", exAr: "ابعتلي الملف لو سمحت." },
-      { en: "call", ar: "يتصل", pos: "فعل", ex: "Call me when you arrive.", exAr: "اتصل بي لما توصل." }
+      { en: "call", ar: "يتصل", pos: "فعل", ex: "Call me when you arrive.", exAr: "اتصل بي لما توصل." },
+      { en: "believe", ar: "صدّق", pos: "فعل" },
+      { en: "promise", ar: "وعد", pos: "فعل" },
+      { en: "smell", ar: "شمّ", pos: "فعل" },
+      { en: "touch", ar: "لمس", pos: "فعل" },
+      { en: "throw", ar: "قذف", pos: "فعل" },
+      { en: "hide", ar: "خبّى", pos: "فعل" },
+      { en: "ride", ar: "ركب", pos: "فعل" },
+      { en: "sit", ar: "قعد", pos: "فعل" },
+      { en: "refuse", ar: "رفض", pos: "فعل" },
+      { en: "hear", ar: "سمع", pos: "فعل" },
+      { en: "count", ar: "عد", pos: "فعل" },
+      { en: "catch", ar: "مسك", pos: "فعل" },
     ]
   },
   {
@@ -164,7 +185,19 @@ window.HAFEZ_DECKS = [
       { en: "late", ar: "متأخر", pos: "صفة", ex: "Sorry, I am late.", exAr: "آسف، أنا متأخر." },
       { en: "early", ar: "مبكر", pos: "صفة", ex: "She arrived early.", exAr: "وصلت بدري." },
       { en: "same", ar: "نفس", pos: "صفة", ex: "We have the same idea.", exAr: "عندنا نفس الفكرة." },
-      { en: "different", ar: "مختلف", pos: "صفة", ex: "Every day is different.", exAr: "كل يوم مختلف." }
+      { en: "different", ar: "مختلف", pos: "صفة", ex: "Every day is different.", exAr: "كل يوم مختلف." },
+      { en: "empty", ar: "فاضي", pos: "صفة" },
+      { en: "heavy", ar: "ثقيل", pos: "صفة" },
+      { en: "healthy", ar: "صحي", pos: "صفة" },
+      { en: "famous", ar: "مشهور", pos: "صفة" },
+      { en: "poor", ar: "فقير", pos: "صفة" },
+      { en: "warm", ar: "دافئ", pos: "صفة" },
+      { en: "dry", ar: "نشف", pos: "صفة" },
+      { en: "rich", ar: "غني", pos: "صفة" },
+      { en: "tall", ar: "طويل", pos: "صفة" },
+      { en: "near", ar: "قريب", pos: "صفة" },
+      { en: "narrow", ar: "ضيق", pos: "صفة" },
+      { en: "deep", ar: "غويط", pos: "صفة" },
     ]
   },
   {
@@ -303,7 +336,17 @@ window.HAFEZ_DECKS = [
       { en: "foot", ar: "قدم", pos: "اسم" },
       { en: "back", ar: "ضهر", pos: "اسم" },
       { en: "heart", ar: "قلب", pos: "اسم" },
-      { en: "stomach", ar: "بطن", pos: "اسم" }
+      { en: "stomach", ar: "بطن", pos: "اسم" },
+      { en: "neighbor", ar: "جار", pos: "اسم" },
+      { en: "grandfather", ar: "جدّ", pos: "اسم" },
+      { en: "uncle", ar: "خال", pos: "اسم" },
+      { en: "girl", ar: "صبية", pos: "اسم" },
+      { en: "driver", ar: "سوّاق", pos: "اسم" },
+      { en: "boss", ar: "رئيس", pos: "اسم" },
+      { en: "grandmother", ar: "جدة", pos: "اسم" },
+      { en: "arm", ar: "ذراع", pos: "اسم" },
+      { en: "boy", ar: "ولد", pos: "اسم" },
+      { en: "aunt", ar: "خالة", pos: "اسم" },
     ]
   },
   {
@@ -1400,8 +1443,11 @@ window.HAFEZ_DECKS = [
         "pos": "اسم",
         "ex": "The shop made a big profit.",
         "exAr": "المحل حقق ربح كبير."
-      }
-    ]
+      },
+        { "en": "bank", "ar": "بنك", "pos": "اسم" },
+        { "en": "lend", "ar": "سلّف", "pos": "فعل" },
+        { "en": "cost", "ar": "كلّف", "pos": "فعل" },
+      ]
   },
   {
     "id": "tech",
@@ -1612,8 +1658,9 @@ window.HAFEZ_DECKS = [
         "pos": "اسم",
         "ex": "The printer is out of paper.",
         "exAr": "الطابعة خلص منها الورق."
-      }
-    ]
+      },
+        { "en": "phone", "ar": "تليفون", "pos": "اسم" },
+      ]
   },
   {
     "id": "feel",
@@ -1845,8 +1892,10 @@ window.HAFEZ_DECKS = [
         "pos": "فعل",
         "ex": "I enjoy walking by the sea.",
         "exAr": "بستمتع بالمشي جنب البحر."
-      }
-    ]
+      },
+        { "en": "love", "ar": "محبة", "pos": "اسم" },
+        { "en": "hate", "ar": "كره", "pos": "اسم" },
+      ]
   },
   {
     "id": "link",
