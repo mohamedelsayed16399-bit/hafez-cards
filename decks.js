@@ -66,6 +66,24 @@ window.HAFEZ_DECKS = [
       { en: "knife", ar: "سكينة", pos: "اسم", ex: "Cut the bread with a knife.", exAr: "اقطع الخبز بالسكينة."},
       { en: "garden", ar: "جنينة", pos: "اسم", ex: "The children play in the garden.", exAr: "يلعب الأطفال في الجنينة."},
       { en: "brush", ar: "فرشة", pos: "اسم", ex: "I clean my teeth with a brush every night.", exAr: "أنظف أسناني بالفرشة كل ليلة."},
+      { en: "onion", ar: "بصل", pos: "اسم", ex: "Cut the onion into small pieces.", exAr: "اقطع البصل قطع صغيرة." },
+      { en: "tomato", ar: "قوطة", pos: "اسم", ex: "I put a tomato in the salad.", exAr: "أضع قوطة في السلطة." },
+      { en: "potato", ar: "بطاطس", pos: "اسم", ex: "She cooks potatoes with rice.", exAr: "تطبخ بطاطس مع الأرز." },
+      { en: "salad", ar: "سلطة", pos: "اسم", ex: "This salad is very fresh.", exAr: "هذه السلطة طازجة جداً." },
+      { en: "cake", ar: "تورتة", pos: "اسم", ex: "We ate cake at the party.", exAr: "أكلنا تورتة في الحفلة." },
+      { en: "breakfast", ar: "فطار", pos: "اسم", ex: "I have breakfast at seven.", exAr: "أفطر الساعة سبعة." },
+      { en: "lunch", ar: "غداء", pos: "اسم", ex: "Lunch is at two o clock.", exAr: "الغداء الساعة الثانية." },
+      { en: "dinner", ar: "عشاء", pos: "اسم", ex: "Dinner is ready now.", exAr: "العشاء جاهز الآن." },
+      { en: "fridge", ar: "تلاجة", pos: "اسم", ex: "The milk is in the fridge.", exAr: "اللبن في التلاجة." },
+      { en: "snack", ar: "تصبيرة", pos: "اسم", ex: "I want a small snack.", exAr: "عايز تصبيرة صغيرة." },
+      { en: "waiter", ar: "جرسون", pos: "اسم", ex: "The waiter brought the menu.", exAr: "الجرسون جاب المنيو." },
+      { en: "dish", ar: "صحن", pos: "اسم", ex: "Wash the dishes after dinner.", exAr: "اغسل الصحون بعد العشاء." },
+      { en: "sink", ar: "حوض", pos: "اسم", ex: "The plates are in the sink.", exAr: "الأطباق في الحوض." },
+      { en: "cheese", ar: "جبنة", pos: "اسم", ex: "I like cheese with bread.", exAr: "بحب الجبنة مع الخبز." },
+      { en: "butter", ar: "زبدة", pos: "اسم", ex: "Put some butter on the bread.", exAr: "حط شوية زبدة على الخبز." },
+      { en: "honey", ar: "عسل نحل", pos: "اسم", ex: "Honey is good for a sore throat.", exAr: "العسل النحل مفيد لالتهاب الحلق." },
+      { en: "soup", ar: "شوربة", pos: "اسم", ex: "The soup is hot.", exAr: "الشوربة سخنة." },
+      { en: "shower", ar: "دش", pos: "اسم", ex: "I take a shower every morning.", exAr: "آخد دش كل صباح." },
     ]
   },
   {
@@ -137,6 +155,7 @@ window.HAFEZ_DECKS = [
       { en: "hear", ar: "سمع", pos: "فعل", ex: "I can't hear you.", exAr: "لا أسمعك."},
       { en: "count", ar: "عد", pos: "فعل", ex: "Count the chairs, please.", exAr: "عدّ الكراسي من فضلك."},
       { en: "catch", ar: "مسك", pos: "فعل", ex: "Catch the ball!", exAr: "امسك الكرة!"},
+      { en: "lift", ar: "رفع", pos: "فعل", ex: "Can you lift this box?", exAr: "تقدر ترفع الصندوق ده؟" },
     ]
   },
   {
