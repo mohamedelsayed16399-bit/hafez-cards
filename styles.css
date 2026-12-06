@@ -462,3 +462,13 @@ canvas{width:100%;display:block}
 .fc-fix.ghost { background: transparent; opacity: .75; }
 .row-fix { background: transparent; border: 0; color: inherit; opacity: .55; font-size: 16px;
   padding: 4px 6px; cursor: pointer; }
+
+/* sim-fix3: 200% zoom / narrow viewport overflow */
+.topbar{flex-wrap:wrap}
+.top-stats{flex-wrap:wrap;min-width:0}
+.brand{min-width:0}
+@media (max-width:340px){.bottom-nav button{min-width:0;flex:1;padding:6px 2px}}
+.td-row{flex-wrap:wrap}
+.td-btn{white-space:normal}
+.td-quick .btn{white-space:normal;min-width:0;max-width:100%}
+.hero-top{flex-wrap:wrap}
