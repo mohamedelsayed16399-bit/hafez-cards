@@ -454,3 +454,11 @@ canvas{width:100%;display:block}
 .backup-nudge{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin-bottom:14px}
 .backup-nudge small{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.6}
 .backup-nudge .btn{white-space:nowrap;padding:10px 12px}
+
+/* meaning correction */
+.fc-fixrow { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+.fc-fix { background: rgba(255,255,255,.10); border: 0; color: inherit; font: inherit; font-size: 13px;
+  padding: 6px 12px; border-radius: 10px; cursor: pointer; }
+.fc-fix.ghost { background: transparent; opacity: .75; }
+.row-fix { background: transparent; border: 0; color: inherit; opacity: .55; font-size: 16px;
+  padding: 4px 6px; cursor: pointer; }

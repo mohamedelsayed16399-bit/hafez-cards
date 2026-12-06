@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.11.0';
+  var APP_VERSION = '2.12.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -22,7 +22,7 @@
     return {
       v: 1,
       settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
-      cards: {}, customDecks: [], days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
+      cards: {}, customDecks: [], overrides: {}, days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
       games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 } },
       totals: { reviews: 0, correct: 0 },
       createdAt: now()
@@ -59,7 +59,9 @@
     return {
       id: d.id, title: d.title, subtitle: d.subtitle, icon: d.icon, color: d.color, builtin: true,
       cards: d.cards.map(function (c, i) {
-        return { id: d.id + ':' + i, deck: d.id, en: c.en, ar: c.ar, pos: c.pos || '', ex: c.ex || '', exAr: c.exAr || '' };
+        var id = d.id + ':' + i;
+        var ov = (S && S.overrides) ? S.overrides[id] : null;
+        return { id: id, deck: d.id, en: c.en, ar: (ov && ov.ar) ? ov.ar : c.ar, pos: c.pos || '', ex: c.ex || '', exAr: c.exAr || '', arOrig: c.ar, fixed: !!(ov && ov.ar) };
       })
     };
   });
@@ -510,7 +512,8 @@
       html += '<div class="crow" data-card="' + esc(c.id) + '">' +
         '<div class="cw"><span class="en">' + esc(c.en) + '</span><span class="ar">' + esc(c.ar) + '</span></div>' +
         '<span class="st ' + st + '">' + label + '</span>' +
-        '<button class="row-speak" data-say="' + esc(c.id) + '" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button></div>';
+        '<button class="row-speak" data-say="' + esc(c.id) + '" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>' +
+        '<button class="row-fix" data-fix="' + esc(c.id) + '" aria-label="عدّل المعنى">✎</button></div>';
     });
     $('#cardRows').innerHTML = html;
     $$('#cardRows .row-speak').forEach(function (b) {
@@ -518,6 +521,13 @@
         e.stopPropagation();
         var cc = cardIndex()[b.getAttribute('data-say')];
         if (cc) speak(cc.en);
+      });
+    });
+    $$('#cardRows .row-fix').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var cc = cardIndex()[b.getAttribute('data-fix')];
+        if (cc && editMeaning(cc)) renderCardRows();
       });
     });
     $$('#cardRows .crow').forEach(function (row) {
@@ -537,6 +547,7 @@
     if (c.ex) lines.push(c.ex);
     if (c.exAr) lines.push(c.exAr);
     if (when) lines.push('المراجعة الجاية: ' + when.toLocaleDateString('ar-EG') + (st === 'learn' ? ' ' + when.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : ''));
+    if (c.fixed) lines.push('(معنى معدّل — الأصلي: ' + originalAr(c.id) + ')');
     $('#modalTitle').textContent = c.en;
     $('#modalText').textContent = lines.join('\n');
     $('#modalText').style.whiteSpace = 'pre-line';
@@ -545,6 +556,47 @@
     ok.className = 'btn primary';
     modalOk = function () { speak(c.en); };
     $('#modal').classList.remove('hidden');
+  }
+  function originalAr(id) {
+    for (var i = 0; i < BUILTIN.length; i++) {
+      var d = BUILTIN[i];
+      for (var j = 0; j < d.cards.length; j++) if (d.cards[j].id === id) return d.cards[j].arOrig || d.cards[j].ar;
+    }
+    for (var k = 0; k < S.customDecks.length; k++) {
+      var cd = S.customDecks[k];
+      for (var m = 0; m < cd.cards.length; m++) if (cd.cards[m].id === id) return cd.cards[m].ar;
+    }
+    return '';
+  }
+  function editMeaning(c) {
+    var cur = (S.overrides && S.overrides[c.id] && S.overrides[c.id].ar) || c.ar;
+    var v = prompt('اكتب المعنى الصح لكلمة "' + c.en + '":', cur);
+    if (v === null) return false;
+    v = v.trim();
+    if (!v) return false;
+    S.overrides = S.overrides || {};
+    var orig = originalAr(c.id);
+    if (v === orig) delete S.overrides[c.id];
+    else S.overrides[c.id] = { ar: v, at: now() };
+    applyOverride(c.id);
+    save();
+    toast('اتحفظ المعنى الجديد');
+    return true;
+  }
+  function applyOverride(id) {
+    var ov = (S.overrides && S.overrides[id]) || null;
+    var orig = originalAr(id);
+    var set = function (cc) { if (cc.id === id) { cc.ar = ov && ov.ar ? ov.ar : orig; cc.fixed = !!(ov && ov.ar); } };
+    BUILTIN.forEach(function (d) { d.cards.forEach(set); });
+    S.customDecks.forEach(function (d) { d.cards.forEach(set); });
+  }
+  function resetMeaning(c) {
+    if (!(S.overrides && S.overrides[c.id])) return false;
+    delete S.overrides[c.id];
+    applyOverride(c.id);
+    save();
+    toast('رجعنا المعنى الأصلي');
+    return true;
   }
   function addCardFlow(deckId) {
     var en = prompt('الكلمة بالإنجليزي:');
@@ -590,6 +642,31 @@
     Sess.revealed = false;
     $('#fcWord').textContent = c.en;
     $('#fcMeaning').textContent = c.ar;
+    var fixB = $('#fcFix'), rstB = $('#fcReset');
+    if (fixB) {
+      fixB.textContent = c.fixed ? 'عدّل المعنى ✓' : 'عدّل المعنى';
+      fixB.onclick = function (e) {
+        e.stopPropagation();
+        if (editMeaning(c)) {
+          var fresh = cardIndex()[c.id] || c;
+          $('#fcMeaning').textContent = fresh.ar;
+          fixB.textContent = fresh.fixed ? 'عدّل المعنى ✓' : 'عدّل المعنى';
+          if (rstB) rstB.style.display = fresh.fixed ? '' : 'none';
+        }
+      };
+    }
+    if (rstB) {
+      rstB.style.display = c.fixed ? '' : 'none';
+      rstB.onclick = function (e) {
+        e.stopPropagation();
+        if (resetMeaning(c)) {
+          var fresh2 = cardIndex()[c.id] || c;
+          $('#fcMeaning').textContent = fresh2.ar;
+          fixB.textContent = 'عدّل المعنى';
+          rstB.style.display = 'none';
+        }
+      };
+    }
     $('#fcEx').textContent = c.ex || '';
     $('#fcExAr').textContent = c.exAr || '';
     $('#fcPos').textContent = c.pos || '';
@@ -1108,6 +1185,47 @@
     modalOk = submit;
     $('#modal').classList.remove('hidden');
     setTimeout(function () { var el = $('#fm0'); if (el) el.focus(); }, 60);
+  }
+  function originalAr(id) {
+    for (var i = 0; i < BUILTIN.length; i++) {
+      var d = BUILTIN[i];
+      for (var j = 0; j < d.cards.length; j++) if (d.cards[j].id === id) return d.cards[j].arOrig || d.cards[j].ar;
+    }
+    for (var k = 0; k < S.customDecks.length; k++) {
+      var cd = S.customDecks[k];
+      for (var m = 0; m < cd.cards.length; m++) if (cd.cards[m].id === id) return cd.cards[m].ar;
+    }
+    return '';
+  }
+  function editMeaning(c) {
+    var cur = (S.overrides && S.overrides[c.id] && S.overrides[c.id].ar) || c.ar;
+    var v = prompt('اكتب المعنى الصح لكلمة "' + c.en + '":', cur);
+    if (v === null) return false;
+    v = v.trim();
+    if (!v) return false;
+    S.overrides = S.overrides || {};
+    var orig = originalAr(c.id);
+    if (v === orig) delete S.overrides[c.id];
+    else S.overrides[c.id] = { ar: v, at: now() };
+    applyOverride(c.id);
+    save();
+    toast('اتحفظ المعنى الجديد');
+    return true;
+  }
+  function applyOverride(id) {
+    var ov = (S.overrides && S.overrides[id]) || null;
+    var orig = originalAr(id);
+    var set = function (cc) { if (cc.id === id) { cc.ar = ov && ov.ar ? ov.ar : orig; cc.fixed = !!(ov && ov.ar); } };
+    BUILTIN.forEach(function (d) { d.cards.forEach(set); });
+    S.customDecks.forEach(function (d) { d.cards.forEach(set); });
+  }
+  function resetMeaning(c) {
+    if (!(S.overrides && S.overrides[c.id])) return false;
+    delete S.overrides[c.id];
+    applyOverride(c.id);
+    save();
+    toast('رجعنا المعنى الأصلي');
+    return true;
   }
   function addCardFlow(deckId) {
     var d = getDeck(deckId);
@@ -2249,7 +2367,8 @@
       return '<div class="crow" data-card="' + esc(c.id) + '">' +
         '<div class="cw"><span class="en">' + esc(c.en) + '</span><span class="ar">' + esc(c.ar) + '</span></div>' +
         '<span class="st ' + st + '">' + label[st] + '</span>' +
-        '<button class="row-speak" data-say="' + esc(c.id) + '" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button></div>';
+        '<button class="row-speak" data-say="' + esc(c.id) + '" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>' +
+        '<button class="row-fix" data-fix="' + esc(c.id) + '" aria-label="عدّل المعنى">✎</button></div>';
     }).join('') + (total > shown.length ? '<p class="fine center" style="margin-top:10px">بيت عرض أول ' + shown.length + ' نتيجة بس — ضيّق البحث</p>' : '');
     $$('#searchResults .row-speak').forEach(function (b) {
       b.onclick = function (e) {
