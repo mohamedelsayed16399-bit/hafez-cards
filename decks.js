@@ -1283,8 +1283,28 @@ window.HAFEZ_DECKS = [
         "pos": "جملة",
         "ex": "You will receive a short survey after this call.",
         "exAr": "هتوصلك استبيان قصير بعد المكالمة."
-      }
-    ]
+      },
+        { "en": "I would like to speak to your supervisor.", "ar": "عايز أتكلم مع المشرف.", "pos": "جملة", "ex": "I would like to speak to your supervisor, please.", "exAr": "عايز أتكلم مع المشرف لو سمحت." },
+        { "en": "Your request is still under review.", "ar": "طلبك لسه تحت المراجعة.", "pos": "جملة", "ex": "Your request is still under review, it takes two days.", "exAr": "طلبك لسه تحت المراجعة، بياخد يومين." },
+        { "en": "The service will be back in two hours.", "ar": "الخدمة هترجع بعد ساعتين.", "pos": "جملة", "ex": "The service will be back in two hours, sorry for that.", "exAr": "الخدمة هترجع بعد ساعتين، آسف على ده." },
+        { "en": "There is a delay in your area.", "ar": "في تأخير في منطقتك.", "pos": "جملة", "ex": "There is a delay in your area because of the network.", "exAr": "في تأخير في منطقتك بسبب الشبكة." },
+        { "en": "I will send you a message with the details.", "ar": "هبعتلك رسالة فيها التفاصيل.", "pos": "جملة", "ex": "I will send you a message with the details after the call.", "exAr": "هبعتلك رسالة فيها التفاصيل بعد المكالمة." },
+        { "en": "Can you tell me the exact time?", "ar": "تقدر تقولي الوقت بالظبط؟", "pos": "جملة", "ex": "Can you tell me the exact time the technician will come?", "exAr": "تقدر تقولي الوقت بالظبط اللي الفني هيجي فيه؟" },
+        { "en": "I have opened a complaint for you.", "ar": "فتحتلك شكوى.", "pos": "جملة", "ex": "I have opened a complaint for you with the technical team.", "exAr": "فتحتلك شكوى مع الفريق الفني." },
+        { "en": "The engineer will call you before he arrives.", "ar": "المهندس هيكلمك قبل ما يجي.", "pos": "جملة", "ex": "The engineer will call you before he arrives at your home.", "exAr": "المهندس هيكلمك قبل ما يجي البيت." },
+        { "en": "Please keep your phone on.", "ar": "خلي تليفونك مفتوح من فضلك.", "pos": "جملة", "ex": "Please keep your phone on, we will call you back.", "exAr": "خلي تليفونك مفتوح من فضلك، هنكلمك تاني." },
+        { "en": "This service is not available in your area.", "ar": "الخدمة دي مش متاحة في منطقتك.", "pos": "جملة", "ex": "This service is not available in your area yet.", "exAr": "الخدمة دي مش متاحة في منطقتك لحد دلوقتي." },
+        { "en": "I need to put you on hold for two minutes.", "ar": "محتاج أخليك على الانتظار دقيقتين.", "pos": "جملة", "ex": "I need to put you on hold for two minutes, please.", "exAr": "محتاج أخليك على الانتظار دقيقتين لو سمحت." },
+        { "en": "Thank you for holding.", "ar": "شكراً على انتظارك.", "pos": "جملة", "ex": "Thank you for holding, I found your file.", "exAr": "شكراً على انتظارك، لقيت ملفك." },
+        { "en": "I am sorry, that was my mistake.", "ar": "آسف، ده كان غلطي.", "pos": "جملة", "ex": "I am sorry, that was my mistake in the order.", "exAr": "آسف، ده كان غلطي في الطلب." },
+        { "en": "Let me repeat that for you.", "ar": "خليني أعيد عليك تاني.", "pos": "جملة", "ex": "Let me repeat that for you to be sure.", "exAr": "خليني أعيد عليك تاني عشان نتأكد." },
+        { "en": "Your line will be active within 24 hours.", "ar": "خطك هيتفعل خلال 24 ساعة.", "pos": "جملة", "ex": "Your line will be active within 24 hours from now.", "exAr": "خطك هيتفعل خلال 24 ساعة من دلوقتي." },
+        { "en": "Do you want me to cancel the request?", "ar": "تحب ألغي الطلب؟", "pos": "جملة", "ex": "Do you want me to cancel the request or keep it?", "exAr": "تحب ألغي الطلب ولا أخليه؟" },
+        { "en": "I will follow up on this case myself.", "ar": "هتابع الحالة دي بنفسي.", "pos": "جملة", "ex": "I will follow up on this case myself and call you.", "exAr": "هتابع الحالة دي بنفسي وأكلمك." },
+        { "en": "Could you give me another number to reach you?", "ar": "ممكن رقم تاني أوصلك عليه؟", "pos": "جملة", "ex": "Could you give me another number to reach you on?", "exAr": "ممكن رقم تاني أوصلك عليه؟" },
+        { "en": "The offer ends at the end of the month.", "ar": "العرض بينتهي آخر الشهر.", "pos": "جملة", "ex": "The offer ends at the end of the month, do you want it?", "exAr": "العرض بينتهي آخر الشهر، تحبه؟" },
+        { "en": "Your balance will be updated after the payment.", "ar": "رصيدك هيتحدث بعد الدفع.", "pos": "جملة", "ex": "Your balance will be updated after the payment today.", "exAr": "رصيدك هيتحدث بعد الدفع النهارده." },
+      ]
   },
   {
     id: "cefr-b1",
