@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.15.0';
+  var APP_VERSION = '2.15.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -612,7 +612,7 @@
   }
 
   /* ---------------- review session ---------------- */
-  var Sess = { active: false, ids: [], i: 0, total: 0, done: 0, correct: 0, startedAt: 0, xp0: 0, revealed: false, newSeen: 0, lastDeckIds: null };
+  var Sess = { active: false, ids: [], i: 0, total: 0, done: 0, correct: 0, startedAt: 0, xp0: 0, revealed: false, newSeen: 0, lastDeckIds: null, combo: 0 };
   function startSession(deckIds, opts) {
     opts = opts || {};
     cardIndex();
@@ -704,6 +704,27 @@
     var c = CARD_MAP[id];
     if (c) setTimeout(function () { speak(c.en); }, 120);
   }
+  function xpFloat(n, good) {
+    var host = document.querySelector('.review-head');
+    if (!host) return;
+    var el = document.createElement('div');
+    el.className = 'xpfloat' + (good ? '' : ' bad');
+    el.textContent = '+' + n;
+    host.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 950);
+  }
+  function renderCombo() {
+    var el = document.getElementById('reviewCombo');
+    if (!el) return;
+    var n = Sess.combo || 0;
+    if (n < 2) { el.classList.add('hidden'); return; }
+    el.classList.remove('hidden');
+    el.textContent = '×' + n;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+    if (n >= 3 && S.settings.sound !== false) beep(880 + Math.min(n, 8) * 70, 0.09, 'sine', 0.035);
+  }
   function rateCard(grade) {
     if (!Sess.active || !Sess.revealed) return;
     var id = Sess.ids[Sess.i];
@@ -716,10 +737,14 @@
     S.totals.reviews = (S.totals.reviews || 0) + 1;
     if (grade >= 1) { rec.c = (rec.c || 0) + 1; S.totals.correct = (S.totals.correct || 0) + 1; }
     if (wasNew) { rec.n = (rec.n || 0) + 1; Sess.newSeen++; }
-    addXp(grade === 0 ? 4 : grade === 1 ? 8 : grade === 2 ? 12 : 14);
+    var gain = grade === 0 ? 4 : grade === 1 ? 8 : grade === 2 ? 12 : 14;
+    addXp(gain);
     Sess.done++;
     if (grade >= 1) Sess.correct++;
+    Sess.combo = grade >= 1 ? (Sess.combo || 0) + 1 : 0;
     if (grade === 0) sndBad(); else sndGood();
+    xpFloat(gain, grade >= 1);
+    renderCombo();
     // put a failed card back later in this session
     if (grade === 0) {
       var at = Math.min(Sess.ids.length, Sess.i + 4);
