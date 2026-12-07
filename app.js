@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.30.0';
+  var APP_VERSION = '2.31.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -429,9 +429,9 @@
       '<div class="done-stats" style="margin:6px 0 14px">' +
       '<div class="dstat2"><b>' + Tf.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + Tf.right + '</b><small>صح</small></div>' +
-      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.tf.best) + '</b><small>أفضل نتيجة</small></div>' +
+      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل نتيجة</small></div>' +
       '</div>' +
-      (Tf.missed.length ? '<button class="btn primary big" id="tfMiss">راجع اللي غلطت فيه · ' + Tf.missed.length + '</button>' : '') +
+      (Tf.missed.length ? '<button class="btn primary big" id="tfMiss">راجع غلطاتك (' + Tf.missed.length + ')</button>' : '') +
       shareBtnHtml('سريع أو خطأ', Tf.score, Tf.right, 0) +
       '<button class="btn' + (Tf.missed.length ? ' ghost' : ' primary') + ' big" id="tfAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
@@ -617,18 +617,25 @@
     return '<button class="btn big" data-share="1" data-game="' + esc(name) + '" data-score="' + (score || 0) +
       '" data-right="' + (right || 0) + '" data-total="' + (total || 0) + '"' +
       ' style="border-color:rgba(56,225,176,.55);color:var(--accent)">' +
-      '<svg class="ic" style="width:20px;height:20px;vertical-align:-4px;margin-inline-end:8px"><use href="#i-share"/></svg>شارك نتيجتك</button>';
+      '<svg class="ic" style="width:20px;height:20px;vertical-align:-4px;margin-inline-end:8px"><use href="#i-share"/></svg>شارك نتيجتك</button>' +
+      '<div class="share-slot" aria-live="polite" style="height:' + (navigator.share ? '0px' : '24px') + ';display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1.4;color:var(--accent);text-align:center"></div>';
   }
   function shareNote(btn, msg) {
     if (!btn || !btn.parentNode) return;
-    var old = btn.parentNode.querySelector('.share-note');
-    if (old) old.parentNode.removeChild(old);
-    var d = document.createElement('div');
-    d.className = 'share-note';
-    d.style.cssText = 'margin:8px 0 2px;font-size:13px;line-height:1.5;color:var(--accent);text-align:center';
-    d.textContent = msg;
-    btn.parentNode.insertBefore(d, btn.nextSibling);
-    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 4000);
+    var slot = btn.nextElementSibling;
+    if (!slot || !/share-slot/.test(slot.className)) {
+      slot = document.createElement('div');
+      slot.className = 'share-slot';
+      slot.style.cssText = 'height:0;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1.4;color:var(--accent);text-align:center';
+      btn.parentNode.insertBefore(slot, btn.nextSibling);
+    }
+    slot.style.height = '24px';
+    slot.textContent = msg;
+    clearTimeout(slot._t);
+    slot._t = setTimeout(function () {
+      slot.textContent = '';
+      slot.style.height = navigator.share ? '0px' : '24px';
+    }, 4000);
   }
   function doShare(btn) {
     var name = btn.getAttribute('data-game') || 'حافظ';
@@ -673,7 +680,7 @@
         : '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل نتيجة</small></div>') +
       '</div>' +
       shareBtnHtml('رتّب الحروف', Scr.score, Scr.right, Math.min(Scr.total, Scr.items.length)) +
-      (Scr.missed.length ? '<button class="btn primary big" id="scrMiss">راجع اللي غلطت فيه · ' + Scr.missed.length + '</button>' : '') +
+      (Scr.missed.length ? '<button class="btn primary big" id="scrMiss">راجع غلطاتك (' + Scr.missed.length + ')</button>' : '') +
       '<button class="btn' + (Scr.missed.length ? ' ghost' : ' primary') + ' big" id="scrAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     var ag = $('#scrAgain'); if (ag) ag.onclick = function () { startScramble(); };
@@ -1181,7 +1188,7 @@
     if (dbtn) {
       if (missedNow.length) {
         dbtn.classList.remove('hidden');
-        dbtn.textContent = 'راجع اللي غلطت فيه · ' + missedNow.length;
+        dbtn.textContent = 'راجع غلطاتك (' + missedNow.length + ')';
         dbtn.onclick = function () { startSession(allDecks().map(function (d) { return d.id; }), { ids: missedNow }); };
       } else {
         dbtn.classList.add('hidden');
@@ -1443,7 +1450,8 @@
     var acc = Math.round(Qz.right / total * 100);
     var gkey = Qz.blank ? 'blank' : 'quiz';
     S.games[gkey] = S.games[gkey] || { best: 0, plays: 0 };
-    var isBest = Qz.score > (S.games[gkey].best || 0);
+    var prevBest = S.games[gkey].best || 0;
+    var isBest = Qz.score > prevBest;
     S.games[gkey].best = Math.max(S.games[gkey].best || 0, Qz.score);
     S.games[gkey].plays = (S.games[gkey].plays || 0) + 1;
     var gBest = S.games[gkey].best;
@@ -1459,15 +1467,15 @@
     $('#quizTimer').parentNode.style.display = 'none';
     $('#quizFoot').innerHTML =
       '<div class="done-stats" style="margin:6px 0 14px">' +
+      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل نتيجة</small></div>' +
       '<div class="dstat2"><b>' + Qz.right + '/' + total + '</b><small>صح</small></div>' +
       '<div class="dstat2"><b>' + acc + '%</b><small>دقة</small></div>' +
-      '<div class="dstat2"><b>' + (isBest ? '🏆' : gBest) + '</b><small>أفضل نتيجة</small></div>' +
       '</div>' +
-      (Qz.missed.length ? '<button class="btn primary big" id="quizMiss">راجع اللي غلطت فيه · ' + Qz.missed.length + '</button>' : '') +
+      (Qz.missed.length ? '<button class="btn primary big" id="quizMiss">راجع غلطاتك (' + Qz.missed.length + ')</button>' : '') +
       shareBtnHtml(Qz.blank ? 'كمّل الجملة' : (Qz.daily ? 'تحدي اليوم' : (Qz.deckQuiz ? 'اختبار الحزمة' : 'اختبار سريع')), Qz.score, Qz.right, total) +
       '<button class="btn' + (Qz.missed.length ? ' ghost' : ' primary') + ' big" id="quizAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
-    $('#quizAgain').onclick = startQuiz;
+    $('#quizAgain').onclick = function () { startQuiz(); };
     var qm = $('#quizMiss');
     if (qm) qm.onclick = function () { startSession(allDecks().map(function (d) { return d.id; }), { ids: Qz.missed.slice() }); };
     renderTop();
@@ -1530,7 +1538,8 @@
     $('#matchGrid').style.display = 'none';
     var secs = Math.max(1, Math.round((now() - Mt.t0) / 1000));
     var score = Math.max(20, 1000 - Mt.moves * 25 - secs * 4);
-    var isBest = score > S.games.match.best;
+    var prevBest = S.games.match.best || 0;
+    var isBest = score > prevBest;
     S.games.match.best = Math.max(S.games.match.best, score);
     S.games.match.plays = (S.games.match.plays || 0) + 1;
     var rec = touchDay(); rec.g = (rec.g || 0) + 1;
@@ -1540,7 +1549,7 @@
       '<div class="done-stats" style="margin:10px 0 14px">' +
       '<div class="dstat2"><b>' + secs + ' ث</b><small>الوقت</small></div>' +
       '<div class="dstat2"><b>' + Mt.moves + '</b><small>حركات</small></div>' +
-      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.match.best) + '</b><small>أفضل</small></div>' +
+      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل</small></div>' +
       '</div>' +
       shareBtnHtml('لعبة المطابقة', score, Mt.matches, 0) +
       '<button class="btn primary big" id="matchAgain">لعبة جديدة</button>' +
@@ -1609,7 +1618,8 @@
   }
   function finishTyping() {
     var total = Ty.items.length;
-    var isBest = Ty.score > S.games.type.best;
+    var prevBest = S.games.type.best || 0;
+    var isBest = Ty.score > prevBest;
     S.games.type.best = Math.max(S.games.type.best, Ty.score);
     S.games.type.plays = (S.games.type.plays || 0) + 1;
     var rec = touchDay(); rec.g = (rec.g || 0) + 1;
@@ -1623,7 +1633,7 @@
       '<div class="done-stats" style="margin:10px 0 14px">' +
       '<div class="dstat2"><b>' + Ty.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>كلمة</small></div>' +
-      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.type.best) + '</b><small>أفضل</small></div>' +
+      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل</small></div>' +
       '</div>' +
       shareBtnHtml('اكتب الكلمة', Ty.score, 0, total) +
       '<button class="btn primary big" id="typeAgain">جولة جديدة</button>' +
@@ -2345,7 +2355,8 @@
   function finishListen() {
     var total = Ls.items.length;
     S.games.listen = S.games.listen || { best: 0, plays: 0 };
-    var isBest = Ls.score > S.games.listen.best;
+    var prevBest = S.games.listen.best || 0;
+    var isBest = Ls.score > prevBest;
     S.games.listen.best = Math.max(S.games.listen.best, Ls.score);
     S.games.listen.plays = (S.games.listen.plays || 0) + 1;
     var rec = touchDay(); rec.g = (rec.g || 0) + 1;
@@ -2362,7 +2373,7 @@
       '<div class="done-stats" style="margin:10px 0 14px">' +
       '<div class="dstat2"><b>' + Ls.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>كلمة</small></div>' +
-      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.listen.best) + '</b><small>أفضل</small></div>' +
+      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل</small></div>' +
       '</div>' +
       shareBtnHtml('اسمع واكتب', Ls.score, 0, total) +
       '<button class="btn primary big" id="listenAgain">جولة جديدة</button>' +
@@ -2717,7 +2728,8 @@
   function finishBuild() {
     var total = Bd.items.length;
     S.games.build = S.games.build || { best: 0, plays: 0 };
-    var isBest = Bd.score > S.games.build.best;
+    var prevBest = S.games.build.best || 0;
+    var isBest = Bd.score > prevBest;
     S.games.build.best = Math.max(S.games.build.best, Bd.score);
     S.games.build.plays = (S.games.build.plays || 0) + 1;
     var rec = touchDay(); rec.g = (rec.g || 0) + 1;
@@ -2730,7 +2742,7 @@
       '<div class="done-stats" style="margin:10px 0 14px">' +
       '<div class="dstat2"><b>' + Bd.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>جملة</small></div>' +
-      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.build.best) + '</b><small>أفضل</small></div>' +
+      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل</small></div>' +
       '</div>' +
       shareBtnHtml('رتّب الجملة', Bd.score, 0, total) +
       '<button class="btn primary big" id="buildAgain">جولة جديدة</button>' +
