@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.35.3';
+  var APP_VERSION = '2.36.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2546,7 +2546,7 @@
     });
     hideWordPop();
   }
-  var LEMMA_IRR = { went: 'go', gone: 'go', had: 'have', has: 'have', got: 'get', was: 'be', were: 'be', been: 'be', am: 'be', is: 'be', are: 'be', said: 'say', told: 'tell', gave: 'give', took: 'take', made: 'make', came: 'come', did: 'do', does: 'do', felt: 'feel', left: 'leave', lost: 'lose', paid: 'pay', ran: 'run', sat: 'sit', spoke: 'speak', stood: 'stand', thought: 'think', wrote: 'write', broke: 'break', broken: 'break', ate: 'eat', drank: 'drink', bought: 'buy', brought: 'bring', found: 'find', held: 'hold', kept: 'keep', sent: 'send', spent: 'spend', taught: 'teach', understood: 'understand', wore: 'wear', won: 'win', put: 'put' };
+  var LEMMA_IRR = { would: 'will', could: 'can', should: 'shall', went: 'go', gone: 'go', had: 'have', has: 'have', got: 'get', was: 'be', were: 'be', been: 'be', am: 'be', is: 'be', are: 'be', said: 'say', told: 'tell', gave: 'give', took: 'take', made: 'make', came: 'come', did: 'do', does: 'do', felt: 'feel', left: 'leave', lost: 'lose', paid: 'pay', ran: 'run', sat: 'sit', spoke: 'speak', stood: 'stand', thought: 'think', wrote: 'write', broke: 'break', broken: 'break', ate: 'eat', drank: 'drink', bought: 'buy', brought: 'bring', found: 'find', held: 'hold', kept: 'keep', sent: 'send', spent: 'spend', taught: 'teach', understood: 'understand', wore: 'wear', won: 'win', put: 'put' };
   function rawLookup(k) {
     var ci = cardIndex();
     var ids = Object.keys(ci);
@@ -2558,11 +2558,13 @@
   function lemmaForms(w) {
     var out = [];
     if (LEMMA_IRR[w]) out.push(LEMMA_IRR[w]);
-    var rules = [[/ies$/, 'y'], [/ves$/, 'f'], [/es$/, ''], [/s$/, ''], [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e']];
+    var rules = [[/ies$/, 'y'], [/ves$/, 'f'], [/es$/, ''], [/s$/, ''], [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e'], [/ier$/, 'y'], [/iest$/, 'y'], [/er$/, ''], [/er$/, 'e'], [/est$/, '']];
     for (var i = 0; i < rules.length; i++) {
       if (rules[i][0].test(w)) {
         var b = w.replace(rules[i][0], rules[i][1]);
         if (b.length > 1 && out.indexOf(b) < 0) out.push(b);
+        var d = b.replace(/([bcdfgklmnprstvz])\1$/, '$1');
+        if (d !== b && d.length > 1 && out.indexOf(d) < 0) out.push(d);
       }
     }
     return out;
