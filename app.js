@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.14';
+  var APP_VERSION = '2.38.15';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -3112,7 +3112,14 @@
     show('home');
     handleShareLaunch();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        // بنسأل عن تحديث لما المستخدم يرجع للتاب ولما الصفحة تبقى ظاهرة — من غير كده المتصفح مش بيسأل غير مع التنقل
+        var askUpdate = function () { try { reg.update(); } catch (e) {} };
+        askUpdate();
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) askUpdate(); });
+        window.addEventListener('focus', askUpdate);
+        setInterval(function () { if (!document.hidden) askUpdate(); }, 900000);
+      }).catch(function () {});
       // تحديث ذاتي مرة واحدة: أول ما SW جديد ياخد السيطرة نعمل reload — بس لو المستخدم مش في نص حاجة
       var SW_RELOAD_AT = 'hafez_sw_reload_at';
       var SW_RELOAD_N = 'hafez_sw_reloads';
