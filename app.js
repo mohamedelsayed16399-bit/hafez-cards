@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.0';
+  var APP_VERSION = '2.38.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2582,6 +2582,33 @@
     }
     return out;
   }
+  // إملاء بريطاني/أمريكي: نفس الكلمة بتهجئة تانية — بنجرّب الشكل التاني قبل ما نقول «مش متسجلة»
+  var SPELL_PAIRS = [[/our(s|ed|ing|ite|ites)$/, 'or$1'], [/our$/, 'or'], [/isation$/, 'ization'], [/isations$/, 'izations'],
+    [/ise(s|d)$/, 'ize$1'], [/ised$/, 'ized'], [/ising$/, 'izing'], [/ise$/, 'ize'],
+    [/res$/, 'ers'], [/re$/, 'er'], [/lled$/, 'led'], [/lling$/, 'ling'], [/llers$/, 'lers'], [/ller$/, 'ler'],
+    [/ll$/, 'l'], [/ce$/, 'se'], [/ogues$/, 'ogs'], [/ogue$/, 'og'], [/mme(s)$/, 'm$1'], [/mme$/, 'm'],
+    [/ae/, 'e'], [/oe/, 'e'], [/ysed$/, 'yzed'], [/ysing$/, 'yzing'], [/yse$/, 'yze']];
+  var SPELL_ONE = { grey: 'gray', cheque: 'check', tyre: 'tire', kerb: 'curb', plough: 'plow', draught: 'draft',
+    gaol: 'jail', aluminium: 'aluminum', moustache: 'mustache', pyjamas: 'pajamas', sceptical: 'skeptical',
+    storey: 'story', storeys: 'stories', axe: 'ax', cosy: 'cozy', jewellery: 'jewelry', programme: 'program',
+    programmes: 'programs', manoeuvre: 'maneuver', anaemia: 'anemia', diarrhoea: 'diarrhea', oestrogen: 'estrogen',
+    defence: 'defense', offence: 'offense', licence: 'license', pretence: 'pretense', practise: 'practice',
+    colour: 'color', favour: 'favor', honour: 'honor', labour: 'labor', neighbour: 'neighbor', rumour: 'rumor',
+    humour: 'humor', flavour: 'flavor', armour: 'armor', behaviour: 'behavior', savour: 'savor', vapour: 'vapor',
+    endeavour: 'endeavor', harbour: 'harbor', odour: 'odor', splendour: 'splendor', tumour: 'tumor',
+    valour: 'valor', vigour: 'vigor', parlour: 'parlor', clamour: 'clamor' };
+  function spellVariants(w) {
+    var out = [];
+    if (SPELL_ONE[w]) out.push(SPELL_ONE[w]);
+    for (var i = 0; i < SPELL_PAIRS.length; i++) {
+      if (SPELL_PAIRS[i][0].test(w)) {
+        var v = w.replace(SPELL_PAIRS[i][0], SPELL_PAIRS[i][1]);
+        if (v !== w && v.length > 1 && out.indexOf(v) < 0) out.push(v);
+      }
+    }
+    for (var k in SPELL_ONE) { if (SPELL_ONE[k] === w && out.indexOf(k) < 0) out.push(k); }
+    return out;
+  }
   function dictResolve(w) {
     var k = String(w || '').toLowerCase().replace(/[’‘]/g, "'").replace(/'s$/, '').replace(/s'$/, 's').replace(/[^a-z']/g, '');
     if (!k) return null;
@@ -2591,6 +2618,14 @@
     for (var i = 0; i < forms.length; i++) {
       var m = rawLookup(forms[i]);
       if (m) return { ar: m, base: forms[i] };
+    }
+    var cands = [k].concat(forms);
+    for (var c = 0; c < cands.length; c++) {
+      var vs = spellVariants(cands[c]);
+      for (var v = 0; v < vs.length; v++) {
+        var sm = rawLookup(vs[v]);
+        if (sm) return { ar: sm, base: vs[v] };
+      }
     }
     return null;
   }
