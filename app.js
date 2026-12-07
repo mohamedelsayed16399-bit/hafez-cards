@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.21.0';
+  var APP_VERSION = '2.22.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -232,8 +232,12 @@
       o.start(t); o.stop(t + dur + 0.02);
     } catch (e) {}
   }
-  function sndGood() { beep(880, 0.12, 'sine', 0.05); setTimeout(function () { beep(1320, 0.14, 'sine', 0.04); }, 90); }
-  function sndBad() { beep(180, 0.2, 'sawtooth', 0.04); }
+  function buzz(p) {
+    if (!S.settings.sound) return;
+    if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} }
+  }
+  function sndGood() { buzz(14); beep(880, 0.12, 'sine', 0.05); setTimeout(function () { beep(1320, 0.14, 'sine', 0.04); }, 90); }
+  function sndBad() { buzz([18, 45, 18]); beep(180, 0.2, 'sawtooth', 0.04); }
   function sndTap() { beep(520, 0.06, 'sine', 0.03); }
   var voice = null;
   function pickVoice() {
@@ -773,7 +777,7 @@
       if (currentView !== 'home') show('home');
       return;
     }
-    Sess = { active: true, ids: ids, i: 0, total: ids.length, done: 0, correct: 0, startedAt: now(), xp0: S.xp, revealed: false, newSeen: 0, lastDeckIds: deckIds };
+    Sess = { active: true, ids: ids, i: 0, total: ids.length, done: 0, correct: 0, startedAt: now(), xp0: S.xp, revealed: false, newSeen: 0, lastDeckIds: deckIds, missed: [] };
     show('review', { keepSession: true });
     loadCard();
   }
@@ -884,7 +888,11 @@
     Sess.done++;
     if (grade >= 1) Sess.correct++;
     Sess.combo = grade >= 1 ? (Sess.combo || 0) + 1 : 0;
-    if (grade === 0) { sndBad(); missAdd(id); } else { sndGood(); missClear(id); }
+    if (grade === 0) {
+      sndBad();
+      missAdd(id);
+      if (Sess.missed.indexOf(id) < 0) Sess.missed.push(id);
+    } else { sndGood(); missClear(id); }
     xpFloat(gain, grade >= 1);
     renderCombo();
     // put a failed card back later in this session
@@ -924,6 +932,18 @@
       '<div class="dstat2"><b>' + Sess.done + '</b><small>بطاقة</small></div>' +
       '<div class="dstat2"><b>' + acc + '%</b><small>إجابات صح</small></div>' +
       '<div class="dstat2"><b>+' + xpGain + '</b><small>نقطة</small></div>';
+    var missedNow = Sess.missed.slice();
+    var dbtn = $('#doneMiss');
+    if (dbtn) {
+      if (missedNow.length) {
+        dbtn.classList.remove('hidden');
+        dbtn.textContent = 'راجع اللي غلطت فيه · ' + missedNow.length;
+        dbtn.onclick = function () { startSession(allDecks().map(function (d) { return d.id; }), { ids: missedNow }); };
+      } else {
+        dbtn.classList.add('hidden');
+        dbtn.onclick = null;
+      }
+    }
     $('#doneAgain').onclick = function () { startSession(Sess.lastDeckIds || null, {}); };
     renderTop();
   }
