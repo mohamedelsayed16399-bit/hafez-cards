@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.45';
+  var APP_VERSION = '2.38.46';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -76,7 +76,10 @@
       var r = rs[w];
       return { id: 'rd-' + w, deck: 'fromreadings', en: r.en, ar: r.ar, pos: '', ex: '', exAr: '', arOrig: r.ar, fixed: false };
     });
-    return { id: 'fromreadings', title: 'كلمات من النصوص', subtitle: 'كلمات دُست عليها وأنت بتقرأ', icon: '📖',
+    var t0 = now(), dueNow = 0;
+    keys.forEach(function (w) { var c = S.cards['rd-' + w]; if (c && c.due <= t0) dueNow++; });
+    var sub = keys.length + ' كلمات' + (dueNow ? ' · ' + dueNow + ' مستحقة النهاردة' : ' · مفيش مستحق النهاردة');
+    return { id: 'fromreadings', title: 'كلمات من النصوص', subtitle: sub, icon: '📖',
       color: '#7C9CF5', builtin: false, fromRead: true, cards: cards };
   }
   function addReadCard(word, ar, readingId) {
@@ -2966,7 +2969,7 @@
     }
     if (hit && addReadCard(word, hit.ar, CUR_READ)) {
       save();
-      html += '<small class="wp-added">✓ اتضافت للمراجعة</small>';
+      html += '<small class="wp-added">✓ هتلاقيها في المراجعة بعد ١٠ دقايق</small>';
     }
     if (!hit) {
       el.classList.add('wp-miss');
