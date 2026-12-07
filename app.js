@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.37.0';
+  var APP_VERSION = '2.37.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2000,8 +2000,9 @@
     $('#aboutBox').innerHTML =
       'حافظ — الإصدار ' + APP_VERSION + '<br>' +
       'كل حاجة بتشتغل على جهازك: مفيش حساب، مفيش إنترنت، ومفيش بيانات بتطلع من الموبايل.<br>' +
-      'الحِزم الجاهزة: ' + BUILTIN.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كلمة · حِزمك الخاصة: ' +
-      S.customDecks.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كلمة<br>' +
+      'الحزم: ' + BUILTIN.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كارت للمذاكرة · حِزمك الخاصة: ' +
+      S.customDecks.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كارت<br>' +
+      'قاموس الضغط: ' + dictSize() + ' كلمة<br>' +
       'قاموس الضغط مبني على <a href="https://freedict.org/" target="_blank" rel="noopener">FreeDict English–Arabic</a> (GPL) ' +
       'و<a href="https://www.lisaanmasry.org/" target="_blank" rel="noopener">lisaanmasry.org</a>.';
   }
@@ -2530,6 +2531,13 @@
   var READINGS = window.HAFEZ_READINGS || [];
   var GLOSS = window.HAFEZ_GLOSSARY || {};
   var FDICT = window.HAFEZ_FREEDICT || {};
+  function dictSize() {
+    var s = {}, i, c = cardIndex();
+    Object.keys(c).forEach(function (k) { s[String(c[k].en || '').toLowerCase().trim()] = 1; });
+    Object.keys(GLOSS).forEach(function (k) { s[k] = 1; });
+    Object.keys(FDICT).forEach(function (k) { s[k] = 1; });
+    return Object.keys(s).length;
+  }
   function readDone(id) { return !!(S.reading && S.reading[id]); }
   function renderRead() {
     var box = $('#readList');
