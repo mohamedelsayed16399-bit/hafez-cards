@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.25';
+  var APP_VERSION = '2.38.26';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2960,7 +2960,11 @@
       touchDay();
       save(); renderTop(); streakMirror();
       sharePanel(r);
-      toast(first ? 'قرأت نص جديد — +25 نقطة' : 'تمام، النص ده قريته قبل كده');
+      // الكارت بيقول اللي حصل — التوست العابر كان بيغطي سطور الكلمات
+      var _sbNow = $('#shareBox');
+      if (!_sbNow || _sbNow.classList.contains('hidden')) {
+        toast(first ? 'قرأت نص جديد — +25 نقطة' : 'تمام، النص ده قريته قبل كده');
+      }
       var _d = $('#readDone'); if (_d) { _d.textContent = 'ارجع لقايمة النصوص'; _d.onclick = function () { renderRead(); }; }
       setTimeout(function () {
         var sb = $('#shareBox');
