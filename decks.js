@@ -44,7 +44,7 @@ window.HAFEZ_DECKS = [
       { en: "plane", ar: "طائرة", pos: "اسم", ex: "The plane landed on time.", exAr: "الطيارة وصلت في وقتها." },
       { en: "bicycle", ar: "عجلة", pos: "اسم", ex: "He rides his bicycle every day.", exAr: "يركب عجلته كل يوم." },
       { en: "road", ar: "طريق", pos: "اسم", ex: "This road leads to the sea.", exAr: "هذا الطريق يؤدي إلى البحر." },
-      { en: "bridge", ar: "كوبري", pos: "اسم", ex: "The bridge is closed today.", exAr: "الكوبري مقفول النهارده." },
+      { en: "bridge", ar: "كوبري", pos: "اسم", ex: "The bridge is closed today.", exAr: "الكوبري مغلق اليوم." },
       { en: "market", ar: "سوق", pos: "اسم", ex: "The market is crowded on Sunday.", exAr: "السوق زحمة يوم الأحد." },
       { en: "shop", ar: "محل", pos: "اسم", ex: "There is a new shop next door.", exAr: "فيه محل جديد جنبنا." },
       { en: "money", ar: "فلوس", pos: "اسم", ex: "I don't have enough money.", exAr: "معنديش فلوس كفاية." },
@@ -146,7 +146,7 @@ window.HAFEZ_DECKS = [
       { en: "return", ar: "يعود", pos: "فعل", ex: "I return home after sunset.", exAr: "أرجع البيت بعد المغرب." },
       { en: "find", ar: "يجد", pos: "فعل", ex: "I can't find my keys.", exAr: "مش لاقي مفاتيحي." },
       { en: "lose", ar: "يفقد", pos: "فعل", ex: "Don't lose your ticket.", exAr: "ما تضيعش تذكرتك." },
-      { en: "win", ar: "يفوز", pos: "فعل", ex: "Our team can win today.", exAr: "فريقنا ممكن يكسب النهارده." },
+      { en: "win", ar: "يفوز", pos: "فعل", ex: "Our team can win today.", exAr: "فريقنا يمكن أن يفوز اليوم." },
       { en: "try", ar: "يحاول", pos: "فعل", ex: "Try again, you are close.", exAr: "حاول تاني، أنت قريب." },
       { en: "learn", ar: "يتعلم", pos: "فعل", ex: "I learn ten words a day.", exAr: "بتعلم عشر كلمات في اليوم." },
       { en: "teach", ar: "يعلّم", pos: "فعل", ex: "She teaches English to children.", exAr: "بتعلّم الإنجليزي للأطفال." },
@@ -201,7 +201,7 @@ window.HAFEZ_DECKS = [
       { en: "beautiful", ar: "جميل", pos: "صفة", ex: "What a beautiful view!", exAr: "إيه المنظر الجميل ده!" },
       { en: "ugly", ar: "قبيح", pos: "صفة", ex: "The wall colour is ugly.", exAr: "لون الحيطة وحش." },
       { en: "happy", ar: "سعيد", pos: "صفة", ex: "I am happy with the result.", exAr: "أنا سعيد بالنتيجة." },
-      { en: "sad", ar: "حزين", pos: "صفة", ex: "She looked sad today.", exAr: "كانت زعلانة النهارده." },
+      { en: "sad", ar: "حزين", pos: "صفة", ex: "She looked sad today.", exAr: "بدت حزينة اليوم." },
       { en: "tired", ar: "متعب", pos: "صفة", ex: "I am tired after work.", exAr: "أنا متعب بعد العمل." },
       { en: "hungry", ar: "جائع", pos: "صفة", ex: "The kids are hungry.", exAr: "الأطفال جعانين." },
       { en: "thirsty", ar: "عطشان", pos: "صفة", ex: "I am thirsty, give me water.", exAr: "أنا عطشان، اديني مية." },
@@ -249,7 +249,7 @@ window.HAFEZ_DECKS = [
       { en: "employee", ar: "موظف", pos: "اسم", ex: "Every employee has a badge.", exAr: "كل موظف عنده كارت." },
       { en: "meeting", ar: "اجتماع", pos: "اسم", ex: "The meeting starts at ten.", exAr: "الاجتماع يبدأ الساعة عشرة." },
       { en: "project", ar: "مشروع", pos: "اسم", ex: "We finished the project early.", exAr: "خلّصنا المشروع بدري." },
-      { en: "report", ar: "تقرير", pos: "اسم", ex: "Send me the report today.", exAr: "ابعتلي التقرير النهارده." },
+      { en: "report", ar: "تقرير", pos: "اسم", ex: "Send me the report today.", exAr: "أرسل لي التقرير اليوم." },
       { en: "deadline", ar: "آخر موعد", pos: "اسم", ex: "The deadline is Friday.", exAr: "آخر موعد يوم الجمعة." },
       { en: "task", ar: "مهمة", pos: "اسم", ex: "This task takes ten minutes.", exAr: "المهمة دي بتاخد عشر دقايق." },
       { en: "team", ar: "فريق", pos: "اسم", ex: "Our team works well together.", exAr: "فريقنا يعمل جيدًا معًا." },
@@ -274,7 +274,7 @@ window.HAFEZ_DECKS = [
       { en: "exam", ar: "امتحان", pos: "اسم", ex: "The exam has fifty questions.", exAr: "الامتحان فيه خمسين سؤال." },
       { en: "grade", ar: "درجة", pos: "اسم", ex: "She got a high grade.", exAr: "جابت درجة عالية." },
       { en: "homework", ar: "واجب", pos: "اسم", ex: "Do your homework before dinner.", exAr: "اعمل الواجب قبل العشا." },
-      { en: "lesson", ar: "درس", pos: "اسم", ex: "Today's lesson is easy.", exAr: "درس النهارده سهل." },
+      { en: "lesson", ar: "درس", pos: "اسم", ex: "Today's lesson is easy.", exAr: "درس اليوم سهل." },
       { en: "course", ar: "دورة", pos: "اسم", ex: "I joined an English course.", exAr: "دخلت دورة إنجليزي." },
       { en: "university", ar: "جامعة", pos: "اسم", ex: "He studies at the university.", exAr: "يدرس في الجامعة." },
       { en: "research", ar: "بحث", pos: "اسم", ex: "She does research on language.", exAr: "بتعمل بحث عن اللغة." },
@@ -525,7 +525,7 @@ window.HAFEZ_DECKS = [
             "ar": "خط",
             "pos": "اسم",
             "ex": "The line is very bad today.",
-            "exAr": "الخط وحش جداً النهارده."
+            "exAr": "الخط سيئ جدًا اليوم."
       },
       {
             "en": "transfer",
@@ -567,7 +567,7 @@ window.HAFEZ_DECKS = [
             "ar": "يحل",
             "pos": "فعل",
             "ex": "We will solve the problem today.",
-            "exAr": "هنحل المشكلة النهارده."
+            "exAr": "سنحل المشكلة اليوم."
       },
       {
             "en": "explain",
@@ -985,7 +985,7 @@ window.HAFEZ_DECKS = [
             "ar": "يصرف",
             "pos": "فعل",
             "ex": "Don't spend all your money today.",
-            "exAr": "متصرفش كل فلوسك النهارده."
+            "exAr": "لا تنفق كل أموالك اليوم."
       },
       {
             "en": "plan",
@@ -1015,7 +1015,7 @@ window.HAFEZ_DECKS = [
         "ar": "شكرًا لاتصالك، أقدر أساعدك إزاي؟",
         "pos": "جملة",
         "ex": "Thank you for calling, how can I help you today?",
-        "exAr": "شكرًا لاتصالك، أقدر أساعدك إزاي النهارده؟"
+        "exAr": "شكرًا لاتصالك، كيف يمكنني مساعدتك اليوم؟"
       },
       {
         "en": "May I have your name, please?",
@@ -1043,7 +1043,7 @@ window.HAFEZ_DECKS = [
         "ar": "بعتذر عن الإزعاج.",
         "pos": "جملة",
         "ex": "I apologize for the inconvenience. We will fix it today.",
-        "exAr": "بعتذر عن الإزعاج. هنصلحها النهارده."
+        "exAr": "أعتذر عن الإزعاج. سنصلحها اليوم."
       },
       {
         "en": "I understand how you feel.",
@@ -1113,7 +1113,7 @@ window.HAFEZ_DECKS = [
         "ar": "المشكلة بدأت امتى؟",
         "pos": "جملة",
         "ex": "When did the problem start? Was it today?",
-        "exAr": "المشكلة بدأت امتى؟ النهارده؟"
+        "exAr": "متى بدأت المشكلة؟ هل كانت اليوم؟"
       },
       {
         "en": "I have sent a technician to your address.",
@@ -1225,7 +1225,7 @@ window.HAFEZ_DECKS = [
         { "en": "I will follow up on this case myself.", "ar": "هتابع الحالة دي بنفسي.", "pos": "جملة", "ex": "I will follow up on this case myself and call you.", "exAr": "هتابع الحالة دي بنفسي وأكلمك." },
         { "en": "Could you give me another number to reach you?", "ar": "ممكن رقم تاني أوصلك عليه؟", "pos": "جملة", "ex": "Could you give me another number to reach you on?", "exAr": "ممكن رقم تاني أوصلك عليه؟" },
         { "en": "The offer ends at the end of the month.", "ar": "العرض بينتهي آخر الشهر.", "pos": "جملة", "ex": "The offer ends at the end of the month, do you want it?", "exAr": "ينتهي العرض في نهاية الشهر، هل تريده؟" },
-        { "en": "Your balance will be updated after the payment.", "ar": "رصيدك هيتحدث بعد الدفع.", "pos": "جملة", "ex": "Your balance will be updated after the payment today.", "exAr": "رصيدك هيتحدث بعد الدفع النهارده." },
+        { "en": "Your balance will be updated after the payment.", "ar": "رصيدك هيتحدث بعد الدفع.", "pos": "جملة", "ex": "Your balance will be updated after the payment today.", "exAr": "سيُحدَّث رصيدك بعد الدفع اليوم." },
       ]
   },
   {
@@ -1265,7 +1265,7 @@ window.HAFEZ_DECKS = [
         "ar": "خصم",
         "pos": "اسم",
         "ex": "There is a ten percent discount today.",
-        "exAr": "فيه خصم عشرة في المية النهارده."
+        "exAr": "يوجد خصم عشرة بالمئة اليوم."
       },
       {
         "en": "receipt",
@@ -1830,7 +1830,7 @@ window.HAFEZ_DECKS = [
         "ar": "مزاج",
         "pos": "اسم",
         "ex": "He is in a good mood today.",
-        "exAr": "هو مزاجه كويس النهارده."
+        "exAr": "مزاجه جيد اليوم."
       },
       {
         "en": "feeling",
@@ -2236,7 +2236,7 @@ window.HAFEZ_DECKS = [
         "ar": "بحر",
         "pos": "اسم",
         "ex": "The sea is calm today.",
-        "exAr": "البحر هادي النهارده."
+        "exAr": "البحر هادئ اليوم."
       },
         { "en": "moon", "ar": "قمر", "pos": "اسم", "ex": "The moon is bright tonight.", "exAr": "القمر منوّر الليلة." },
         { "en": "snow", "ar": "ثلج", "pos": "اسم", "ex": "There is snow on the mountain.", "exAr": "في تلج على الجبل." },
