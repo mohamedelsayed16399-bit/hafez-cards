@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.18';
+  var APP_VERSION = '2.38.19';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -3118,7 +3118,12 @@
         askUpdate();
         document.addEventListener('visibilitychange', function () { if (!document.hidden) askUpdate(); });
         window.addEventListener('focus', askUpdate);
-        setInterval(function () { if (!document.hidden) askUpdate(); }, 60000);
+        var tick = 0;
+        setInterval(function () {
+          tick++;
+          // كل دقيقة والتاب ظاهر، وكل 5 دقايق وهو مخفي (توفير نت الموبايل)
+          if (document.hidden) { if (tick % 5 === 0) askUpdate(); } else { askUpdate(); }
+        }, 60000);
       }).catch(function () {});
       // تحديث ذاتي مرة واحدة: أول ما SW جديد ياخد السيطرة نعمل reload — بس لو المستخدم مش في نص حاجة
       var SW_RELOAD_AT = 'hafez_sw_reload_at';

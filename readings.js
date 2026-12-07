@@ -327,7 +327,10 @@ window.HAFEZ_READINGS = [
    "ملّيت إزازة وحطيتها في التلاجة.",
    "المرة الجاية هسيب إزازتين في المطبخ."
   ]
- }
+ },
+  { id: "b2-missed-connection", level: "B2", titleAr: "رحلة فايتة", titleEn: "A Missed Connection", mins: 3, en: ["The gate had already closed when I reached the desk. \"My connecting flight was delayed,\" I said, trying to keep my voice steady. The agent looked at my boarding pass and frowned. \"There is another flight at nine tonight, but it lands in a different city. From there you would need a train.\" I asked whether the airline would cover the hotel. She explained that they only pay for meals when the delay is their fault, and this one was weather. I took a deep breath and asked her to check every route, even the awkward ones. Ten minutes later she found a seat on a flight through Frankfurt that would get me home before noon. It cost me an extra hundred, but I paid without hesitating."], ar: ["كان البوابة اتقفلت خلاص لما وصلت للكاونتر. قلت: «الرحلة اللي بتربط بيا اتأخرت»، وحاولت أخلي صوتي ثابت. الموظفة بصّت على بطاقة الصعود وعبست. «فيه رحلة تانية الساعة تسعة بالليل، بس بتهبط في مدينة تانية. ومن هناك هتحتاج قطر.» سألتها إذا كانت الشركة هتغطي الفندق. شرحت إنهم بيدفعوا الأكل بس لما التأخير يكون غلطتهم، والمرة دي السبب كان الجو. خدت نفس عميق وطلبت منها تدوّر على كل الطرق، حتى الصعب منها. بعد عشر دقايق لقيت لي كرسي على رحلة عبر فرانكفورت توصلني البيت قبل الضهر. كلفتني مية زيادة، بس دفعت من غير ما أتردد."] },
+  { id: "b2-performance-review", level: "B2", titleAr: "تقييم الأداء", titleEn: "The Performance Review", mins: 3, en: ["\"Your work is solid,\" my manager said, sliding a sheet across the table. \"The problem is that nobody outside this team knows about it.\" I pointed out that I had shipped three projects that quarter. She nodded. \"Exactly. You ship, then you go quiet. When the budget meeting comes, people remember the person who explained the numbers, not the person who wrote the code.\" I wanted to argue that the work should speak for itself. Instead I asked what she would do in my position. \"Pick one project,\" she said. \"Write four sentences about why it mattered, and send it to the whole department every month. That is all.\" I left the room annoyed, then realised she was right."], ar: ["قالت مديرتي وهي بتزحلق ورقة على الترابيزة: «شغلك متين، المشكلة إن محدش برّه الفريق عارف بيه.» قلت لها إني سلّمت تلات مشاريع في الربع ده. أومات براسها. «بالظبط. بتسلّم وبعدين بتسكت. لما يجي اجتماع الميزانية، الناس بتفتكر اللي شرح الأرقام، مش اللي كتب الكود.» كنت عايز أقول إن الشغل المفروض يتكلم عن نفسه. بدل كده سألتها هي كانت هتعمل إيه لو مكاني. قالت: «اختار مشروع واحد، واكتب أربع جمل عن ليه كان مهم، وابعتها للإدارة كلها كل شهر. وخلاص.» طلعت من الأوضة وأنا متضايق، وبعدين أدركت إنها كانت صح."] },
+  { id: "b2-leaking-radiator", level: "B2", titleAr: "الرادياتير بينقّط", titleEn: "The Leaking Radiator", mins: 3, en: ["The radiator had been dripping since Tuesday, and by Friday the floor was soaked. The plumber arrived late, looked at it for a minute, and told me the valve was finished. \"I can replace it now for four hundred, or order the part and come back on Monday for two fifty.\" I asked what would happen if I waited. \"Your neighbours in the flat below will not thank you,\" he said. I told him to do it now, but asked him to show me the old valve before he threw it away. He laughed and agreed. While he worked, he explained how to shut the water off in an emergency, which nobody had ever shown me before. That advice alone was worth the extra money."], ar: ["الرادياتير كان بينقّط من يوم التلات، ولحد يوم الجمعة الأرضية كانت غرقانة. السبّاك جه متأخر، بصّ عليه دقيقة، وقال لي إن الصمام خلص. «أقدر أغيرّه دلوقتي بأربعمية، أو أطلب القطعة وأرجع الاتنين بخمسين وميتين.» سألته هيحصل إيه لو استنيت. قال: «جيرانك في الشقة اللي تحت مش هيشكروك.» قلت له يعمله دلوقتي، بس طلبت منه يوريني الصمام القديم قبل ما يرميه. ضحك ووافق. وهو بيشتغل شرح لي إزاي أقفل المية في الطوارئ، وده محدش كان ورّاني عليه قبل كده. النصيحة دي لوحدها كانت تستاهل الفلوس الزيادة."] }
 ];
 
 window.HAFEZ_GLOSSARY = {
@@ -831,4 +834,14 @@ window.HAFEZ_GLOSSARY = {
   "firefighter": "إطفائي",
   "interrupt": "قاطع",
   "soda": "مشروب غازي / صودا",
+  "frown": "عبوس / عبس",
+  "awkward": "صعب / محرج",
+  "hesitate": "تردّد",
+  "nod": "أومأ / إيماءة",
+  "annoy": "أزعج",
+  "itself": "نفسه",
+  "radiator": "مشعاع",
+  "drip": "قطر",
+  "soak": "ابتلّ",
+  "plumber": "سبّاك",
 };
