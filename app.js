@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.50';
+  var APP_VERSION = '2.38.51';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2816,6 +2816,23 @@
     }
     return false;
   }
+  // معنى الكلمة من كروت الحزم (مراجَعة) — مش من القاموس المدمج
+  function deckCardFor(w) {
+    var k = String(w || '').toLowerCase().replace(/[^a-z']/g, '');
+    if (!k) return null;
+    var list = allCards(), seen = {}, queue = [k], head = 0;
+    while (head < queue.length && head < 24) {
+      var cur = queue[head++];
+      if (!cur || seen[cur]) continue;
+      seen[cur] = 1;
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].en || '').toLowerCase() === cur) return list[i];
+      }
+      var next = lemmaForms(cur).concat(spellVariants(cur));
+      for (var j = 0; j < next.length; j++) { if (next[j] && !seen[next[j]]) queue.push(next[j]); }
+    }
+    return null;
+  }
   function readDone(id) { return !!(S.reading && S.reading[id]); }
   function renderRead() {
     var box = $('#readList');
@@ -2973,7 +2990,7 @@
     }
     if (!hit) {
       el.classList.add('wp-miss');
-      html += '<div class="wp-state">الكلمة دي مش في القاموس لسه' + (sentAr ? ' — معنى الجملة:' : '') + '</div>';
+      html += '<div class="wp-state">الكلمة دي مش في القاموس لسه' + (sentAr ? ' — معنى الفقرة:' : '') + '</div>';
       if (sentAr && !sentVisible) {
         html += '<div class="wp-sent"><p dir="rtl">' + esc(sentAr) + '</p></div>';
       }
@@ -3070,9 +3087,15 @@
         w.classList.add('on');
         var word = w.getAttribute('data-w');
         var pi = parseInt(w.getAttribute('data-pi'), 10) || 0;
-        var hit = dictResolve(word);
-        // كلمات معناها في القاموس مش زي معناها في النص ده: منعرضش معنى غلط — بنقول «مش في القاموس لسه»
-        if (hit && r.x && r.x.indexOf(String(word).toLowerCase()) >= 0) hit = null;
+        // الافتراضي في النصوص: ترجمة الفقرة. المعنى بيظهر بس لو الكلمة في قايمة راجعتها بإيدك
+        var _kw = String(word).toLowerCase().replace(/'s$/, '');
+        var hit = null;
+        if (GLOSS[_kw]) hit = dictResolve(word);
+        else {
+          var _dc = deckCardFor(word);
+          if (_dc) hit = { ar: _dc.ar, base: null };
+        }
+        if (hit && r.x && r.x.indexOf(_kw) >= 0) hit = null;
         // معنى خاص بالنص ده: الكلمة الواحدة ممكن تكون فعل في نص وصفة في نص تاني
         var _ov = w.getAttribute('data-ph') || (r.g && r.g[String(word).toLowerCase().replace(/'s$/, '')]);
         if (_ov) hit = { ar: _ov, base: (hit && hit.base) || null };
