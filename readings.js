@@ -435,6 +435,12 @@ window.HAFEZ_READINGS = [
 ];
 
 window.HAFEZ_GLOSSARY = {
+  "carry": "حَمَلَ",
+  "complaint": "شِكَايَة",
+  "connection": "اِتِّصَال",
+  "fault": "خَطَأ",
+  "quarter": "رُبُع",
+  "route": "طَرِيق",
   "fill": "مَلَأَ",
   "filled": "مَلِيء",
   "guard": "حَارِس",
