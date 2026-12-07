@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.27.0';
+  var APP_VERSION = '2.28.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -23,7 +23,7 @@
       v: 1,
       settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
       cards: {}, customDecks: [], overrides: {}, days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
-      games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 }, tf: { best: 0, plays: 0 }, blank: { best: 0, plays: 0 } },
+      games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 }, blank: { best: 0, plays: 0 }, scramble: { best: 0, plays: 0 } },
       miss: {},
       totals: { reviews: 0, correct: 0 },
       createdAt: now()
@@ -283,7 +283,7 @@
   $('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
 
   var currentView = 'home';
-  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'build', 'tips', 'search', 'stats', 'settings', 'tf'];
+  var VIEWS = ['home', 'deck', 'review', 'done', 'games', 'quiz', 'match', 'type', 'listen', 'place', 'read', 'build', 'tips', 'search', 'stats', 'settings', 'tf', 'scramble'];
   function show(view, opts) {
     opts = opts || {};
     if (VIEWS.indexOf(view) < 0) view = 'home';
@@ -296,11 +296,11 @@
       var el = $('#view-' + v);
       if (el) el.classList.toggle('on', v === view);
     });
-    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', build: 'games', tf: 'games', tips: 'settings', search: 'home', stats: 'stats', settings: 'settings' };
+    var navMap = { home: 'home', deck: 'home', review: 'home', done: 'home', games: 'games', quiz: 'games', match: 'games', type: 'games', listen: 'games', place: 'home', read: 'home', build: 'games', tf: 'games', scramble: 'games', tips: 'settings', search: 'home', stats: 'stats', settings: 'settings' };
     $$('#bottomNav button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-nav') === navMap[view]);
     });
-    var focusMode = (view === 'review' || view === 'quiz' || view === 'match' || view === 'type' || view === 'listen' || view === 'place' || view === 'build' || view === 'tf' || view === 'done');
+    var focusMode = (view === 'review' || view === 'quiz' || view === 'match' || view === 'type' || view === 'listen' || view === 'place' || view === 'build' || view === 'tf' || view === 'scramble' || view === 'done');
     $('#topbar').style.display = focusMode ? 'none' : '';
     $('#bottomNav').style.display = focusMode ? 'none' : '';
     window.scrollTo(0, 0);
@@ -335,6 +335,7 @@
       else if (dest === 'build') startBuild();
       else if (dest === 'tf') startTF();
       else if (dest === 'blank') startBlank();
+      else if (dest === 'scramble') startScramble();
       else if (dest === 'search') { show('search'); renderSearch(); }
       else show(dest);
       return;
@@ -440,6 +441,166 @@
   var tfY = $('#tfYes'), tfN = $('#tfNo');
   if (tfY) tfY.addEventListener('click', function () { answerTF(true); });
   if (tfN) tfN.addEventListener('click', function () { answerTF(false); });
+
+  /* ---- رتّب الحروف: unscramble the English word ---- */
+  var Scr = { items: [], i: 0, score: 0, right: 0, combo: 1, built: [], tiles: [], card: null, locked: false, missed: [], total: 10 };
+  function startScramble() {
+    var pool = shuffle(gamePool()).filter(function (c) {
+      return c.en && c.ar && /^[A-Za-z]{3,11}$/.test(c.en);
+    });
+    if (pool.length < 6) { toast('محتاج كلمات أكتر في التطبيق'); return; }
+    Scr = { items: pool, i: 0, score: 0, right: 0, combo: 1, built: [], tiles: [], card: null, locked: false, missed: [], total: 10 };
+    show('scramble', { keepSession: true, render: false });
+    $('#scrScore').textContent = '0';
+    $('#scrFoot').innerHTML = '';
+    var ta = document.querySelector('#view-scramble .type-actions'); if (ta) ta.style.display = '';
+    var lbl = document.querySelector('#view-scramble .q-prompt-label'); if (lbl) lbl.style.display = '';
+    var m = $('#scrMeaning'); if (m) m.style.display = '';
+    var qc = document.querySelector('#view-scramble .quiz-q'); if (qc) qc.style.display = '';
+    renderScr();
+  }
+  function scrambleLetters(word) {
+    var letters = word.split('');
+    for (var t = 0; t < 12; t++) {
+      for (var i = letters.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = letters[i]; letters[i] = letters[j]; letters[j] = tmp;
+      }
+      if (letters.join('').toLowerCase() !== word.toLowerCase()) break;
+    }
+    return letters;
+  }
+  function renderScr() {
+    if (Scr.i >= Scr.total || Scr.i >= Scr.items.length) { finishScr(); return; }
+    var c = Scr.items[Scr.i];
+    Scr.card = c;
+    Scr.tiles = scrambleLetters(c.en);
+    Scr.built = [];
+    Scr.locked = false;
+    $('#scrMeaning').textContent = c.ar;
+    $('#scrProg').textContent = (Scr.i + 1) + '/' + Math.min(Scr.total, Scr.items.length);
+    $('#scrFoot').innerHTML = '';
+    renderScrBoard();
+  }
+  function renderScrBoard(state) {
+    var word = Scr.card ? Scr.card.en : '';
+    var slots = '';
+    for (var i = 0; i < word.length; i++) {
+      var ch = Scr.built[i] != null ? Scr.tiles[Scr.built[i]] : '';
+      var cls = 'scr-slot' + (ch ? ' filled' : '') + (state === 'ok' ? ' ok' : (state === 'bad' ? ' bad' : ''));
+      slots += '<button class="' + cls + '" data-slot="' + i + '" aria-label="' + (ch ? ch : 'خانة') + '">' + esc(ch) + '</button>';
+    }
+    $('#scrSlots').innerHTML = slots;
+    var tiles = '';
+    for (var t = 0; t < Scr.tiles.length; t++) {
+      var used = Scr.built.indexOf(t) >= 0;
+      tiles += '<button class="scr-tile' + (used ? ' used' : '') + '" data-tile="' + t + '">' + esc(Scr.tiles[t]) + '</button>';
+    }
+    $('#scrTiles').innerHTML = tiles;
+    $$('#scrSlots .scr-slot').forEach(function (b) {
+      b.onclick = function () {
+        if (Scr.locked) return;
+        var idx = parseInt(b.getAttribute('data-slot'), 10);
+        if (Scr.built[idx] == null) return;
+        Scr.built.splice(idx, 1);
+        sndTap();
+        renderScrBoard();
+      };
+    });
+    $$('#scrTiles .scr-tile').forEach(function (b) {
+      b.onclick = function () {
+        if (Scr.locked) return;
+        var idx = parseInt(b.getAttribute('data-tile'), 10);
+        if (Scr.built.indexOf(idx) >= 0) return;
+        if (Scr.built.length >= word.length) return;
+        Scr.built.push(idx);
+        sndTap();
+        renderScrBoard();
+        if (Scr.built.length === word.length) checkScr();
+      };
+    });
+  }
+  function checkScr() {
+    var c = Scr.card; if (!c) return;
+    var guess = Scr.built.map(function (i) { return Scr.tiles[i]; }).join('');
+    var ok = guess.toLowerCase() === c.en.toLowerCase();
+    Scr.locked = true;
+    if (ok) {
+      missClear(c.id);
+      Scr.right++;
+      Scr.score += 10 * Math.min(Scr.combo, 5);
+      Scr.combo = Math.min(5, Scr.combo + 1);
+      sndGood();
+      renderScrBoard('ok');
+      $('#scrFoot').innerHTML = '<b style="color:var(--accent)">تمام</b> — <b dir="ltr">' + esc(c.en) + '</b>';
+      speak(c.en);
+      Scr.i++;
+      setTimeout(function () { if (currentView === 'scramble') renderScr(); }, 620);
+    } else {
+      if (Scr.missed.indexOf(c.id) < 0) Scr.missed.push(c.id);
+      missAdd(c.id);
+      Scr.score = Math.max(0, Scr.score - 3);
+      Scr.combo = 1;
+      sndBad();
+      renderScrBoard('bad');
+      $('#scrFoot').innerHTML = '<b style="color:var(--danger)">مش صح</b> — جرّب تاني';
+      setTimeout(function () {
+        if (currentView !== 'scramble') return;
+        Scr.built = [];
+        Scr.locked = false;
+        renderScrBoard();
+        $('#scrFoot').innerHTML = '';
+      }, 720);
+    }
+    $('#scrScore').textContent = Scr.score;
+  }
+  function hintScr() {
+    if (Scr.locked || !Scr.card) return;
+    var word = Scr.card.en;
+    var need = word[Scr.built.length];
+    if (!need) return;
+    var pick = -1;
+    for (var i = 0; i < Scr.tiles.length; i++) {
+      if (Scr.built.indexOf(i) >= 0) continue;
+      if (Scr.tiles[i].toLowerCase() === need.toLowerCase()) { pick = i; break; }
+    }
+    if (pick < 0) return;
+    Scr.built.push(pick);
+    Scr.score = Math.max(0, Scr.score - 2);
+    $('#scrScore').textContent = Scr.score;
+    sndTap();
+    renderScrBoard();
+    if (Scr.built.length === word.length) checkScr();
+  }
+  function finishScr() {
+    Scr.locked = true;
+    S.games.scramble = S.games.scramble || { best: 0, plays: 0 };
+    var prevBest = S.games.scramble.best || 0;
+    var isBest = Scr.score > prevBest;
+    S.games.scramble.best = Math.max(prevBest, Scr.score);
+    S.games.scramble.plays = (S.games.scramble.plays || 0) + 1;
+    var rec = touchDay(); rec.g = (rec.g || 0) + 1;
+    addXp(10 + Math.round(Scr.score / 20));
+    save(); renderTop();
+    var qc2 = document.querySelector('#view-scramble .quiz-q'); if (qc2) qc2.style.display = 'none';
+    $('#scrTiles').innerHTML = '';
+    var ta = document.querySelector('#view-scramble .type-actions'); if (ta) ta.style.display = 'none';
+    $('#scrFoot').innerHTML =
+      '<div class="done-stats" style="margin:6px 0 14px">' +
+      '<div class="dstat2"><b>' + Scr.score + '</b><small>نقطة</small></div>' +
+      '<div class="dstat2"><b>' + Scr.right + '/' + Math.min(Scr.total, Scr.items.length) + '</b><small>صح</small></div>' +
+      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.scramble.best) + '</b><small>أفضل نتيجة</small></div>' +
+      '</div>' +
+      (Scr.missed.length ? '<button class="btn primary big" id="scrMiss">راجع اللي غلطت فيه · ' + Scr.missed.length + '</button>' : '') +
+      '<button class="btn' + (Scr.missed.length ? ' ghost' : ' primary') + ' big" id="scrAgain">العب تاني</button>' +
+      '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
+    var ag = $('#scrAgain'); if (ag) ag.onclick = function () { startScramble(); };
+    var ms = $('#scrMiss'); if (ms) ms.onclick = function () { startSession(allDecks().map(function (d) { return d.id; }), { ids: Scr.missed.slice() }); };
+    var best = $('#scrBest'); if (best) best.textContent = 'أفضل: ' + S.games.scramble.best;
+  }
+  var scrC = $('#scrClear'), scrH = $('#scrHint');
+  if (scrC) scrC.addEventListener('click', function () { if (Scr.locked) return; Scr.built = []; sndTap(); renderScrBoard(); });
+  if (scrH) scrH.addEventListener('click', hintScr);
 
   /* ---------------- home ---------------- */
   function renderTop() {
@@ -1024,6 +1185,8 @@
     if (bb) bb.textContent = 'أفضل: ' + ((S.games.blank && S.games.blank.best) || 0);
     var tb = $('#tfBest');
     if (tb) tb.textContent = 'أفضل: ' + ((S.games.tf && S.games.tf.best) || 0);
+    var sb = $('#scrBest');
+    if (sb) sb.textContent = 'أفضل: ' + ((S.games.scramble && S.games.scramble.best) || 0);
   }
 
   /* ---- quiz ---- */

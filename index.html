@@ -25,6 +25,18 @@
     .miss-card .miss-go b{font-size:19px;line-height:1}
     .deck-actions{flex-wrap:wrap}
     .deck-actions #deckQuizBtn{flex:1 0 100%;margin-top:8px;order:3;min-height:48px}
+    .scr-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;min-height:56px;direction:ltr}
+    .scr-slot{width:44px;height:52px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);display:grid;place-items:center;
+      font-size:22px;font-weight:800;color:var(--text);background:rgba(255,255,255,.03);font-family:inherit;padding:0}
+    .scr-slot.filled{border-style:solid;border-color:rgba(56,225,176,.5);background:rgba(56,225,176,.10)}
+    .scr-slot.ok{border-color:var(--accent);background:rgba(56,225,176,.22)}
+    .scr-slot.bad{border-color:rgba(255,107,107,.7);background:rgba(255,107,107,.16)}
+    .scr-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 4px;direction:ltr}
+    .scr-tile{min-width:52px;height:52px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+      color:var(--text);font-size:22px;font-weight:800;font-family:inherit;cursor:pointer}
+    .scr-tile:active{transform:scale(.95)}
+    .scr-tile.used{opacity:.22;pointer-events:none}
+    .scr-tile.hint{border-color:var(--gold);color:var(--gold)}
   </style>
 </head>
 <body>
@@ -274,6 +286,11 @@
           <div class="g-body"><b>كمّل الجملة</b><small>جملة ناقصة كلمة — اختار الكلمة الصح من المعنى</small></div>
           <div class="g-meta"><span id="blankBest">أفضل: 0</span></div>
         </button>
+        <button class="game-card g3" data-go="scramble">
+          <div class="g-ic"><svg class="ic"><use href="#i-grid"/></svg></div>
+          <div class="g-body"><b>رتّب الحروف</b><small>حروف مشوّشة — رتّبها بالدوس واكتب الكلمة</small></div>
+          <div class="g-meta"><span id="scrBest">أفضل: 0</span></div>
+        </button>
         <button class="game-card g1" data-go="tf">
           <div class="g-ic"><svg class="ic"><use href="#i-flame"/></svg></div>
           <div class="g-body"><b>سريع أو خطأ</b><small>كلمة ومعناها — صح ولا غلط قبل ما الوقت يخلص</small></div>
@@ -459,6 +476,24 @@
         <button class="btn" id="tfYes" style="border-color:rgba(56,225,176,.55);color:var(--accent)">✓ صح</button>
       </div>
       <div class="quiz-foot" id="tfFoot"></div>
+    </section>
+    <section class="view" id="view-scramble">
+      <div class="game-head">
+        <button class="icon-btn" data-go="games" aria-label="خروج">✕</button>
+        <div class="g-score">النقاط: <b id="scrScore">0</b></div>
+        <div class="g-combo" id="scrProg">1/10</div>
+      </div>
+      <div class="quiz-q card">
+        <div class="q-prompt-label">معنى الكلمة</div>
+        <div class="q-prompt ar" id="scrMeaning">كلمة</div>
+        <div class="scr-slots" id="scrSlots"></div>
+      </div>
+      <div class="scr-tiles" id="scrTiles"></div>
+      <div class="type-actions">
+        <button class="btn" id="scrClear">مسح</button>
+        <button class="btn primary" id="scrHint">تلميح</button>
+      </div>
+      <div class="quiz-foot" id="scrFoot"></div>
     </section>
     <section class="view" id="view-stats">
       <h1 class="page-title">إحصائياتك</h1>
