@@ -806,4 +806,12 @@ window.HAFEZ_GLOSSARY = {
   "choose": "يختار",
   "throw": "يرمي",
   "wake": "يستيقظ / يصحى",
+  "convince": "يقنع",
+  "ambulance": "سيارة إسعاف",
+  "stairs": "سلالم",
+  "clue": "دليل",
+  "elevator": "مصعد",
+  "hug": "حضن / احتضان",
+  "robbery": "سرقة / لصوصية",
+  "curse": "لعنة / لعن",
 };
