@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.37.13';
+  var APP_VERSION = '2.38.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2559,7 +2559,7 @@
     });
     hideWordPop();
   }
-  var LEMMA_IRR = { would: 'will', could: 'can', should: 'shall', went: 'go', gone: 'go', had: 'have', has: 'have', got: 'get', was: 'be', were: 'be', been: 'be', am: 'be', is: 'be', are: 'be', said: 'say', told: 'tell', gave: 'give', took: 'take', made: 'make', came: 'come', did: 'do', does: 'do', felt: 'feel', left: 'leave', lost: 'lose', paid: 'pay', ran: 'run', sat: 'sit', spoke: 'speak', stood: 'stand', thought: 'think', wrote: 'write', broke: 'break', broken: 'break', ate: 'eat', drank: 'drink', bought: 'buy', brought: 'bring', found: 'find', held: 'hold', kept: 'keep', sent: 'send', spent: 'spend', taught: 'teach', understood: 'understand', wore: 'wear', won: 'win', put: 'put' };
+  var LEMMA_IRR = { would: 'will', could: 'can', should: 'shall', went: 'go', gone: 'go', had: 'have', has: 'have', got: 'get', was: 'be', were: 'be', been: 'be', am: 'be', is: 'be', are: 'be', said: 'say', told: 'tell', gave: 'give', took: 'take', made: 'make', came: 'come', did: 'do', does: 'do', felt: 'feel', left: 'leave', lost: 'lose', paid: 'pay', ran: 'run', sat: 'sit', spoke: 'speak', stood: 'stand', thought: 'think', wrote: 'write', broke: 'break', broken: 'break', ate: 'eat', drank: 'drink', bought: 'buy', brought: 'bring', found: 'find', held: 'hold', kept: 'keep', sent: 'send', spent: 'spend', taught: 'teach', understood: 'understand', wore: 'wear', won: 'win', put: 'put', children:'child', men:'man', women:'woman', feet:'foot', teeth:'tooth', mice:'mouse', geese:'goose', people:'person', better:'good', best:'good', worse:'bad', worst:'bad', "won't":'will', "can't":'can', "don't":'do', "doesn't":'do', "didn't":'do', "isn't":'be', "aren't":'be', "wasn't":'be', "weren't":'be', "hasn't":'have', "haven't":'have', "hadn't":'have', "couldn't":'can', "wouldn't":'will', "shouldn't":'shall', "mustn't":'must', "needn't":'need', "let's":'let', "it's":'it', "that's":'that', "there's":'there', "here's":'here', "what's":'what', "where's":'where', "who's":'who', "how's":'how', "i'm":'be', "i've":'have', "i'll":'will', "i'd":'would', "you're":'be', "we're":'be', "they're":'be', "you've":'have', "we've":'have', "they've":'have', "you'll":'will', "we'll":'will', "they'll":'will', "you'd":'would', "we'd":'would', "they'd":'would', "he's":'he', "she's":'she', "he'd":'he', "she'd":'she', "he'll":'he', "she'll":'she', "that'll":'that' };
   function rawLookup(k) {
     var ci = cardIndex();
     var ids = Object.keys(ci);
@@ -2571,7 +2571,7 @@
   function lemmaForms(w) {
     var out = [];
     if (LEMMA_IRR[w]) out.push(LEMMA_IRR[w]);
-    var rules = [[/ies$/, 'y'], [/ves$/, 'f'], [/es$/, ''], [/s$/, ''], [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e'], [/ier$/, 'y'], [/iest$/, 'y'], [/er$/, ''], [/er$/, 'e'], [/est$/, '']];
+    var rules = [[/ies$/, 'y'], [/ves$/, 'f'], [/ves$/, 'fe'], [/es$/, ''], [/es$/, 'e'], [/s$/, ''], [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e'], [/ily$/, 'y'], [/ly$/, ''], [/ier$/, 'y'], [/iest$/, 'y'], [/er$/, ''], [/er$/, 'e'], [/est$/, '']];
     for (var i = 0; i < rules.length; i++) {
       if (rules[i][0].test(w)) {
         var b = w.replace(rules[i][0], rules[i][1]);
@@ -2583,7 +2583,7 @@
     return out;
   }
   function dictResolve(w) {
-    var k = String(w || '').toLowerCase().replace(/[^a-z']/g, '');
+    var k = String(w || '').toLowerCase().replace(/[’‘]/g, "'").replace(/'s$/, '').replace(/s'$/, 's').replace(/[^a-z']/g, '');
     if (!k) return null;
     var exact = rawLookup(k);
     if (exact) return { ar: exact, base: null };
