@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.33.0';
+  var APP_VERSION = '2.33.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -688,7 +688,7 @@
       '<div class="q-prompt-label">خلصت اللعبة</div>' +
       '<div style="font-size:52px;font-weight:800;color:var(--accent);line-height:1.15;margin:6px 0 2px">' + Scr.score + '</div>' +
       '<div class="q-prompt-label" style="margin-bottom:18px">نقطة</div>' +
-      '<div class="done-stats" style="margin:6px 0 14px">' +
+      '<div class="done-stats" style="margin:6px 0 14px;grid-template-columns:repeat(2,1fr)">' +
       '<div class="dstat2"><b>' + Scr.right + '/' + Math.min(Scr.total, Scr.items.length) + '</b><small>صح من أول مرة</small></div>' +
       bestCardNoRepeat(S.games.scramble.best, isBest, 'أفضل نتيجة') +
       '</div>' +
@@ -1645,7 +1645,7 @@
     $('#typeHint').textContent = '';
     $('#typeInput').value = ''; $('#typeInput').disabled = true;
     $('#typeFoot').innerHTML =
-      '<div class="done-stats" style="margin:10px 0 14px">' +
+      '<div class="done-stats" style="margin:10px 0 14px;grid-template-columns:repeat(2,1fr)">' +
       '<div class="dstat2"><b>' + Ty.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>كلمة</small></div>' +
       bestCard(S.games.type.best, isBest, 'أفضل') +
@@ -2385,7 +2385,7 @@
     $('#listenInput').value = '';
     $('#listenInput').disabled = true;
     $('#listenFoot').innerHTML =
-      '<div class="done-stats" style="margin:10px 0 14px">' +
+      '<div class="done-stats" style="margin:10px 0 14px;grid-template-columns:repeat(2,1fr)">' +
       '<div class="dstat2"><b>' + Ls.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>كلمة</small></div>' +
       bestCard(S.games.listen.best, isBest, 'أفضل') +
@@ -2754,7 +2754,7 @@
     $('#buildTarget').innerHTML = '<span class="bt-hint">خلصت الجمل</span>';
     $('#buildPool').innerHTML = '';
     $('#buildFoot').innerHTML =
-      '<div class="done-stats" style="margin:10px 0 14px">' +
+      '<div class="done-stats" style="margin:10px 0 14px;grid-template-columns:repeat(2,1fr)">' +
       '<div class="dstat2"><b>' + Bd.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>جملة</small></div>' +
       bestCard(S.games.build.best, isBest, 'أفضل') +
