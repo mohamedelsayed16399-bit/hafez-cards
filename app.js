@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.19';
+  var APP_VERSION = '2.38.20';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2755,6 +2755,11 @@
       var show = $('#readTrBtn').getAttribute('data-on') !== '1';
       $('#readTrBtn').setAttribute('data-on', show ? '1' : '0');
       $$('#readText .read-ar').forEach(function (el) { el.classList.toggle('hidden', !show); });
+      var note = $('#readAr');
+      if (note) {
+        note.innerHTML = show ? '<span>ترجمة للنص — المعاني المصدّرة من القاموس بتظهر لما تدوس على الكلمة</span>' : '';
+        note.classList.toggle('hidden', !show);
+      }
       $('#readTrBtn').textContent = show ? 'اخفِ الترجمة' : 'اعرض الترجمة العربية';
     };
     $('#readTrBtn').setAttribute('data-on', '0');
