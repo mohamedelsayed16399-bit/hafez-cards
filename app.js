@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.36.0';
+  var APP_VERSION = '2.37.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2001,7 +2001,9 @@
       'حافظ — الإصدار ' + APP_VERSION + '<br>' +
       'كل حاجة بتشتغل على جهازك: مفيش حساب، مفيش إنترنت، ومفيش بيانات بتطلع من الموبايل.<br>' +
       'الحِزم الجاهزة: ' + BUILTIN.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كلمة · حِزمك الخاصة: ' +
-      S.customDecks.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كلمة';
+      S.customDecks.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كلمة<br>' +
+      'قاموس الضغط مبني على <a href="https://freedict.org/" target="_blank" rel="noopener">FreeDict English–Arabic</a> (GPL) ' +
+      'و<a href="https://www.lisaanmasry.org/" target="_blank" rel="noopener">lisaanmasry.org</a>.';
   }
   $('#setNew').addEventListener('input', function (e) {
     S.settings.newPerDay = +e.target.value; $('#setNewVal').textContent = e.target.value; save(); renderTop();
@@ -2527,6 +2529,7 @@
   /* ---------------- reading ---------------- */
   var READINGS = window.HAFEZ_READINGS || [];
   var GLOSS = window.HAFEZ_GLOSSARY || {};
+  var FDICT = window.HAFEZ_FREEDICT || {};
   function readDone(id) { return !!(S.reading && S.reading[id]); }
   function renderRead() {
     var box = $('#readList');
@@ -2553,7 +2556,7 @@
     for (var i = 0; i < ids.length; i++) {
       if (ci[ids[i]].en.toLowerCase() === k) return ci[ids[i]].ar;
     }
-    return GLOSS[k] || null;
+    return GLOSS[k] || FDICT[k] || null;
   }
   function lemmaForms(w) {
     var out = [];
