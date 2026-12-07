@@ -776,4 +776,7 @@ window.HAFEZ_GLOSSARY = {
   "behind": "ورا / خلف",
   "hurry": "استعجل",
   "alright": "كويس / طيب",
+  "himself": "نفسه",
+  "cannot": "مش قادر / مش ممكن",
+  "till": "لحد / لغاية",
 };
