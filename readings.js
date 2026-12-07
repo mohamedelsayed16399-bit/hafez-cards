@@ -5,6 +5,8 @@ window.HAFEZ_READINGS = [
   "titleAr": "في المطار",
   "titleEn": "At the Airport",
   "mins": 2,
+  "ph": {"come in": "يدخل", "wait for": "يستنى"},
+  "g": {"have": "عنده", "cup": "كوباية", "leaves": "بيمشي"},
   "en": [
    "I am at the airport with my sister. We have two big bags and one small bag.",
    "The man at the desk says, \"Can I see your passport, please?\" My sister gives him the passport and he smiles.",
@@ -28,6 +30,8 @@ window.HAFEZ_READINGS = [
   "titleAr": "مكالمة شغل",
   "titleEn": "A Call at Work",
   "mins": 2,
+  "ph": {"turn off": "يقفل"},
+  "g": {"few": "شوية", "own": "خاص بـ", "turn": "يلف"},
   "en": [
    "I work in a call center. I answer the phone all day and help people with their problems.",
    "At nine o'clock the phone rings. I say, \"Good morning, how can I help you?\"",
@@ -51,6 +55,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "عند الدكتور",
   "titleEn": "At the Doctor",
   "mins": 2,
+  "g": {"fever": "سخونية", "think": "يعتقد"},
   "en": [
    "Yesterday I woke up with a bad headache and a sore throat. I could not eat breakfast.",
    "I called the clinic and made an appointment for ten in the morning. The doctor saw me after twenty minutes.",
@@ -74,6 +79,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "في المطعم",
   "titleEn": "At the Restaurant",
   "mins": 2,
+  "g": {"cool": "بارد", "left": "ساب", "tip": "بقشيش"},
   "en": [
    "Last Friday my friends and I went to a small restaurant near the sea. We booked a table for four people.",
    "The waiter gave us the menu and asked, \"Would you like something to drink?\" We ordered two lemonades and two teas.",
@@ -97,6 +103,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "مقابلة عمل",
   "titleEn": "A Job Interview",
   "mins": 3,
+  "g": {"deal": "يتعامل", "applied": "قدّم"},
   "en": [
    "Two weeks ago I applied for a job at a company that sells phone services. On Monday they called me for an interview.",
    "I arrived at the office early. I wore a white shirt and black trousers. I was a little nervous, but I tried to smile.",
@@ -120,6 +127,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "ويك إند في إسكندرية",
   "titleEn": "A Weekend in Alexandria",
   "mins": 3,
+  "g": {"along": "على طول", "floor": "دور", "about": "حوالي", "cousin": "ابن عم", "wind": "ريح"},
   "en": [
    "Last month my cousin visited me from Cairo. We decided to spend the weekend in Alexandria because he had never seen the sea.",
    "We took the early train on Friday morning. The journey took about two and a half hours, and we arrived before lunch.",
@@ -143,6 +151,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "في الصيدلية",
   "titleEn": "At the Pharmacy",
   "mins": 2,
+  "g": {"have": "عنده"},
   "en": [
    "My son had a headache and a high temperature, so I went to the pharmacy near our house.",
    "The pharmacist asked me, \"How old is he? Does he have any other problem?\" I told her he is six years old.",
@@ -166,6 +175,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "شكوى على النت",
   "titleEn": "A Complaint About the Internet",
   "mins": 3,
+  "g": {"agent": "موظف", "charge": "مجانًا"},
   "en": [
    "On Tuesday evening the internet in our flat stopped working. I called the company and waited eight minutes before someone answered.",
    "The agent asked for my account number and my address. Then she said, \"I can see a problem in your area. The engineers are working on it.\"",
@@ -189,6 +199,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "المحفظة المفقودة",
   "titleEn": "The Lost Wallet",
   "mins": 3,
+  "g": {"officer": "ضابط", "picked": "رفع", "young": "شاب"},
   "en": [
    "Ahmed was walking to the bus stop when he saw a brown wallet on the ground. He picked it up and opened it.",
    "Inside there was an identity card, a bank card and about three hundred pounds. The name on the card was Karim Hassan.",
@@ -212,6 +223,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "الشغل من البيت",
   "titleEn": "Working From Home",
   "mins": 3,
+  "g": {"saved": "وفّر", "system": "نظام"},
   "en": [
    "Two years ago my company started a new system. We can work from home three days a week and go to the office only on Sunday and Wednesday.",
    "At first I was happy, because I saved two hours of traffic every day. I woke up later and drank my coffee slowly.",
@@ -235,6 +247,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "مكالمة مع عميل غاضب",
   "titleEn": "A Call with an Angry Customer",
   "mins": 3,
+  "g": {"argue": "جادل", "building": "عمارة", "called": "اتصل", "cut": "مقطوع", "few": "شوية", "past": "بعد"},
   "en": [
    "The phone rang at half past two. The screen showed that the customer had called four times today, so I took a deep breath before I answered.",
    "\"I have been waiting for three days!\" the man shouted. \"Nobody fixed my line and nobody called me back.\"",
@@ -262,6 +275,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "في المواصلات",
   "titleEn": "On the Way to Work",
   "mins": 2,
+  "g": {"seat": "مقعد", "bakery": "مخبز"},
   "en": [
    "Every morning I take the bus to work. The stop is five minutes from my house, near the bakery.",
    "The bus is usually full at eight o'clock. Sometimes I have to stand for twenty minutes.",
@@ -288,6 +302,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "الخط الجديد",
   "titleEn": "A New SIM Card",
   "mins": 2,
+  "g": {"put": "حطّ", "another": "تاني"},
   "en": [
    "I went to the shop to buy a new SIM card for my phone.",
    "The man asked for my number and my identity card.",
@@ -311,6 +326,7 @@ window.HAFEZ_READINGS = [
   "titleAr": "المية قطعت",
   "titleEn": "The Water Is Cut",
   "mins": 2,
+  "g": {"put": "حطّ", "building": "عمارة", "called": "اتصل", "next": "الجاي"},
   "en": [
    "I came home and opened the tap, but there was no water.",
    "I called the building guard and asked him about it.",
@@ -328,17 +344,20 @@ window.HAFEZ_READINGS = [
    "المرة الجاية هسيب إزازتين في المطبخ."
   ]
  },
-  { id: "b2-missed-connection", level: "B2", titleAr: "رحلة فايتة", titleEn: "A Missed Connection", mins: 3, en: ["The gate had already closed when I reached the desk. \"My connecting flight was delayed,\" I said, trying to keep my voice steady. The agent looked at my boarding pass and frowned. \"There is another flight at nine tonight, but it lands in a different city. From there you would need a train.\" I asked whether the airline would cover the hotel. She explained that they only pay for meals when the delay is their fault, and this one was weather. I took a deep breath and asked her to check every route, even the awkward ones. Ten minutes later she found a seat on a flight through Frankfurt that would get me home before noon. It cost me an extra hundred, but I paid without hesitating."], ar: ["كان البوابة اتقفلت خلاص لما وصلت للكاونتر. قلت: «الرحلة اللي بتربط بيا اتأخرت»، وحاولت أخلي صوتي ثابت. الموظفة بصّت على بطاقة الصعود وعبست. «فيه رحلة تانية الساعة تسعة بالليل، بس بتهبط في مدينة تانية. ومن هناك هتحتاج قطر.» سألتها إذا كانت الشركة هتغطي الفندق. شرحت إنهم بيدفعوا الأكل بس لما التأخير يكون غلطتهم، والمرة دي السبب كان الجو. خدت نفس عميق وطلبت منها تدوّر على كل الطرق، حتى الصعب منها. بعد عشر دقايق لقيت لي كرسي على رحلة عبر فرانكفورت توصلني البيت قبل الضهر. كلفتني مية زيادة، بس دفعت من غير ما أتردد."] ,
+  { id: "b2-missed-connection", level: "B2", titleAr: "رحلة فايتة", titleEn: "A Missed Connection", mins: 3, g: {"already": "من قبل", "seat": "مقعد", "agent": "موظف", "through": "عن طريق", "without": "من غير", "another": "تاني", "awkward": "صعب"}, en: ["The gate had already closed when I reached the desk. \"My connecting flight was delayed,\" I said, trying to keep my voice steady. The agent looked at my boarding pass and frowned. \"There is another flight at nine tonight, but it lands in a different city. From there you would need a train.\" I asked whether the airline would cover the hotel. She explained that they only pay for meals when the delay is their fault, and this one was weather. I took a deep breath and asked her to check every route, even the awkward ones. Ten minutes later she found a seat on a flight through Frankfurt that would get me home before noon. It cost me an extra hundred, but I paid without hesitating."], ar: ["كان البوابة اتقفلت خلاص لما وصلت للكاونتر. قلت: «الرحلة اللي بتربط بيا اتأخرت»، وحاولت أخلي صوتي ثابت. الموظفة بصّت على بطاقة الصعود وعبست. «فيه رحلة تانية الساعة تسعة بالليل، بس بتهبط في مدينة تانية. ومن هناك هتحتاج قطر.» سألتها إذا كانت الشركة هتغطي الفندق. شرحت إنهم بيدفعوا الأكل بس لما التأخير يكون غلطتهم، والمرة دي السبب كان الجو. خدت نفس عميق وطلبت منها تدوّر على كل الطرق، حتى الصعب منها. بعد عشر دقايق لقيت لي كرسي على رحلة عبر فرانكفورت توصلني البيت قبل الضهر. كلفتني مية زيادة، بس دفعت من غير ما أتردد."] ,
   "units": [["The gate had already closed when I reached the desk.", "كان البوابة اتقفلت خلاص لما وصلت للكاونتر."], ["\"My connecting flight was delayed,\" I said, trying to keep my voice steady.", "قلت: «الرحلة اللي بتربط بيا اتأخرت»، وحاولت أخلي صوتي ثابت."], ["The agent looked at my boarding pass and frowned.", "الموظفة بصّت على بطاقة الصعود وعبست."], ["\"There is another flight at nine tonight, but it lands in a different city.", "«فيه رحلة تانية الساعة تسعة بالليل، بس بتهبط في مدينة تانية."], ["From there you would need a train.\"", "ومن هناك هتحتاج قطر.»"], ["I asked whether the airline would cover the hotel.", "سألتها إذا كانت الشركة هتغطي الفندق."], ["She explained that they only pay for meals when the delay is their fault, and this one was weather.", "شرحت إنهم بيدفعوا الأكل بس لما التأخير يكون غلطتهم، والمرة دي السبب كان الجو."], ["I took a deep breath and asked her to check every route, even the awkward ones.", "خدت نفس عميق وطلبت منها تدوّر على كل الطرق، حتى الصعب منها."], ["Ten minutes later she found a seat on a flight through Frankfurt that would get me home before noon.", "بعد عشر دقايق لقيت لي كرسي على رحلة عبر فرانكفورت توصلني البيت قبل الضهر."], ["It cost me an extra hundred, but I paid without hesitating.", "كلفتني مية زيادة، بس دفعت من غير ما أتردد."]]},
-  { id: "b2-performance-review", level: "B2", titleAr: "تقييم الأداء", titleEn: "The Performance Review", mins: 3, en: ["\"Your work is solid,\" my manager said, sliding a sheet across the table. \"The problem is that nobody outside this team knows about it.\" I pointed out that I had shipped three projects that quarter. She nodded. \"Exactly. You ship, then you go quiet. When the budget meeting comes, people remember the person who explained the numbers, not the person who wrote the code.\" I wanted to argue that the work should speak for itself. Instead I asked what she would do in my position. \"Pick one project,\" she said. \"Write four sentences about why it mattered, and send it to the whole department every month. That is all.\" I left the room annoyed, then realised she was right."], ar: ["قالت مديرتي وهي بتزحلق ورقة على الترابيزة: «شغلك متين، المشكلة إن محدش برّه الفريق عارف بيه.» قلت لها إني سلّمت تلات مشاريع في الربع ده. أومات براسها. «بالظبط. بتسلّم وبعدين بتسكت. لما يجي اجتماع الميزانية، الناس بتفتكر اللي شرح الأرقام، مش اللي كتب الكود.» كنت عايز أقول إن الشغل المفروض يتكلم عن نفسه. بدل كده سألتها هي كانت هتعمل إيه لو مكاني. قالت: «اختار مشروع واحد، واكتب أربع جمل عن ليه كان مهم، وابعتها للإدارة كلها كل شهر. وخلاص.» طلعت من الأوضة وأنا متضايق، وبعدين أدركت إنها كانت صح."] ,
+  { id: "b2-performance-review", level: "B2", titleAr: "تقييم الأداء", titleEn: "The Performance Review", mins: 3,
+  ph: {"sit down": "يقعد"}, g: {"argue": "جادل", "left": "ساب"}, en: ["\"Your work is solid,\" my manager said, sliding a sheet across the table. \"The problem is that nobody outside this team knows about it.\" I pointed out that I had shipped three projects that quarter. She nodded. \"Exactly. You ship, then you go quiet. When the budget meeting comes, people remember the person who explained the numbers, not the person who wrote the code.\" I wanted to argue that the work should speak for itself. Instead I asked what she would do in my position. \"Pick one project,\" she said. \"Write four sentences about why it mattered, and send it to the whole department every month. That is all.\" I left the room annoyed, then realised she was right."], ar: ["قالت مديرتي وهي بتزحلق ورقة على الترابيزة: «شغلك متين، المشكلة إن محدش برّه الفريق عارف بيه.» قلت لها إني سلّمت تلات مشاريع في الربع ده. أومات براسها. «بالظبط. بتسلّم وبعدين بتسكت. لما يجي اجتماع الميزانية، الناس بتفتكر اللي شرح الأرقام، مش اللي كتب الكود.» كنت عايز أقول إن الشغل المفروض يتكلم عن نفسه. بدل كده سألتها هي كانت هتعمل إيه لو مكاني. قالت: «اختار مشروع واحد، واكتب أربع جمل عن ليه كان مهم، وابعتها للإدارة كلها كل شهر. وخلاص.» طلعت من الأوضة وأنا متضايق، وبعدين أدركت إنها كانت صح."] ,
   "units": [["\"Your work is solid,\" my manager said, sliding a sheet across the table. \"The problem is that nobody outside this team knows about it.\"", "قالت مديرتي وهي بتزحلق ورقة على الترابيزة: «شغلك متين، المشكلة إن محدش برّه الفريق عارف بيه.»"], ["I pointed out that I had shipped three projects that quarter.", "قلت لها إني سلّمت تلات مشاريع في الربع ده."], ["She nodded.", "أومات براسها."], ["\"Exactly.", "«بالظبط."], ["You ship, then you go quiet.", "بتسلّم وبعدين بتسكت."], ["When the budget meeting comes, people remember the person who explained the numbers, not the person who wrote the code.\"", "لما يجي اجتماع الميزانية، الناس بتفتكر اللي شرح الأرقام، مش اللي كتب الكود.»"], ["I wanted to argue that the work should speak for itself.", "كنت عايز أقول إن الشغل المفروض يتكلم عن نفسه."], ["Instead I asked what she would do in my position.", "بدل كده سألتها هي كانت هتعمل إيه لو مكاني."], ["\"Pick one project,\" she said. \"Write four sentences about why it mattered, and send it to the whole department every month.", "قالت: «اختار مشروع واحد، واكتب أربع جمل عن ليه كان مهم، وابعتها للإدارة كلها كل شهر."], ["That is all.\"", "وخلاص.»"], ["I left the room annoyed, then realised she was right.", "طلعت من الأوضة وأنا متضايق، وبعدين أدركت إنها كانت صح."]]},
-  { id: "b2-leaking-radiator", level: "B2", titleAr: "الرادياتير بينقّط", titleEn: "The Leaking Radiator", mins: 3, en: ["The radiator had been dripping since Tuesday, and by Friday the floor was soaked. The plumber arrived late, looked at it for a minute, and told me the valve was finished. \"I can replace it now for four hundred, or order the part and come back on Monday for two fifty.\" I asked what would happen if I waited. \"Your neighbours in the flat below will not thank you,\" he said. I told him to do it now, but asked him to show me the old valve before he threw it away. He laughed and agreed. While he worked, he explained how to shut the water off in an emergency, which nobody had ever shown me before. That advice alone was worth the extra money."], ar: ["الرادياتير كان بينقّط من يوم التلات، ولحد يوم الجمعة الأرضية كانت غرقانة. السبّاك جه متأخر، بصّ عليه دقيقة، وقال لي إن الصمام خلص. «أقدر أغيرّه دلوقتي بأربعمية، أو أطلب القطعة وأرجع الاتنين بخمسين وميتين.» سألته هيحصل إيه لو استنيت. قال: «جيرانك في الشقة اللي تحت مش هيشكروك.» قلت له يعمله دلوقتي، بس طلبت منه يوريني الصمام القديم قبل ما يرميه. ضحك ووافق. وهو بيشتغل شرح لي إزاي أقفل المية في الطوارئ، وده محدش كان ورّاني عليه قبل كده. النصيحة دي لوحدها كانت تستاهل الفلوس الزيادة."] ,
+  { id: "b2-leaking-radiator", level: "B2", titleAr: "الرادياتير بينقّط", titleEn: "The Leaking Radiator", mins: 3,
+  ph: {"come back": "يرجع"}, g: {"floor": "أرضية", "below": "تحت"}, en: ["The radiator had been dripping since Tuesday, and by Friday the floor was soaked. The plumber arrived late, looked at it for a minute, and told me the valve was finished. \"I can replace it now for four hundred, or order the part and come back on Monday for two fifty.\" I asked what would happen if I waited. \"Your neighbours in the flat below will not thank you,\" he said. I told him to do it now, but asked him to show me the old valve before he threw it away. He laughed and agreed. While he worked, he explained how to shut the water off in an emergency, which nobody had ever shown me before. That advice alone was worth the extra money."], ar: ["الرادياتير كان بينقّط من يوم التلات، ولحد يوم الجمعة الأرضية كانت غرقانة. السبّاك جه متأخر، بصّ عليه دقيقة، وقال لي إن الصمام خلص. «أقدر أغيرّه دلوقتي بأربعمية، أو أطلب القطعة وأرجع الاتنين بخمسين وميتين.» سألته هيحصل إيه لو استنيت. قال: «جيرانك في الشقة اللي تحت مش هيشكروك.» قلت له يعمله دلوقتي، بس طلبت منه يوريني الصمام القديم قبل ما يرميه. ضحك ووافق. وهو بيشتغل شرح لي إزاي أقفل المية في الطوارئ، وده محدش كان ورّاني عليه قبل كده. النصيحة دي لوحدها كانت تستاهل الفلوس الزيادة."] ,
   "units": [["The radiator had been dripping since Tuesday, and by Friday the floor was soaked.", "الرادياتير كان بينقّط من يوم التلات، ولحد يوم الجمعة الأرضية كانت غرقانة."], ["The plumber arrived late, looked at it for a minute, and told me the valve was finished.", "السبّاك جه متأخر، بصّ عليه دقيقة، وقال لي إن الصمام خلص."], ["\"I can replace it now for four hundred, or order the part and come back on Monday for two fifty.\"", "«أقدر أغيرّه دلوقتي بأربعمية، أو أطلب القطعة وأرجع الاتنين بخمسين وميتين.»"], ["I asked what would happen if I waited.", "سألته هيحصل إيه لو استنيت."], ["\"Your neighbours in the flat below will not thank you,\" he said.", "قال: «جيرانك في الشقة اللي تحت مش هيشكروك.»"], ["I told him to do it now, but asked him to show me the old valve before he threw it away.", "قلت له يعمله دلوقتي، بس طلبت منه يوريني الصمام القديم قبل ما يرميه."], ["He laughed and agreed.", "ضحك ووافق."], ["While he worked, he explained how to shut the water off in an emergency, which nobody had ever shown me before.", "وهو بيشتغل شرح لي إزاي أقفل المية في الطوارئ، وده محدش كان ورّاني عليه قبل كده."], ["That advice alone was worth the extra money.", "النصيحة دي لوحدها كانت تستاهل الفلوس الزيادة."]]},
-  { id: "b2-late-delivery", level: "B2", titleAr: "الشحنة المتأخرة", titleEn: "The Late Delivery", mins: 3, en: ["\"The parcel was meant to arrive on Thursday,\" I told the woman on the phone. She asked for the tracking number, then went quiet for a moment. \"It is at the depot. The driver marked it as refused, but nobody was home to refuse it.\" I explained that I had waited all afternoon. She apologised and offered to bring it on Saturday, which was no use to me. I asked to collect it myself instead. She warned me that the depot closed at four and that the queue was usually long. I said I would take the risk, wrote down the address, and left work early."], ar: ["قلت للموظفة على التليفون: «الشحنة كان المفروض توصل يوم الخميس.» طلبت رقم التتبع، وبعدها سكتت لحظة. «هي في المخزن. السواق سجّلها إنها مرفوضة، بس مكانش فيه حد في البيت يرفضها.» شرحت لها إني استنيت طول العصر. اعتذرت وعرضت تجيبها السبت، وده مكانش مفيد ليّا. طلبت آجي أستلمها بنفسي بدل كده. حذّرتني إن المخزن بيقفل الساعة أربعة وإن الطابور عادة طويل. قلت لها هجازف، وكتبت العنوان، وخرجت من الشغل بدري."] ,
+  { id: "b2-late-delivery", level: "B2", titleAr: "الشحنة المتأخرة", titleEn: "The Late Delivery", mins: 3, g: {"depot": "مخزن", "parcel": "طرد", "left": "ساب"}, en: ["\"The parcel was meant to arrive on Thursday,\" I told the woman on the phone. She asked for the tracking number, then went quiet for a moment. \"It is at the depot. The driver marked it as refused, but nobody was home to refuse it.\" I explained that I had waited all afternoon. She apologised and offered to bring it on Saturday, which was no use to me. I asked to collect it myself instead. She warned me that the depot closed at four and that the queue was usually long. I said I would take the risk, wrote down the address, and left work early."], ar: ["قلت للموظفة على التليفون: «الشحنة كان المفروض توصل يوم الخميس.» طلبت رقم التتبع، وبعدها سكتت لحظة. «هي في المخزن. السواق سجّلها إنها مرفوضة، بس مكانش فيه حد في البيت يرفضها.» شرحت لها إني استنيت طول العصر. اعتذرت وعرضت تجيبها السبت، وده مكانش مفيد ليّا. طلبت آجي أستلمها بنفسي بدل كده. حذّرتني إن المخزن بيقفل الساعة أربعة وإن الطابور عادة طويل. قلت لها هجازف، وكتبت العنوان، وخرجت من الشغل بدري."] ,
   "units": [["\"The parcel was meant to arrive on Thursday,\" I told the woman on the phone.", "قلت للموظفة على التليفون: «الشحنة كان المفروض توصل يوم الخميس.»"], ["She asked for the tracking number, then went quiet for a moment.", "طلبت رقم التتبع، وبعدها سكتت لحظة."], ["\"It is at the depot.", "«هي في المخزن."], ["The driver marked it as refused, but nobody was home to refuse it.\"", "السواق سجّلها إنها مرفوضة، بس مكانش فيه حد في البيت يرفضها.»"], ["I explained that I had waited all afternoon.", "شرحت لها إني استنيت طول العصر."], ["She apologised and offered to bring it on Saturday, which was no use to me.", "اعتذرت وعرضت تجيبها السبت، وده مكانش مفيد ليّا."], ["I asked to collect it myself instead.", "طلبت آجي أستلمها بنفسي بدل كده."], ["She warned me that the depot closed at four and that the queue was usually long.", "حذّرتني إن المخزن بيقفل الساعة أربعة وإن الطابور عادة طويل."], ["I said I would take the risk, wrote down the address, and left work early.", "قلت لها هجازف، وكتبت العنوان، وخرجت من الشغل بدري."]]},
-  { id: "c1-handing-in-notice", level: "C1", titleAr: "ورقة الاستقالة", titleEn: "Handing In Notice", mins: 3, en: ["\"I have decided to move on,\" I said, and slid the envelope across the desk. My manager did not open it. \"Is it the money?\" she asked. \"Partly,\" I admitted. \"Mostly it is the fact that I have been doing two jobs since March and only one of them is in my title.\" She nodded slowly, which surprised me. \"I suspected as much. I cannot promise you a new title before the quarter ends, but I can promise that the work will be shared.\" I told her I had already signed elsewhere. She looked disappointed rather than angry, and asked me to write down everything I knew about the accounts before I left."], ar: ["قلت: «قررت أمشي»، وزحلقت الظرف على المكتب. مديرتي مفتحتهوش. سألت: «الفلوس؟» قلت بصراحة: «جزء منها. لكن الأكتر إنني بشتغل شغلتين من مارس، وواحدة بس منهم في مسمّاي الوظيفي.» أومات براسها ببطء، وده فاجأني. «كنت شاكّة. مش أقدر أوعدك بمسمّى جديد قبل ما الربع يخلص، بس أقدر أوعدك إن الشغل هيتوزّع.» قلت لها إني وقّعت في مكان تاني خلاص. بانت عليها خيبة أمل مش غضب، وطلبت مني أكتب كل حاجة أعرفها عن الحسابات قبل ما أمشي."] ,
+  { id: "c1-handing-in-notice", level: "C1", titleAr: "ورقة الاستقالة", titleEn: "Handing In Notice", mins: 3,
+  ph: {"move on": "يمشي"}, g: {"already": "من قبل", "left": "ساب", "cannot": "مش قادر"}, en: ["\"I have decided to move on,\" I said, and slid the envelope across the desk. My manager did not open it. \"Is it the money?\" she asked. \"Partly,\" I admitted. \"Mostly it is the fact that I have been doing two jobs since March and only one of them is in my title.\" She nodded slowly, which surprised me. \"I suspected as much. I cannot promise you a new title before the quarter ends, but I can promise that the work will be shared.\" I told her I had already signed elsewhere. She looked disappointed rather than angry, and asked me to write down everything I knew about the accounts before I left."], ar: ["قلت: «قررت أمشي»، وزحلقت الظرف على المكتب. مديرتي مفتحتهوش. سألت: «الفلوس؟» قلت بصراحة: «جزء منها. لكن الأكتر إنني بشتغل شغلتين من مارس، وواحدة بس منهم في مسمّاي الوظيفي.» أومات براسها ببطء، وده فاجأني. «كنت شاكّة. مش أقدر أوعدك بمسمّى جديد قبل ما الربع يخلص، بس أقدر أوعدك إن الشغل هيتوزّع.» قلت لها إني وقّعت في مكان تاني خلاص. بانت عليها خيبة أمل مش غضب، وطلبت مني أكتب كل حاجة أعرفها عن الحسابات قبل ما أمشي."] ,
   "units": [["\"I have decided to move on,\" I said, and slid the envelope across the desk.", "قلت: «قررت أمشي»، وزحلقت الظرف على المكتب."], ["My manager did not open it.", "مديرتي مفتحتهوش."], ["\"Is it the money?\" she asked.", "سألت: «الفلوس؟»"], ["\"Partly,\" I admitted.", "قلت بصراحة: «جزء منها."], ["\"Mostly it is the fact that I have been doing two jobs since March and only one of them is in my title.\"", "لكن الأكتر إنني بشتغل شغلتين من مارس، وواحدة بس منهم في مسمّاي الوظيفي.»"], ["She nodded slowly, which surprised me.", "أومات براسها ببطء، وده فاجأني."], ["\"I suspected as much.", "«كنت شاكّة."], ["I cannot promise you a new title before the quarter ends, but I can promise that the work will be shared.\"", "مش أقدر أوعدك بمسمّى جديد قبل ما الربع يخلص، بس أقدر أوعدك إن الشغل هيتوزّع.»"], ["I told her I had already signed elsewhere.", "قلت لها إني وقّعت في مكان تاني خلاص."], ["She looked disappointed rather than angry, and asked me to write down everything I knew about the accounts before I left.", "بانت عليها خيبة أمل مش غضب، وطلبت مني أكتب كل حاجة أعرفها عن الحسابات قبل ما أمشي."]]},
-  { id: "c1-grievance-hearing", level: "C1", titleAr: "جلسة التظلّم", titleEn: "The Grievance Hearing", mins: 4, en: ["The contract stipulates that any grievance must be raised within ten working days, so the first thing the panel asked was why mine had taken three weeks. I explained that I had been waiting for a written statement from a colleague who had since left the company. The chair nodded and said the delay did not make my case any weaker, though it did make the evidence harder to gather. Her deputy wanted to know what outcome I expected. I said I was not asking for punishment, only for the policy to be applied the same way it had been applied to everyone else. They agreed to review the records and promised a written answer by Friday, which did little to mitigate my worry that nothing would change."], ar: ["العقد بينصّ إن أي تظلّم لازم يتقدّم خلال عشرة أيام عمل، فأول حاجة سألت عنها اللجنة هي ليه بتاعي أخد تلات أسابيع. شرحت إني كنت مستني إفادة مكتوبة من زميل ساب الشركة بعدها. أومات الرئيس وقال إن التأخير مش بيخلي القضية أضعف، بس بيصعّب جمع الأدلة. نايبها سأل أنا متوقع إيه نتيجة. قلت إني مش طالب عقاب، بس إن السياسة تتطبّق بنفس الطريقة اللي اتطبّقت بيها على أي حد تاني. وافقوا يراجعوا السجلات ووعدوا بردّ مكتوب يوم الجمعة، وده ما خفّفش قلقلي إن مفيش حاجة هتتغير."] ,
+  { id: "c1-grievance-hearing", level: "C1", titleAr: "جلسة التظلّم", titleEn: "The Grievance Hearing", mins: 4, g: {"applied": "تطبّق", "left": "ساب", "little": "قليل", "within": "خلال", "else": "تاني", "grievance": "تظلّم"}, en: ["The contract stipulates that any grievance must be raised within ten working days, so the first thing the panel asked was why mine had taken three weeks. I explained that I had been waiting for a written statement from a colleague who had since left the company. The chair nodded and said the delay did not make my case any weaker, though it did make the evidence harder to gather. Her deputy wanted to know what outcome I expected. I said I was not asking for punishment, only for the policy to be applied the same way it had been applied to everyone else. They agreed to review the records and promised a written answer by Friday, which did little to mitigate my worry that nothing would change."], ar: ["العقد بينصّ إن أي تظلّم لازم يتقدّم خلال عشرة أيام عمل، فأول حاجة سألت عنها اللجنة هي ليه بتاعي أخد تلات أسابيع. شرحت إني كنت مستني إفادة مكتوبة من زميل ساب الشركة بعدها. أومات الرئيس وقال إن التأخير مش بيخلي القضية أضعف، بس بيصعّب جمع الأدلة. نايبها سأل أنا متوقع إيه نتيجة. قلت إني مش طالب عقاب، بس إن السياسة تتطبّق بنفس الطريقة اللي اتطبّقت بيها على أي حد تاني. وافقوا يراجعوا السجلات ووعدوا بردّ مكتوب يوم الجمعة، وده ما خفّفش قلقلي إن مفيش حاجة هتتغير."] ,
   "units": [["The contract stipulates that any grievance must be raised within ten working days, so the first thing the panel asked was why mine had taken three weeks.", "العقد بينصّ إن أي تظلّم لازم يتقدّم خلال عشرة أيام عمل، فأول حاجة سألت عنها اللجنة هي ليه بتاعي أخد تلات أسابيع."], ["I explained that I had been waiting for a written statement from a colleague who had since left the company.", "شرحت إني كنت مستني إفادة مكتوبة من زميل ساب الشركة بعدها."], ["The chair nodded and said the delay did not make my case any weaker, though it did make the evidence harder to gather.", "أومات الرئيس وقال إن التأخير مش بيخلي القضية أضعف، بس بيصعّب جمع الأدلة."], ["Her deputy wanted to know what outcome I expected.", "نايبها سأل أنا متوقع إيه نتيجة."], ["I said I was not asking for punishment, only for the policy to be applied the same way it had been applied to everyone else.", "قلت إني مش طالب عقاب، بس إن السياسة تتطبّق بنفس الطريقة اللي اتطبّقت بيها على أي حد تاني."], ["They agreed to review the records and promised a written answer by Friday, which did little to mitigate my worry that nothing would change.", "وافقوا يراجعوا السجلات ووعدوا بردّ مكتوب يوم الجمعة، وده ما خفّفش قلقلي إن مفيش حاجة هتتغير."]]}
 ];
 
@@ -559,7 +578,7 @@ window.HAFEZ_GLOSSARY = {
   "deal": "اتفاق/يتعامل",
   "decided": "قرر",
   "deep": "عميق",
-  "desk": "مكتب/كاونتر",
+  "desk": "مكتب",
   "dinner": "عشا",
   "down": "تحت/لتحت",
   "easier": "أسهل",

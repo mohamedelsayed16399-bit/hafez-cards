@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.29';
+  var APP_VERSION = '2.38.31';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -791,14 +791,14 @@
       if (pr && pr.due > now() && (nextDue === null || pr.due < nextDue)) nextDue = pr.due;
     });
     $('#dueMeta').textContent = due ? ('مستحق للمراجعة: ' + due)
-      : (nextDue ? ('مفيش مستحق — أقرب مراجعة بعد ' + fmtIvl(nextDue - now())) : 'مفيش مستحق دلوقتي');
+      : (nextDue ? ('مفيش كلمات للمراجعة — أقرب مراجعة بعد ' + fmtIvl(nextDue - now())) : 'مفيش كلمات للمراجعة دلوقتى');
     $('#newMeta').textContent = 'جديدة متاحة: ' + Math.min(allow, news);
-    $('#qDue').textContent = due ? (due + ' كلمة') : 'مفيش مستحق';
+    $('#qDue').textContent = due ? (due + ' كلمة') : 'مفيش';
     var hour = new Date().getHours();
     $('#heroHi').textContent = hour < 12 ? 'صباح الخير' : hour < 18 ? 'نهارك سعيد' : 'مساء الخير';
     var sr = $('#startReview');
     if (due === 0 && Math.min(allow, news) === 0) {
-      sr.textContent = 'مفيش حاجة مستحقة — العب شوية';
+      sr.textContent = 'مفيش كلمات للمراجعة — العب شوية';
     } else {
       sr.textContent = 'ابدأ المراجعة · ' + (due + Math.min(allow, news)) + ' كلمة';
     }
@@ -1062,7 +1062,7 @@
     var ids = (opts.ids && opts.ids.length) ? opts.ids.slice()
       : due.map(function (c) { return c.id; }).concat(news.map(function (c) { return c.id; }));
     if (!ids.length) {
-      toast(due.length === 0 ? 'مفيش كلمات مستحقة دلوقتي 🎉' : 'مفيش كلمات جديدة متاحة');
+      toast(due.length === 0 ? 'مفيش كلمات للمراجعة دلوقتي 🎉' : 'مفيش كلمات جديدة متاحة');
       if (currentView !== 'home') show('home');
       return;
     }
@@ -1232,6 +1232,21 @@
         dbtn.classList.add('hidden');
         dbtn.onclick = null;
       }
+    }
+    var _dsh = $('#doneShare');
+    if (_dsh) {
+      var _sw = [];
+      (Sess.ids || []).forEach(function (id) {
+        var c = CARD_MAP[id];
+        if (c && c.ar && verifiedWord(c.en) && _sw.length < 8 && !_sw.some(function (x) { return x.w === c.en; })) _sw.push({ w: c.en, ar: c.ar });
+      });
+      if (_sw.length >= 3) {
+        _dsh.classList.remove('hidden');
+        _dsh.onclick = function () {
+          sharePanel({ id: 'sess', titleAr: 'مراجعة النهارده', mins: mins }, _sw, 'النهارده', 'الكارت فيه الستريك وكلمات جلسة النهارده.', '#shareBox2', 'كلمات جلسة النهارده');
+          var _b = $('#shareBox2'); if (_b) _b.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        };
+      } else { _dsh.classList.add('hidden'); _dsh.onclick = null; }
     }
     $('#doneAgain').onclick = function () { startSession(Sess.lastDeckIds || null, {}); };
     renderTop();
@@ -2575,11 +2590,11 @@
     var out = (keep.length >= 2 ? keep : all).slice(0, 12);
     return out;
   }
-  function sharePanel(r) {
-    var box = $('#shareBox');
+  function sharePanel(r, words, label, note, boxSel, listLabel) {
+    var box = $(boxSel || '#shareBox');
     if (!box) return;
-    var ws = tappedWords(r.id);
-    var cvH = 800 + Math.max(1, ws.length) * 108 + 98;
+    var ws = words || tappedWords(r.id);
+    var cvH = 1920;   // مقاس الستوري: 1080×1920 بالظبط
     box.innerHTML = '<div class="share-wrap">' +
       '<div class="share-h">كارت النهارده</div>' +
       '<canvas id="shareCv" class="share-cv" width="1080" height="' + cvH + '"></canvas>' +
@@ -2587,11 +2602,11 @@
         '<button class="btn primary" id="shareGo">شارك</button>' +
         '<button class="btn ghost" id="shareDl">نزّل الصورة</button>' +
       '</div>' +
-      '<div class="share-note">الكارت فيه الستريك والكلمات اللي دوست عليها في النص.</div>' +
+      '<div class="share-note">' + (note || 'الكارت فيه الستريك والكلمات اللي دوست عليها في النص.') + '</div>' +
     '</div>';
     box.classList.remove('hidden');
     var cv = $('#shareCv');
-    drawShareCard(cv, r, ws);
+    drawShareCard(cv, r, ws, label, listLabel);
     var dl = function () {
       cv.toBlob(function (blob) {
         if (!blob) { toast('مش قادر أعمل الصورة'); return; }
@@ -2630,38 +2645,39 @@
     g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
     g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
   }
-  function drawShareCard(cv, r, ws) {
+  function drawShareCard(cv, r, ws, label, listLabel) {
     var g = cv.getContext('2d');
     var W = cv.width, H = cv.height;
     var bg = g.createLinearGradient(0, 0, W, H);
     bg.addColorStop(0, '#0a1420'); bg.addColorStop(0.55, '#0d1b2c'); bg.addColorStop(1, '#101f33');
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(62,233,184,.13)'; g.beginPath(); g.arc(W * 0.86, 150, 300, 0, 7); g.fill();
-    g.fillStyle = 'rgba(31,168,240,.10)'; g.beginPath(); g.arc(90, H - 120, 260, 0, 7); g.fill();
     var fam = '"Cairo","Segoe UI",system-ui,sans-serif';
     g.direction = 'rtl'; g.textAlign = 'right';
     g.fillStyle = '#3EE9B8'; g.font = '800 80px ' + fam;
     g.fillText('حافظ', W - 90, 165);
     g.fillStyle = 'rgba(233,240,246,.62)'; g.font = '500 34px ' + fam;
     g.fillText('إنجليزي كل يوم — نص وقراءة', W - 90, 220);
-    g.fillStyle = 'rgba(255,255,255,.06)';
-    roundRect(g, 90, 260, W - 180, 190, 34); g.fill();
-    g.fillStyle = '#FFC24B'; g.font = '800 96px ' + fam; g.textAlign = 'left';
-    g.fillText(String(S.streak), 150, 390);
+    // الستريك هو بطل الكارت: رقم كبير في النص بدل صندوق مكرر
+    g.textAlign = 'center';
+    g.fillStyle = '#FFC24B'; g.font = '800 200px ' + fam;
+    g.fillText(String(S.streak), W / 2, 505);
+    g.fillStyle = '#E9F0F6'; g.font = '700 54px ' + fam;
+    g.fillText('يوم متواصل', W / 2, 590);
+    g.fillStyle = 'rgba(233,240,246,.6)'; g.font = '500 32px ' + fam;
+    g.fillText('أفضل سلسلة: ' + S.bestStreak + ' يوم', W / 2, 648);
     g.textAlign = 'right';
-    g.fillStyle = '#E9F0F6'; g.font = '700 44px ' + fam;
-    g.fillText('ستريك', W - 160, 350);
-    g.fillStyle = 'rgba(233,240,246,.6)'; g.font = '500 30px ' + fam;
-    g.fillText('أفضل: ' + S.bestStreak + ' يوم', W - 160, 400);
     g.fillStyle = 'rgba(233,240,246,.78)'; g.font = '600 40px ' + fam;
-    g.fillText('النص اللي قريته', W - 90, 535);
+    g.fillText(label || 'النص اللي قريته', W - 90, 770);
     g.fillStyle = '#FFFFFF'; g.font = '800 62px ' + fam;
-    g.fillText(r.titleAr, W - 90, 605);
+    g.fillText(r.titleAr, W - 90, 845);
     g.fillStyle = 'rgba(62,233,184,.85)'; g.font = '600 30px ' + fam;
-    g.fillText(r.mins + ' ' + minsAr(r.mins) + ' قراءة', W - 90, 655);
+    g.fillText(r.mins + ' ' + minsAr(r.mins) + ' قراءة', W - 90, 895);
     g.fillStyle = 'rgba(233,240,246,.55)'; g.font = '600 32px ' + fam;
-    g.fillText('كلمات من النص', W - 90, 740);
-    var y = 800;
+    var _n = ws.length || 1;
+    var _rowsStart = 1000 + Math.max(0, 8 - _n) * 60;
+    g.fillText(listLabel || 'كلمات من النص', W - 90, _rowsStart - 60);
+    var y = _rowsStart;
     if (!ws.length) {
       g.fillStyle = 'rgba(233,240,246,.75)'; g.font = '500 34px ' + fam;
       g.fillText('دوس على أي كلمة في النص وشوف معناها', W - 90, y + 20);
@@ -2678,7 +2694,7 @@
       });
     }
     g.fillStyle = 'rgba(233,240,246,.45)'; g.font = '500 28px ' + fam;
-    g.fillText('تطبيق حافظ — يشتغل من غير إنترنت', W - 90, H - 90);
+    g.fillText('تطبيق حافظ — يشتغل من غير إنترنت', W - 90, H - 42);
   }
   /* streak mirror: keeps the streak if the browser clears localStorage */
   function streakMirror() {
@@ -2927,16 +2943,56 @@
     $('#readTitle').textContent = r.titleEn;
     var PAIRS = r.units ? r.units : r.en.map(function (p, pi) { return [p, r.ar[pi] || '']; });
     $('#readText').innerHTML = PAIRS.map(function (pr, pi) {
-      return '<p>' + pr[0].split(/(\s+)/).map(function (tok) {
-        if (!tok.trim()) return tok;
+      var toks = pr[0].split(/(\s+)/), out = '';
+      for (var ti = 0; ti < toks.length; ti++) {
+        var tok = toks[ti];
+        if (!tok.trim()) { out += tok; continue; }
         var clean = tok.replace(/[^A-Za-z']/g, '');
-        if (!clean) return esc(tok);
+        if (!clean) { out += esc(tok); continue; }
+        // فعل مركب (turn off) بيتقرا وبيتدرّس كوحدة واحدة، مش كلمتين
+        var _ph = null, _skip = 0;
+        if (r.ph) {
+          for (var k = 3; k >= 2 && !_ph; k--) {
+            var parts = [], idx = ti;
+            for (var q = 0; q < k && idx < toks.length; q++) {
+              while (idx < toks.length && !toks[idx].trim()) idx++;
+              if (idx >= toks.length) break;
+              parts.push(toks[idx].replace(/[^A-Za-z']/g, '')); idx++;
+            }
+            if (parts.length === k) {
+              var key = parts.join(' ').toLowerCase();
+              if (r.ph[key]) { _ph = { text: toks.slice(ti, idx).join(''), ar: r.ph[key], key: key }; _skip = idx - ti; }
+            }
+          }
+          // الفعل المركب المتفصل: «turn the router off» — الفعل والجسيم بينهم مفعول
+          if (!_ph) {
+            var _v = String(clean).toLowerCase();
+            for (var pk in r.ph) {
+              var pp = pk.split(' ');
+              if (pp.length !== 2 || pp[0] !== _v) continue;
+              var seenW = 0, found2 = -1;
+              for (var s2 = ti + 1; s2 < toks.length && seenW < 4; s2++) {
+                if (!toks[s2].trim()) continue;
+                var w2 = toks[s2].replace(/[^A-Za-z']/g, '').toLowerCase();
+                if (!w2) continue;
+                if (w2 === pp[1]) { found2 = s2; break; }
+                seenW++;
+              }
+              if (found2 > 0) { _ph = { text: toks.slice(ti, found2 + 1).join(''), ar: r.ph[pk], key: pk }; _skip = found2 + 1 - ti; break; }
+            }
+          }
+        }
+        if (_ph) {
+          out += '<span class="w w-ph" data-w="' + esc(_ph.key) + '" data-pi="' + pi + '" data-ph="' + esc(_ph.ar) + '">' + esc(_ph.text) + '</span>';
+          ti += _skip - 1; continue;
+        }
         // أدوات التعريف وحروف الجر بتتقرا عادي بس مش بتفتح معنى — مش كلمات تتعلم
-        if (NO_TAP[clean.toLowerCase()]) return esc(tok);
-        if (!verifiedWord(clean)) return esc(tok);
-        return '<span class="w" data-w="' + esc(clean) + '" data-pi="' + pi + '">' + esc(tok) + '</span>';
-      }).join('') + '</p>' +
-      '<p class="read-ar hidden" dir="rtl">' + esc(pr[1] || '') + '</p>';
+        if (NO_TAP[clean.toLowerCase()]) { out += esc(tok); continue; }
+        if (!verifiedWord(clean)) { out += esc(tok); continue; }
+        out += '<span class="w" data-w="' + esc(clean) + '" data-pi="' + pi + '">' + esc(tok) + '</span>';
+      }
+      return '<p>' + out + '</p>' +
+        '<p class="read-ar hidden" dir="rtl">' + esc(pr[1] || '') + '</p>';
     }).join('');
     $('#readAr').innerHTML = '';
     $('#readAr').classList.add('hidden');
@@ -2949,11 +3005,14 @@
         var word = w.getAttribute('data-w');
         var pi = parseInt(w.getAttribute('data-pi'), 10) || 0;
         var hit = dictResolve(word);
+        // معنى خاص بالنص ده: الكلمة الواحدة ممكن تكون فعل في نص وصفة في نص تاني
+        var _ov = w.getAttribute('data-ph') || (r.g && r.g[String(word).toLowerCase().replace(/'s$/, '')]);
+        if (_ov) hit = { ar: _ov, base: (hit && hit.base) || null };
         if (hit) {
           var _t = READ_TAPS[r.id] || (READ_TAPS[r.id] = []);
           var _k = String(word).toLowerCase();
           // الكارت بيطلع للناس: بناخد المعاني المصدّرة من القاموس المنسّق بس
-          var _cur = !!GLOSS[_k] || (hit.base && !!GLOSS[String(hit.base).toLowerCase()]);
+          var _cur = !!_ov || !!GLOSS[_k] || (hit.base && !!GLOSS[String(hit.base).toLowerCase()]);
           if (_t.length < 20 && !_t.some(function (x) { return x.w === word; })) _t.push({ w: word, ar: hit.ar, cur: _cur });
         }
         showWordPop(word, hit, (PAIRS[pi] || ['', ''])[1] || '', w);
@@ -2972,6 +3031,7 @@
       $('#readTrBtn').textContent = show ? 'اخفِ الترجمة' : 'اعرض الترجمة العربية';
     };
     $('#readTrBtn').setAttribute('data-on', '0');
+    $('#readDone').className = 'btn primary big';
     $('#readDone').onclick = function () {
       if (!S.reading) S.reading = {};
       var first = !S.reading[r.id];
@@ -2985,7 +3045,7 @@
       if (!_sbNow || _sbNow.classList.contains('hidden')) {
         toast(first ? 'قرأت نص جديد — +25 نقطة' : 'تمام، النص ده قريته قبل كده');
       }
-      var _d = $('#readDone'); if (_d) { _d.textContent = 'ارجع لقايمة النصوص'; _d.onclick = function () { renderRead(); }; }
+      var _d = $('#readDone'); if (_d) { _d.textContent = 'ارجع لقايمة النصوص'; _d.className = 'btn ghost big'; _d.onclick = function () { renderRead(); }; }
       setTimeout(function () {
         var sb = $('#shareBox');
         if (sb && !sb.classList.contains('hidden')) sb.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -3017,7 +3077,7 @@
         '<div class="td-quick"><button class="btn ghost td-btn wide" id="quickStart">مراجعة سريعة 3 دقايق (15 كلمة)</button></div>';
     } else {
       html += '<div class="td-row"><span class="td-ic done"><svg class="ic"><use href="#i-trophy"/></svg></span>' +
-        '<div class="td-body"><b>خطة النهارده خلصت</b><small>مفيش حاجة مستحقة — العب لعبة أو اقرأ نص</small></div></div>';
+        '<div class="td-body"><b>خطة النهارده خلصت</b><small>مفيش كلمات للمراجعة — العب لعبة أو اقرأ نص</small></div></div>';
     }
     var p = S.placement;
     if (p) {
@@ -3202,7 +3262,7 @@
         .slice(0, 15 - ids.length).map(function (c) { return c.id; });
       ids = ids.concat(news);
     }
-    if (!ids.length) { toast('مفيش حاجة مستحقة — جرّب لعبة أو اقرأ نص'); return; }
+    if (!ids.length) { toast('مفيش كلمات للمراجعة — جرّب لعبة أو اقرأ نص'); return; }
     startSession(null, { ids: ids });
     toast('مراجعة سريعة — ' + ids.length + ' كلمة');
   }
