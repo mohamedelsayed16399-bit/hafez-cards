@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.48';
+  var APP_VERSION = '2.38.49';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -3053,7 +3053,8 @@
         }
         // أدوات التعريف وحروف الجر بتتقرا عادي بس مش بتفتح معنى — مش كلمات تتعلم
         if (NO_TAP[clean.toLowerCase()]) { out += esc(tok); continue; }
-        if (!verifiedWord(clean)) { out += esc(tok); continue; }
+        // الكلمة اللي مش في القاموس برضه بتدوس — بتوري «مش في القاموس لسه» + معنى الجملة
+        if (!verifiedWord(clean)) { out += '<span class="w w-miss" data-w="' + esc(clean) + '" data-pi="' + pi + '">' + esc(tok) + '</span>'; continue; }
         out += '<span class="w" data-w="' + esc(clean) + '" data-pi="' + pi + '">' + esc(tok) + '</span>';
       }
       return '<p>' + out + '</p>' +
