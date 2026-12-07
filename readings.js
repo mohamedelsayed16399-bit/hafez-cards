@@ -436,6 +436,10 @@ window.HAFEZ_READINGS = [
 ];
 
 window.HAFEZ_GLOSSARY = {
+  "solid": "صُلْب",
+  "sheet": "وَرَقَة",
+  "point": "أَشَارَ",
+  "matter": "هَمَّ",
   "reach": "بَلَغَ",
   "cover": "غَطَّى",
   "jumper": "كَنْزَة",

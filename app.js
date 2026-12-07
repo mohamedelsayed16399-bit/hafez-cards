@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.44';
+  var APP_VERSION = '2.38.45';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -22,7 +22,7 @@
     return {
       v: 1,
       settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
-      cards: {}, customDecks: [], overrides: {}, days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
+      cards: {}, read: {}, customDecks: [], overrides: {}, days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
       games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 }, blank: { best: 0, plays: 0 }, scramble: { best: 0, plays: 0 } },
       miss: {},
       totals: { reviews: 0, correct: 0 },
@@ -67,7 +67,28 @@
       })
     };
   });
-  function allDecks() { return BUILTIN.concat(S.customDecks); }
+  // حزمة «كلمات من النصوص»: الكلمات اللي اللاعب داس عليها في القراءة — بتدخل نفس محرك المراجعة
+  function readingDeck() {
+    var rs = S.read || {};
+    var keys = Object.keys(rs);
+    if (!keys.length) return null;
+    var cards = keys.map(function (w) {
+      var r = rs[w];
+      return { id: 'rd-' + w, deck: 'fromreadings', en: r.en, ar: r.ar, pos: '', ex: '', exAr: '', arOrig: r.ar, fixed: false };
+    });
+    return { id: 'fromreadings', title: 'كلمات من النصوص', subtitle: 'كلمات دُست عليها وأنت بتقرأ', icon: '📖',
+      color: '#7C9CF5', builtin: false, fromRead: true, cards: cards };
+  }
+  function addReadCard(word, ar, readingId) {
+    var w = String(word || '').toLowerCase().trim();
+    if (!w || !ar || isProfane(w)) return false;
+    if (!S.read) S.read = {};
+    if (!S.read[w]) S.read[w] = { en: word, ar: ar, from: readingId || '', at: now() };
+    var id = 'rd-' + w;
+    if (!S.cards[id]) S.cards[id] = { st: 'learn', step: 0, due: now() + 10 * MIN, ivl: 10 * MIN, ease: 2.5, reps: 1, lapses: 0, first: now(), last: 0 };
+    return true;
+  }
+  function allDecks() { var rd = readingDeck(); return rd ? [rd].concat(BUILTIN, S.customDecks) : BUILTIN.concat(S.customDecks); }
   function getDeck(id) {
     var list = allDecks();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -97,6 +118,7 @@
   }
 
   /* ---------------- scheduling ---------------- */
+  var CUR_READ = null; // النص المفتوح دلوقتي — بنسبة كلمة المراجعة له
   var LEARN_STEPS = [1, 10]; // minutes
   var GRAD_INTERVAL = 1 * DAY;
   var EASY_INTERVAL = 4 * DAY;
@@ -2942,6 +2964,10 @@
     if (hit && hit.base) {
       html += '<small class="wp-base" dir="rtl">أصل الكلمة: <b dir="ltr">' + esc(hit.base) + '</b></small>';
     }
+    if (hit && addReadCard(word, hit.ar, CUR_READ)) {
+      save();
+      html += '<small class="wp-added">✓ اتضافت للمراجعة</small>';
+    }
     if (!hit) {
       el.classList.add('wp-miss');
       html += '<div class="wp-state">الكلمة دي مش متسجلة لسه</div>';
@@ -2963,6 +2989,7 @@
     if (sp) sp.onclick = function (e) { e.stopPropagation(); speak(word); };
   }
   function openReading(id) {
+    CUR_READ = id;
     var r = null;
     READINGS.forEach(function (x) { if (x.id === id) r = x; });
     if (!r) return;
