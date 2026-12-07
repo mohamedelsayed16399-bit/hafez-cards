@@ -436,6 +436,12 @@ window.HAFEZ_READINGS = [
 ];
 
 window.HAFEZ_GLOSSARY = {
+  "realised": "أَدْرَكَ",
+  "right": "صَحِيح",
+  "marked": "حَدَّدَ",
+  "risk": "المُجَازَفَة",
+  "collect": "يَجْلِب",
+  "use": "فَائِدَة",
   "solid": "صُلْب",
   "sheet": "وَرَقَة",
   "point": "أَشَارَ",
