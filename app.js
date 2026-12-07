@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.34.1';
+  var APP_VERSION = '2.35.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2546,9 +2546,8 @@
     });
     hideWordPop();
   }
-  function dictLookup(w) {
-    var k = String(w || '').toLowerCase().replace(/[^a-z']/g, '');
-    if (!k) return null;
+  var LEMMA_IRR = { went: 'go', gone: 'go', had: 'have', has: 'have', got: 'get', was: 'be', were: 'be', been: 'be', am: 'be', is: 'be', are: 'be', said: 'say', told: 'tell', gave: 'give', took: 'take', made: 'make', came: 'come', did: 'do', does: 'do', felt: 'feel', left: 'leave', lost: 'lose', paid: 'pay', ran: 'run', sat: 'sit', spoke: 'speak', stood: 'stand', thought: 'think', wrote: 'write', broke: 'break', broken: 'break', ate: 'eat', drank: 'drink', bought: 'buy', brought: 'bring', found: 'find', held: 'hold', kept: 'keep', sent: 'send', spent: 'spend', taught: 'teach', understood: 'understand', wore: 'wear', won: 'win', put: 'put' };
+  function rawLookup(k) {
     var ci = cardIndex();
     var ids = Object.keys(ci);
     for (var i = 0; i < ids.length; i++) {
@@ -2556,15 +2555,56 @@
     }
     return GLOSS[k] || null;
   }
+  function lemmaForms(w) {
+    var out = [];
+    if (LEMMA_IRR[w]) out.push(LEMMA_IRR[w]);
+    var rules = [[/ies$/, 'y'], [/ves$/, 'f'], [/es$/, ''], [/s$/, ''], [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e']];
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(w)) {
+        var b = w.replace(rules[i][0], rules[i][1]);
+        if (b.length > 1 && out.indexOf(b) < 0) out.push(b);
+      }
+    }
+    return out;
+  }
+  function dictResolve(w) {
+    var k = String(w || '').toLowerCase().replace(/[^a-z']/g, '');
+    if (!k) return null;
+    var exact = rawLookup(k);
+    if (exact) return { ar: exact, base: null };
+    var forms = lemmaForms(k);
+    for (var i = 0; i < forms.length; i++) {
+      var m = rawLookup(forms[i]);
+      if (m) return { ar: m, base: forms[i] };
+    }
+    return null;
+  }
+  function dictLookup(w) {
+    var r = dictResolve(w);
+    return r ? r.ar : null;
+  }
   function hideWordPop() {
     var el = $('#wordPop');
     if (el) el.classList.add('hidden');
   }
-  function showWordPop(word, meaning) {
+  function showWordPop(word, hit, sentAr) {
     var el = $('#wordPop');
     if (!el) return;
-    el.innerHTML = '<b dir="ltr">' + esc(word) + '</b><span>' + (meaning ? esc(meaning) : 'مش في القاموس') + '</span>' +
-      '<button class="w-speak" id="wpSpeak" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>';
+    var speakBtn = '<button class="w-speak" id="wpSpeak" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>';
+    var html = '<div class="wp-row"><b dir="ltr">' + esc(word) + '</b>' +
+      '<span>' + (hit ? esc(hit.ar) : '') + '</span>' + speakBtn + '</div>';
+    if (hit && hit.base) {
+      html += '<small class="wp-base" dir="rtl">أصل الكلمة: <b dir="ltr">' + esc(hit.base) + '</b></small>';
+    }
+    if (!hit) {
+      el.classList.add('wp-miss');
+      html += '<div class="wp-state">الكلمة دي مش متسجلة لسه</div>' +
+        (sentAr ? '<div class="wp-sent"><small>ترجمة الجملة اللي فيها الكلمة — مش معنى الكلمة</small>' +
+          '<p dir="rtl">' + esc(sentAr) + '</p></div>' : '');
+    } else {
+      el.classList.remove('wp-miss');
+    }
+    el.innerHTML = html;
     el.classList.remove('hidden');
     var sp = $('#wpSpeak');
     if (sp) sp.onclick = function (e) { e.stopPropagation(); speak(word); };
@@ -2585,7 +2625,7 @@
         if (!tok.trim()) return tok;
         var clean = tok.replace(/[^A-Za-z']/g, '');
         if (!clean) return esc(tok);
-        return '<span class="w" data-w="' + esc(clean) + '">' + esc(tok) + '</span>';
+        return '<span class="w" data-w="' + esc(clean) + '" data-pi="' + pi + '">' + esc(tok) + '</span>';
       }).join('') + '</p>' +
       '<p class="read-ar hidden" dir="rtl">' + esc(r.ar[pi] || '') + '</p>';
     }).join('');
@@ -2598,7 +2638,9 @@
         $$('#readText .w.on').forEach(function (x) { x.classList.remove('on'); });
         w.classList.add('on');
         var word = w.getAttribute('data-w');
-        showWordPop(word, dictLookup(word));
+        var pi = parseInt(w.getAttribute('data-pi'), 10) || 0;
+        var hit = dictResolve(word);
+        showWordPop(word, hit, r.ar[pi] || '');
       };
     });
     $('#readSpeak').onclick = function (e) { e.stopPropagation(); speak(r.en.join(' ')); };
