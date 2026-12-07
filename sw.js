@@ -1,5 +1,5 @@
 /* حافظ service worker — offline first */
-var CACHE = 'hafez-v2.38.22';
+var CACHE = 'hafez-v2.38.23';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'decks.js', 'readings.js', 'dict-freedict.js',
   'manifest.webmanifest', 'cairo-arabic.woff2', 'cairo-latin.woff2',
@@ -14,7 +14,10 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.map(function (k) { if (k !== CACHE) return caches.delete(k); }));
+    return Promise.all(keys.map(function (k) {
+      // بنمسح كاش حافظ بس — نفس الـorigin فيه تطبيقات تانية ومسح كاشها بيكسر الأوفلاين عندها
+      if (k !== CACHE && k.indexOf('hafez-') === 0) return caches.delete(k);
+    }));
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {

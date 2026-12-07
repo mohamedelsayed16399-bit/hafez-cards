@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.22';
+  var APP_VERSION = '2.38.23';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2551,7 +2551,7 @@
   var CARD_STOP = { i:1, it:1, the:1, a:1, an:1, is:1, are:1, was:1, were:1, to:1, of:1, in:1, on:1, and:1, my:1, he:1, she:1, we:1, they:1, you:1, that:1, this:1, for:1, with:1, at:1, be:1, been:1, have:1, has:1, had:1, not:1, but:1, so:1, if:1, as:1, do:1, did:1, does:1, me:1, him:1, her:1, them:1, us:1, his:1, its:1, their:1, our:1, your:1, from:1, by:1, or:1, no:1, yes:1, there:1, here:1, what:1, who:1, when:1, will:1, would:1, can:1, could:1, should:1, about:1, up:1, out:1, into:1, than:1, then:1, now:1, just:1, very:1, too:1, also:1, all:1, some:1, any:1, one:1, more:1, most:1 };
   function tappedWords(rid) {
     var all = (READ_TAPS[rid] || []);
-    var keep = all.filter(function (x) { return !CARD_STOP[String(x.w).toLowerCase()] && String(x.w).length > 2; });
+    var keep = all.filter(function (x) { return x.cur && !CARD_STOP[String(x.w).toLowerCase()] && String(x.w).length > 2; });
     var out = (keep.length >= 2 ? keep : all).slice(0, 6);
     return out;
   }
@@ -2559,9 +2559,10 @@
     var box = $('#shareBox');
     if (!box) return;
     var ws = tappedWords(r.id);
+    var cvH = 820 + Math.max(1, ws.length) * 108 + 190;
     box.innerHTML = '<div class="share-wrap">' +
       '<div class="share-h">كارت النهارده</div>' +
-      '<canvas id="shareCv" class="share-cv" width="1080" height="1350"></canvas>' +
+      '<canvas id="shareCv" class="share-cv" width="1080" height="' + cvH + '"></canvas>' +
       '<div class="share-acts">' +
         '<button class="btn primary" id="shareGo">شارك</button>' +
         '<button class="btn ghost" id="shareDl">نزّل الصورة</button>' +
@@ -2629,15 +2630,15 @@
     g.fillText(String(S.streak), 150, 390);
     g.textAlign = 'right';
     g.fillStyle = '#E9F0F6'; g.font = '700 44px ' + fam;
-    g.fillText('يوم متتابع', W - 160, 350);
+    g.fillText('ستريك', W - 160, 350);
     g.fillStyle = 'rgba(233,240,246,.6)'; g.font = '500 30px ' + fam;
-    g.fillText('أفضل سلسلة: ' + S.bestStreak + ' يوم', W - 160, 400);
+    g.fillText('أفضل: ' + S.bestStreak + ' يوم', W - 160, 400);
     g.fillStyle = 'rgba(233,240,246,.55)'; g.font = '600 32px ' + fam;
     g.fillText('النهارده قريت', W - 90, 530);
     g.fillStyle = '#FFFFFF'; g.font = '800 62px ' + fam;
     g.fillText(r.titleAr, W - 90, 605);
     g.fillStyle = 'rgba(62,233,184,.85)'; g.font = '600 30px ' + fam;
-    g.fillText(r.level + ' · ' + r.mins + ' دقيقة', W - 90, 655);
+    g.fillText(r.level + ' · ' + r.mins + ' ' + minsAr(r.mins), W - 90, 655);
     g.fillStyle = 'rgba(233,240,246,.55)'; g.font = '600 32px ' + fam;
     g.fillText('كلمات من النص', W - 90, 740);
     var y = 800;
@@ -2657,7 +2658,7 @@
       });
     }
     g.fillStyle = 'rgba(233,240,246,.45)'; g.font = '500 28px ' + fam;
-    g.fillText('تطبيق حافظ — يشتغل من غير إنترنت', W - 90, H - 70);
+    g.fillText('تطبيق حافظ — يشتغل من غير إنترنت', W - 90, H - 120);
   }
   /* streak mirror: keeps the streak if the browser clears localStorage */
   function streakMirror() {
@@ -2694,6 +2695,16 @@
     } catch (e) {}
   }
 
+  // كلمات وظيفية: بتظهر في النص بس مش بتفتح بوب-أب
+  var NO_TAP = { the: 1, a: 1, an: 1, of: 1, to: 1, in: 1, at: 1, on: 1, and: 1, but: 1, or: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, am: 1, it: 1, its: 1, this: 1, that: 1, these: 1, those: 1, i: 1, you: 1, he: 1, she: 1, we: 1, they: 1, me: 1, him: 1, her: 1, us: 1, them: 1, my: 1, your: 1, his: 1, our: 1, their: 1, as: 1, by: 1, for: 1, with: 1, from: 1, so: 1, if: 1, not: 1, no: 1, do: 1, did: 1, does: 1, have: 1, has: 1, had: 1, will: 1, would: 1, can: 1, could: 1, should: 1, there: 1, then: 1, than: 1 };
+  // جمع الدقايق بالعربي: 1 دقيقة، 2 دقيقتين، 3-10 دقائق، 11+ دقيقة
+  function minsAr(n) {
+    n = Math.abs(+n || 0);
+    if (n === 1) return 'دقيقة';
+    if (n === 2) return 'دقيقتين';
+    if (n >= 3 && n <= 10) return 'دقائق';
+    return 'دقيقة';
+  }
   function readDone(id) { return !!(S.reading && S.reading[id]); }
   function renderRead() {
     var box = $('#readList');
@@ -2705,7 +2716,7 @@
     box.innerHTML = READINGS.map(function (r) {
       return '<button class="read-item" data-read="' + esc(r.id) + '">' +
         '<span class="ri-lvl">' + esc(r.level) + '</span>' +
-        '<span class="ri-body"><b>' + esc(r.titleAr) + '</b><small dir="ltr">' + esc(r.titleEn) + ' · ' + r.mins + ' دقيقة</small></span>' +
+        '<span class="ri-body"><b>' + esc(r.titleAr) + '</b><small dir="ltr">' + esc(r.titleEn) + ' · ' + r.mins + ' ' + minsAr(r.mins) + '</small></span>' +
         (readDone(r.id) ? '<span class="ri-done">✓</span>' : '') + '</button>';
     }).join('');
     $$('#readList .read-item').forEach(function (b) {
@@ -2872,18 +2883,21 @@
     $('#readList').classList.add('hidden');
     $('#readBody').classList.remove('hidden');
     $('#readHead').textContent = r.titleAr;
-    $('#readSub').textContent = r.titleEn + ' · ' + r.mins + ' دقيقة';
+    $('#readSub').textContent = r.titleEn + ' · ' + r.mins + ' ' + minsAr(r.mins);
     $('#readLvl').textContent = r.level;
-    $('#readMins').textContent = r.mins + ' دقيقة قراءة';
+    $('#readMins').textContent = r.mins + ' ' + minsAr(r.mins) + ' قراءة';
     $('#readTitle').textContent = r.titleEn;
-    $('#readText').innerHTML = r.en.map(function (p, pi) {
-      return '<p>' + p.split(/(\s+)/).map(function (tok) {
+    var PAIRS = r.units ? r.units : r.en.map(function (p, pi) { return [p, r.ar[pi] || '']; });
+    $('#readText').innerHTML = PAIRS.map(function (pr, pi) {
+      return '<p>' + pr[0].split(/(\s+)/).map(function (tok) {
         if (!tok.trim()) return tok;
         var clean = tok.replace(/[^A-Za-z']/g, '');
         if (!clean) return esc(tok);
+        // أدوات التعريف وحروف الجر بتتقرا عادي بس مش بتفتح معنى — مش كلمات تتعلم
+        if (NO_TAP[clean.toLowerCase()]) return esc(tok);
         return '<span class="w" data-w="' + esc(clean) + '" data-pi="' + pi + '">' + esc(tok) + '</span>';
       }).join('') + '</p>' +
-      '<p class="read-ar hidden" dir="rtl">' + esc(r.ar[pi] || '') + '</p>';
+      '<p class="read-ar hidden" dir="rtl">' + esc(pr[1] || '') + '</p>';
     }).join('');
     $('#readAr').innerHTML = '';
     $('#readAr').classList.add('hidden');
@@ -2898,9 +2912,12 @@
         var hit = dictResolve(word);
         if (hit) {
           var _t = READ_TAPS[r.id] || (READ_TAPS[r.id] = []);
-          if (_t.length < 20 && !_t.some(function (x) { return x.w === word; })) _t.push({ w: word, ar: hit.ar });
+          var _k = String(word).toLowerCase();
+          // الكارت بيطلع للناس: بناخد المعاني المصدّرة من القاموس المنسّق بس
+          var _cur = !!GLOSS[_k] || (hit.base && !!GLOSS[String(hit.base).toLowerCase()]);
+          if (_t.length < 20 && !_t.some(function (x) { return x.w === word; })) _t.push({ w: word, ar: hit.ar, cur: _cur });
         }
-        showWordPop(word, hit, r.ar[pi] || '', w);
+        showWordPop(word, hit, (PAIRS[pi] || ['', ''])[1] || '', w);
       };
     });
     $('#readSpeak').onclick = function (e) { e.stopPropagation(); speak(r.en.join(' ')); };
