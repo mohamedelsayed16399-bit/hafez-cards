@@ -1,5 +1,5 @@
 /* حافظ service worker — offline first */
-var CACHE = 'hafez-v2.38.8';
+var CACHE = 'hafez-v2.38.9';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'decks.js', 'readings.js', 'dict-freedict.js',
   'manifest.webmanifest', 'cairo-arabic.woff2', 'cairo-latin.woff2',
@@ -24,7 +24,7 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
         if (!url.search) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
         return res;
       }).catch(function () {
