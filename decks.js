@@ -1050,7 +1050,7 @@ window.HAFEZ_DECKS = [
         "ar": "أنا فاهم إحساسك.",
         "pos": "جملة",
         "ex": "I understand how you feel, and I want to help.",
-        "exAr": "أنا فاهم إحساسك، وعايز أساعدك."
+        "exAr": "أفهم شعورك، وأريد أن أساعدك."
       },
       {
         "en": "Could you speak a little slower?",
@@ -1169,7 +1169,7 @@ window.HAFEZ_DECKS = [
         "ar": "عايز أقدم شكوى.",
         "pos": "جملة",
         "ex": "I would like to make a complaint about my service.",
-        "exAr": "عايز أقدم شكوى على الخدمة."
+        "exAr": "أريد تقديم شكوى عن خدمتي."
       },
       {
         "en": "I have been waiting for days.",
@@ -1204,10 +1204,10 @@ window.HAFEZ_DECKS = [
         "ar": "هتوصلك استبيان بعد المكالمة.",
         "pos": "جملة",
         "ex": "You will receive a short survey after this call.",
-        "exAr": "هتوصلك استبيان قصير بعد المكالمة."
+        "exAr": "ستصلك استبانة قصيرة بعد هذه المكالمة."
       },
-        { "en": "I would like to speak to your supervisor.", "ar": "عايز أتكلم مع المشرف.", "pos": "جملة", "ex": "I would like to speak to your supervisor, please.", "exAr": "عايز أتكلم مع المشرف لو سمحت." },
-        { "en": "Your request is still under review.", "ar": "طلبك لسه تحت المراجعة.", "pos": "جملة", "ex": "Your request is still under review, it takes two days.", "exAr": "طلبك لسه تحت المراجعة، بياخد يومين." },
+        { "en": "I would like to speak to your supervisor.", "ar": "عايز أتكلم مع المشرف.", "pos": "جملة", "ex": "I would like to speak to your supervisor, please.", "exAr": "أريد التحدث إلى مشرفك، من فضلك." },
+        { "en": "Your request is still under review.", "ar": "طلبك لسه تحت المراجعة.", "pos": "جملة", "ex": "Your request is still under review, it takes two days.", "exAr": "طلبك لا يزال تحت المراجعة، ويستغرق يومين." },
         { "en": "The service will be back in two hours.", "ar": "الخدمة هترجع بعد ساعتين.", "pos": "جملة", "ex": "The service will be back in two hours, sorry for that.", "exAr": "الخدمة هترجع بعد ساعتين، آسف على ده." },
         { "en": "There is a delay in your area.", "ar": "في تأخير في منطقتك.", "pos": "جملة", "ex": "There is a delay in your area because of the network.", "exAr": "في تأخير في منطقتك بسبب الشبكة." },
         { "en": "I will send you a message with the details.", "ar": "هبعتلك رسالة فيها التفاصيل.", "pos": "جملة", "ex": "I will send you a message with the details after the call.", "exAr": "هبعتلك رسالة فيها التفاصيل بعد المكالمة." },
@@ -1219,12 +1219,12 @@ window.HAFEZ_DECKS = [
         { "en": "I need to put you on hold for two minutes.", "ar": "محتاج أخليك على الانتظار دقيقتين.", "pos": "جملة", "ex": "I need to put you on hold for two minutes, please.", "exAr": "محتاج أخليك على الانتظار دقيقتين لو سمحت." },
         { "en": "Thank you for holding.", "ar": "شكراً على انتظارك.", "pos": "جملة", "ex": "Thank you for holding, I found your file.", "exAr": "شكراً على انتظارك، لقيت ملفك." },
         { "en": "I am sorry, that was my mistake.", "ar": "آسف، ده كان غلطي.", "pos": "جملة", "ex": "I am sorry, that was my mistake in the order.", "exAr": "آسف، ده كان غلطي في الطلب." },
-        { "en": "Let me repeat that for you.", "ar": "خليني أعيد عليك تاني.", "pos": "جملة", "ex": "Let me repeat that for you to be sure.", "exAr": "خليني أعيد عليك تاني عشان نتأكد." },
+        { "en": "Let me repeat that for you.", "ar": "خليني أعيد عليك تاني.", "pos": "جملة", "ex": "Let me repeat that for you to be sure.", "exAr": "دعني أعيد ذلك عليك للتأكد." },
         { "en": "Your line will be active within 24 hours.", "ar": "خطك هيتفعل خلال 24 ساعة.", "pos": "جملة", "ex": "Your line will be active within 24 hours from now.", "exAr": "خطك هيتفعل خلال 24 ساعة من دلوقتي." },
         { "en": "Do you want me to cancel the request?", "ar": "تحب ألغي الطلب؟", "pos": "جملة", "ex": "Do you want me to cancel the request or keep it?", "exAr": "تحب ألغي الطلب ولا أخليه؟" },
         { "en": "I will follow up on this case myself.", "ar": "هتابع الحالة دي بنفسي.", "pos": "جملة", "ex": "I will follow up on this case myself and call you.", "exAr": "هتابع الحالة دي بنفسي وأكلمك." },
         { "en": "Could you give me another number to reach you?", "ar": "ممكن رقم تاني أوصلك عليه؟", "pos": "جملة", "ex": "Could you give me another number to reach you on?", "exAr": "ممكن رقم تاني أوصلك عليه؟" },
-        { "en": "The offer ends at the end of the month.", "ar": "العرض بينتهي آخر الشهر.", "pos": "جملة", "ex": "The offer ends at the end of the month, do you want it?", "exAr": "العرض بينتهي آخر الشهر، تحبه؟" },
+        { "en": "The offer ends at the end of the month.", "ar": "العرض بينتهي آخر الشهر.", "pos": "جملة", "ex": "The offer ends at the end of the month, do you want it?", "exAr": "ينتهي العرض في نهاية الشهر، هل تريده؟" },
         { "en": "Your balance will be updated after the payment.", "ar": "رصيدك هيتحدث بعد الدفع.", "pos": "جملة", "ex": "Your balance will be updated after the payment today.", "exAr": "رصيدك هيتحدث بعد الدفع النهارده." },
       ]
   },
@@ -1237,11 +1237,11 @@ window.HAFEZ_DECKS = [
     cards: [
       { en: "achieve", ar: "يحقق", pos: "فعل", ex: "You can achieve your goals with patience.", exAr: "تقدر تحقق أهدافك بالصبر." },
       { en: "advice", ar: "نصيحة", pos: "اسم", ex: "My father gave me good advice.", exAr: "والدي اداني نصيحة كويسة." },
-      { en: "allow", ar: "يسمح", pos: "فعل", ex: "They allow visitors until nine.", exAr: "بيسمحوا بالزيارة لحد الساعة تسعة." },
-      { en: "appear", ar: "يظهر", pos: "فعل", ex: "He appears calm, but he is nervous.", exAr: "بيظهر هادي لكنه متوتر." },
+      { en: "allow", ar: "يسمح", pos: "فعل", ex: "They allow visitors until nine.", exAr: "يسمحون بالزيارة حتى الساعة التاسعة." },
+      { en: "appear", ar: "يظهر", pos: "فعل", ex: "He appears calm, but he is nervous.", exAr: "يبدو هادئًا، لكنه متوتر." },
       { en: "apply", ar: "يقدّم / يطبّق", pos: "فعل", ex: "I will apply for the job tomorrow.", exAr: "هقدم على الشغل بكرة." },
       { en: "avoid", ar: "يتجنب", pos: "فعل", ex: "Avoid the traffic by leaving early.", exAr: "تجنب الزحمة واخرج بدري." },
-      { en: "belong", ar: "ينتمي", pos: "فعل", ex: "This book belongs to my sister.", exAr: "الكتاب ده بتاع أختي." },
+      { en: "belong", ar: "ينتمي", pos: "فعل", ex: "This book belongs to my sister.", exAr: "هذا الكتاب ملك لأختي." },
       { en: "benefit", ar: "فايدة / يستفيد", pos: "اسم", ex: "Exercise has many benefits.", exAr: "الرياضة ليها فوايد كتير." },
       { en: "borrow", ar: "يستلف", pos: "فعل", ex: "Can I borrow your pen?", exAr: "ممكن أستلف قلمك؟" },
       { en: "brave", ar: "شجاع", pos: "صفة", ex: "The brave firefighter saved the child.", exAr: "رجل الإطفاء الشجاع أنقذ الطفل." },
@@ -1250,7 +1250,7 @@ window.HAFEZ_DECKS = [
       { en: "complain", ar: "يشتكي", pos: "فعل", ex: "Guests complained about the noise.", exAr: "النزلاء اشتكوا من الدوشة." },
       { en: "confident", ar: "واثق", pos: "صفة", ex: "Be confident when you speak.", exAr: "خليك واثق وانت بتتكلم." },
       { en: "decision", ar: "قرار", pos: "اسم", ex: "It was a difficult decision.", exAr: "كان قرار صعب." },
-      { en: "deliver", ar: "يوصّل / يسلّم", pos: "فعل", ex: "They deliver food in thirty minutes.", exAr: "بيوصلوا الأكل في نص ساعة." }
+      { en: "deliver", ar: "يوصّل / يسلّم", pos: "فعل", ex: "They deliver food in thirty minutes.", exAr: "يوصّلون الطعام في ثلاثين دقيقة." }
     ]
   },
   {
@@ -1300,14 +1300,14 @@ window.HAFEZ_DECKS = [
         "ar": "قرض",
         "pos": "اسم",
         "ex": "He took a loan to buy a flat.",
-        "exAr": "خد قرض عشان يشتري شقة."
+        "exAr": "أخذ قرضًا ليشتري شقة."
       },
       {
         "en": "debt",
         "ar": "دين",
         "pos": "اسم",
         "ex": "I want to pay my debts this year.",
-        "exAr": "عايز أسدد ديوني السنة دي."
+        "exAr": "أريد سداد ديوني هذا العام."
       },
       {
         "en": "size",
@@ -1335,14 +1335,14 @@ window.HAFEZ_DECKS = [
         "ar": "طلب",
         "pos": "اسم",
         "ex": "I want to cancel my order.",
-        "exAr": "عايز ألغي طلبي."
+        "exAr": "أريد إلغاء طلبي."
       },
       {
         "en": "delivery",
         "ar": "توصيل",
         "pos": "اسم",
         "ex": "Delivery takes three days.",
-        "exAr": "التوصيل بياخد تلات أيام."
+        "exAr": "يستغرق التوصيل ثلاثة أيام."
       },
       {
         "en": "cart",
@@ -1426,7 +1426,7 @@ window.HAFEZ_DECKS = [
         { "en": "cost", "ar": "كلّف", "pos": "فعل", "ex": "This shirt cost me a lot.", "exAr": "القميص ده كلّفني كتير."},
         { "en": "rent", "ar": "إستأجر", "pos": "فعل", "ex": "I rent a small apartment.", "exAr": "أنا مستأجر شقة صغيرة."},
         { "en": "insurance", "ar": "تأمين", "pos": "اسم", "ex": "Do you have insurance?", "exAr": "عندك تأمين؟"},
-        { "en": "pension", "ar": "معاش", "pos": "اسم", "ex": "My father takes a pension.", "exAr": "أبويا بياخد معاش."},
+        { "en": "pension", "ar": "معاش", "pos": "اسم", "ex": "My father takes a pension.", "exAr": "يتقاضى أبي معاشًا."},
         { "en": "signature", "ar": "إمضاء", "pos": "اسم", "ex": "I need your signature here.", "exAr": "محتاج إمضائك هنا."},
       ]
   },
@@ -1519,7 +1519,7 @@ window.HAFEZ_DECKS = [
         "ar": "غير متصل (أوفلاين)",
         "pos": "صفة",
         "ex": "The app also works offline.",
-        "exAr": "التطبيق بيشتغل أوفلاين كمان."
+        "exAr": "يعمل التطبيق دون اتصال أيضًا."
       },
       {
         "en": "signal",
@@ -1640,7 +1640,7 @@ window.HAFEZ_DECKS = [
         "ex": "The printer is out of paper.",
         "exAr": "الطابعة خلص منها الورق."
       },
-        { "en": "phone", "ar": "تليفون", "pos": "اسم", "ex": "My phone is charging.", "exAr": "تليفوني بيشحن."},
+        { "en": "phone", "ar": "تليفون", "pos": "اسم", "ex": "My phone is charging.", "exAr": "هاتفي يُشحن."},
       ]
   },
   {
@@ -1746,7 +1746,7 @@ window.HAFEZ_DECKS = [
         "ar": "صبور",
         "pos": "صفة",
         "ex": "You need to be patient with kids.",
-        "exAr": "لازم تبقى صبور مع الأطفال."
+        "exAr": "عليك أن تكون صبورًا مع الأطفال."
       },
       {
         "en": "polite",
@@ -1858,7 +1858,7 @@ window.HAFEZ_DECKS = [
         "ar": "يأمل",
         "pos": "فعل",
         "ex": "I hope you feel better soon.",
-        "exAr": "أتمنى تبقى أحسن قريب."
+        "exAr": "أرجو أن تتحسن قريبًا."
       },
       {
         "en": "miss",
@@ -1911,21 +1911,21 @@ window.HAFEZ_DECKS = [
         "ar": "لذلك",
         "pos": "رابط",
         "ex": "It was closed, therefore we left.",
-        "exAr": "كان مقفول، علشان كده مشينا."
+        "exAr": "كان مغلقًا، لذلك غادرنا."
       },
       {
         "en": "besides",
         "ar": "علاوة على ذلك",
         "pos": "رابط",
         "ex": "Besides, it is too far.",
-        "exAr": "وبعدين، هو بعيد أوي."
+        "exAr": "علاوة على ذلك، هو بعيد جدًا."
       },
       {
         "en": "instead",
         "ar": "بدلًا من",
         "pos": "ظرف",
         "ex": "We took a taxi instead.",
-        "exAr": "خدنا تاكسي بدل كده."
+        "exAr": "أخذنا سيارة أجرة بدلًا من ذلك."
       },
       {
         "en": "instead of",
@@ -2065,7 +2065,7 @@ window.HAFEZ_DECKS = [
         "ar": "حتى الآن",
         "pos": "ظرف",
         "ex": "Have you finished yet?",
-        "exAr": "خلصت لسه؟"
+        "exAr": "هل انتهيت بعد؟"
       },
       {
         "en": "just",
@@ -2086,7 +2086,7 @@ window.HAFEZ_DECKS = [
         "ar": "أكثر من اللازم",
         "pos": "ظرف",
         "ex": "This coffee is too hot.",
-        "exAr": "القهوة دي سخنة أوي."
+        "exAr": "هذه القهوة ساخنة أكثر من اللازم."
       },
       {
         "en": "enough",
@@ -2138,14 +2138,14 @@ window.HAFEZ_DECKS = [
         "ar": "متحف",
         "pos": "اسم",
         "ex": "The museum opens at nine.",
-        "exAr": "المتحف بيفتح الساعة تسعة."
+        "exAr": "يفتح المتحف الساعة التاسعة."
       },
       {
         "en": "gym",
         "ar": "جيم",
         "pos": "اسم",
         "ex": "He goes to the gym every evening.",
-        "exAr": "بيروح الجيم كل مساء."
+        "exAr": "يذهب إلى صالة رياضية كل مساء."
       },
       {
         "en": "restaurant",
@@ -2173,7 +2173,7 @@ window.HAFEZ_DECKS = [
         "ar": "مصنع",
         "pos": "اسم",
         "ex": "My uncle works in a factory.",
-        "exAr": "عمي بيشتغل في مصنع."
+        "exAr": "يعمل عمي في مصنع."
       },
       {
         "en": "river",
