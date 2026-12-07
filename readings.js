@@ -358,7 +358,80 @@ window.HAFEZ_READINGS = [
   ph: {"move on": "يمشي"}, g: {"already": "من قبل", "left": "ساب", "cannot": "مش قادر"}, en: ["\"I have decided to move on,\" I said, and slid the envelope across the desk. My manager did not open it. \"Is it the money?\" she asked. \"Partly,\" I admitted. \"Mostly it is the fact that I have been doing two jobs since March and only one of them is in my title.\" She nodded slowly, which surprised me. \"I suspected as much. I cannot promise you a new title before the quarter ends, but I can promise that the work will be shared.\" I told her I had already signed elsewhere. She looked disappointed rather than angry, and asked me to write down everything I knew about the accounts before I left."], ar: ["قلت: «قررت أمشي»، وزحلقت الظرف على المكتب. مديرتي مفتحتهوش. سألت: «الفلوس؟» قلت بصراحة: «جزء منها. لكن الأكتر إنني بشتغل شغلتين من مارس، وواحدة بس منهم في مسمّاي الوظيفي.» أومات براسها ببطء، وده فاجأني. «كنت شاكّة. مش أقدر أوعدك بمسمّى جديد قبل ما الربع يخلص، بس أقدر أوعدك إن الشغل هيتوزّع.» قلت لها إني وقّعت في مكان تاني خلاص. بانت عليها خيبة أمل مش غضب، وطلبت مني أكتب كل حاجة أعرفها عن الحسابات قبل ما أمشي."] ,
   "units": [["\"I have decided to move on,\" I said, and slid the envelope across the desk.", "قلت: «قررت أمشي»، وزحلقت الظرف على المكتب."], ["My manager did not open it.", "مديرتي مفتحتهوش."], ["\"Is it the money?\" she asked.", "سألت: «الفلوس؟»"], ["\"Partly,\" I admitted.", "قلت بصراحة: «جزء منها."], ["\"Mostly it is the fact that I have been doing two jobs since March and only one of them is in my title.\"", "لكن الأكتر إنني بشتغل شغلتين من مارس، وواحدة بس منهم في مسمّاي الوظيفي.»"], ["She nodded slowly, which surprised me.", "أومات براسها ببطء، وده فاجأني."], ["\"I suspected as much.", "«كنت شاكّة."], ["I cannot promise you a new title before the quarter ends, but I can promise that the work will be shared.\"", "مش أقدر أوعدك بمسمّى جديد قبل ما الربع يخلص، بس أقدر أوعدك إن الشغل هيتوزّع.»"], ["I told her I had already signed elsewhere.", "قلت لها إني وقّعت في مكان تاني خلاص."], ["She looked disappointed rather than angry, and asked me to write down everything I knew about the accounts before I left.", "بانت عليها خيبة أمل مش غضب، وطلبت مني أكتب كل حاجة أعرفها عن الحسابات قبل ما أمشي."]]},
   { id: "c1-grievance-hearing", level: "C1", titleAr: "جلسة التظلّم", titleEn: "The Grievance Hearing", mins: 4, g: {"applied": "تطبّق", "left": "ساب", "little": "قليل", "within": "خلال", "else": "تاني", "grievance": "تظلّم"}, en: ["The contract stipulates that any grievance must be raised within ten working days, so the first thing the panel asked was why mine had taken three weeks. I explained that I had been waiting for a written statement from a colleague who had since left the company. The chair nodded and said the delay did not make my case any weaker, though it did make the evidence harder to gather. Her deputy wanted to know what outcome I expected. I said I was not asking for punishment, only for the policy to be applied the same way it had been applied to everyone else. They agreed to review the records and promised a written answer by Friday, which did little to mitigate my worry that nothing would change."], ar: ["العقد بينصّ إن أي تظلّم لازم يتقدّم خلال عشرة أيام عمل، فأول حاجة سألت عنها اللجنة هي ليه بتاعي أخد تلات أسابيع. شرحت إني كنت مستني إفادة مكتوبة من زميل ساب الشركة بعدها. أومات الرئيس وقال إن التأخير مش بيخلي القضية أضعف، بس بيصعّب جمع الأدلة. نايبها سأل أنا متوقع إيه نتيجة. قلت إني مش طالب عقاب، بس إن السياسة تتطبّق بنفس الطريقة اللي اتطبّقت بيها على أي حد تاني. وافقوا يراجعوا السجلات ووعدوا بردّ مكتوب يوم الجمعة، وده ما خفّفش قلقلي إن مفيش حاجة هتتغير."] ,
-  "units": [["The contract stipulates that any grievance must be raised within ten working days, so the first thing the panel asked was why mine had taken three weeks.", "العقد بينصّ إن أي تظلّم لازم يتقدّم خلال عشرة أيام عمل، فأول حاجة سألت عنها اللجنة هي ليه بتاعي أخد تلات أسابيع."], ["I explained that I had been waiting for a written statement from a colleague who had since left the company.", "شرحت إني كنت مستني إفادة مكتوبة من زميل ساب الشركة بعدها."], ["The chair nodded and said the delay did not make my case any weaker, though it did make the evidence harder to gather.", "أومات الرئيس وقال إن التأخير مش بيخلي القضية أضعف، بس بيصعّب جمع الأدلة."], ["Her deputy wanted to know what outcome I expected.", "نايبها سأل أنا متوقع إيه نتيجة."], ["I said I was not asking for punishment, only for the policy to be applied the same way it had been applied to everyone else.", "قلت إني مش طالب عقاب، بس إن السياسة تتطبّق بنفس الطريقة اللي اتطبّقت بيها على أي حد تاني."], ["They agreed to review the records and promised a written answer by Friday, which did little to mitigate my worry that nothing would change.", "وافقوا يراجعوا السجلات ووعدوا بردّ مكتوب يوم الجمعة، وده ما خفّفش قلقلي إن مفيش حاجة هتتغير."]]}
+  "units": [["The contract stipulates that any grievance must be raised within ten working days, so the first thing the panel asked was why mine had taken three weeks.", "العقد بينصّ إن أي تظلّم لازم يتقدّم خلال عشرة أيام عمل، فأول حاجة سألت عنها اللجنة هي ليه بتاعي أخد تلات أسابيع."], ["I explained that I had been waiting for a written statement from a colleague who had since left the company.", "شرحت إني كنت مستني إفادة مكتوبة من زميل ساب الشركة بعدها."], ["The chair nodded and said the delay did not make my case any weaker, though it did make the evidence harder to gather.", "أومات الرئيس وقال إن التأخير مش بيخلي القضية أضعف، بس بيصعّب جمع الأدلة."], ["Her deputy wanted to know what outcome I expected.", "نايبها سأل أنا متوقع إيه نتيجة."], ["I said I was not asking for punishment, only for the policy to be applied the same way it had been applied to everyone else.", "قلت إني مش طالب عقاب، بس إن السياسة تتطبّق بنفس الطريقة اللي اتطبّقت بيها على أي حد تاني."], ["They agreed to review the records and promised a written answer by Friday, which did little to mitigate my worry that nothing would change.", "وافقوا يراجعوا السجلات ووعدوا بردّ مكتوب يوم الجمعة، وده ما خفّفش قلقلي إن مفيش حاجة هتتغير."]]},
+ {
+  "id": "a2-cold-morning",
+  "level": "A2",
+  "titleAr": "صباح بارد",
+  "titleEn": "A Cold Morning",
+  "mins": 2,
+  "ph": {"get up": "نهض", "put on": "لبس", "take off": "خلع"},
+  "en": [
+   "I get up at six every morning, even in winter.",
+   "The flat is cold, so I put on a thick jumper before I open the window.",
+   "My sister puts on the kettle and we drink tea in the kitchen.",
+   "When I come home in the evening, I take off my shoes at the door.",
+   "Last night I took off my coat and hung it behind the door.",
+   "In summer I get up earlier, because the sun wakes me before seven."
+  ],
+  "ar": [
+   "أقوم الساعة ستة كل صباح، حتى في الشتا.",
+   "الشقة برد، فبلبس بلوفر تخين قبل ما أفتح الشباك.",
+   "أختي بتحط البراد ونشرب شاي في المطبخ.",
+   "لما أرجع البيت بالليل، بخلع جزمي عند الباب.",
+   "امبارح بالليل خلعت بالطو وعلّقته ورا الباب.",
+   "في الصيف أقوم بدري أكتر، لأن الشمس بتصحّيني قبل سبعة."
+  ]
+ },
+ {
+  "id": "b1-neighbour-cat",
+  "level": "B1",
+  "titleAr": "قطة الجيران",
+  "titleEn": "The Neighbour's Cat",
+  "mins": 2,
+  "ph": {"look after": "اعتنى", "give up": "استسلم"},
+  "en": [
+   "My neighbour asked me to look after her cat for two weeks while she travelled.",
+   "The cat is old and needs medicine twice a day.",
+   "After the first night I wanted to give up, because she cried at the door for hours.",
+   "I read the note again and saw that the cat was deaf, so the noise outside scared her.",
+   "I sat with her on the floor until she slept, and after that she followed me everywhere.",
+   "By the end of the two weeks I did not want to give her back."
+  ],
+  "ar": [
+   "جارتي طلبت مني أعتنى بقطتها أسبوعين وهي مسافرة.",
+   "القطة عجوزة ومحتاجة دوا مرتين في اليوم.",
+   "بعد أول ليلة كنت عايز أستسلم، لأنها عيّطت عند الباب ساعات.",
+   "قريت الورقة تاني وشفت إن القطة طرشانة، فالدنيا اللي برّه كانت بتخوّفها.",
+   "قعدت معاها على الأرض لحد ما نامت، وبعد كده بقت تتبعني في كل حتة.",
+   "في آخر الأسبوعين مكنتش عايز أرجّعها."
+  ]
+ }
+ ,
+ {
+  "id": "b1-carry-on",
+  "level": "B1",
+  "titleAr": "الكورس بالليل",
+  "titleEn": "Carrying On",
+  "mins": 2,
+  "ph": {"carry on": "يستمر"},
+  "en": [
+   "I started an English course in September, but work became busy in October.",
+   "I wanted to stop, but my teacher told me to carry on with two lessons a week.",
+   "I carry on with the course even on the days when I am tired.",
+   "On those days I do only ten minutes, and that is enough.",
+   "In December I finished the first level, and I decided to carry on to the next one.",
+   "Now I read one short text every night before I sleep."
+  ],
+  "ar": [
+   "بدأت كورس إنجليزي في سبتمبر، بس الشغل زحم في أكتوبر.",
+   "كنت عايز أوقف، بس المدرّس قالي أستمر بدرسين في الأسبوع.",
+   "بستمر في الكورس حتى في الأيام اللي بكون فيها تعبان.",
+   "في الأيام دي بعمل عشر دقايق بس، وده كفاية.",
+   "في ديسمبر خلصت المستوى الأول، وقررت أستمر للمستوى اللي بعده.",
+   "دلوقتي بقرا نص قصير كل ليلة قبل ما أنام."
+  ]
+ }
 ];
 
 window.HAFEZ_GLOSSARY = {
