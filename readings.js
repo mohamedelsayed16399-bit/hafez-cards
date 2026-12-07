@@ -779,4 +779,9 @@ window.HAFEZ_GLOSSARY = {
   "himself": "نفسه",
   "cannot": "مش قادر / مش ممكن",
   "till": "لحد / لغاية",
+  "darling": "حبيب",
+  "goodbye": "مع السلامة",
+  "marry": "اتجوّز / يتزوج",
+  "forgive": "اتسامح / يسامح",
+  "gentlemen": "الرجل المحترم (جمع gentleman)",
 };
