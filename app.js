@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.31.0';
+  var APP_VERSION = '2.32.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -429,7 +429,7 @@
       '<div class="done-stats" style="margin:6px 0 14px">' +
       '<div class="dstat2"><b>' + Tf.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + Tf.right + '</b><small>صح</small></div>' +
-      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل نتيجة</small></div>' +
+      bestCard(S.games.tf.best, isBest, 'أفضل نتيجة') +
       '</div>' +
       (Tf.missed.length ? '<button class="btn primary big" id="tfMiss">راجع غلطاتك (' + Tf.missed.length + ')</button>' : '') +
       shareBtnHtml('سريع أو خطأ', Tf.score, Tf.right, 0) +
@@ -613,6 +613,11 @@
     document.body.removeChild(ta);
   }
   var SHARE_URL = 'https://mohamedelsayed16399-bit.github.io/hafez-cards/';
+  function bestCard(best, isBest, label) {
+    return '<div class="dstat2"><b>' + best + '</b><small>' + (label || 'أفضل نتيجة') + '</small>' +
+      (isBest ? '<i style="display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--accent);margin-top:2px">🎉 رقم جديد</i>' : '') +
+      '</div>';
+  }
   function shareBtnHtml(name, score, right, total) {
     return '<button class="btn big" data-share="1" data-game="' + esc(name) + '" data-score="' + (score || 0) +
       '" data-right="' + (right || 0) + '" data-total="' + (total || 0) + '"' +
@@ -675,9 +680,7 @@
       '<div class="q-prompt-label" style="margin-bottom:18px">نقطة</div>' +
       '<div class="done-stats" style="margin:6px 0 14px">' +
       '<div class="dstat2"><b>' + Scr.right + '/' + Math.min(Scr.total, Scr.items.length) + '</b><small>صح من أول مرة</small></div>' +
-      (isBest
-        ? '<div class="dstat2"><b>🏆</b><small>رقم قياسي جديد</small></div>'
-        : '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل نتيجة</small></div>') +
+      bestCard(S.games.scramble.best, isBest, 'أفضل نتيجة') +
       '</div>' +
       shareBtnHtml('رتّب الحروف', Scr.score, Scr.right, Math.min(Scr.total, Scr.items.length)) +
       (Scr.missed.length ? '<button class="btn primary big" id="scrMiss">راجع غلطاتك (' + Scr.missed.length + ')</button>' : '') +
@@ -1467,7 +1470,7 @@
     $('#quizTimer').parentNode.style.display = 'none';
     $('#quizFoot').innerHTML =
       '<div class="done-stats" style="margin:6px 0 14px">' +
-      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل نتيجة</small></div>' +
+      bestCard(gBest, isBest, 'أفضل نتيجة') +
       '<div class="dstat2"><b>' + Qz.right + '/' + total + '</b><small>صح</small></div>' +
       '<div class="dstat2"><b>' + acc + '%</b><small>دقة</small></div>' +
       '</div>' +
@@ -1549,7 +1552,7 @@
       '<div class="done-stats" style="margin:10px 0 14px">' +
       '<div class="dstat2"><b>' + secs + ' ث</b><small>الوقت</small></div>' +
       '<div class="dstat2"><b>' + Mt.moves + '</b><small>حركات</small></div>' +
-      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل</small></div>' +
+      bestCard(S.games.match.best, isBest, 'أفضل') +
       '</div>' +
       shareBtnHtml('لعبة المطابقة', score, Mt.matches, 0) +
       '<button class="btn primary big" id="matchAgain">لعبة جديدة</button>' +
@@ -1633,7 +1636,7 @@
       '<div class="done-stats" style="margin:10px 0 14px">' +
       '<div class="dstat2"><b>' + Ty.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>كلمة</small></div>' +
-      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل</small></div>' +
+      bestCard(S.games.type.best, isBest, 'أفضل') +
       '</div>' +
       shareBtnHtml('اكتب الكلمة', Ty.score, 0, total) +
       '<button class="btn primary big" id="typeAgain">جولة جديدة</button>' +
@@ -2373,7 +2376,7 @@
       '<div class="done-stats" style="margin:10px 0 14px">' +
       '<div class="dstat2"><b>' + Ls.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>كلمة</small></div>' +
-      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل</small></div>' +
+      bestCard(S.games.listen.best, isBest, 'أفضل') +
       '</div>' +
       shareBtnHtml('اسمع واكتب', Ls.score, 0, total) +
       '<button class="btn primary big" id="listenAgain">جولة جديدة</button>' +
@@ -2742,7 +2745,7 @@
       '<div class="done-stats" style="margin:10px 0 14px">' +
       '<div class="dstat2"><b>' + Bd.score + '</b><small>نقطة</small></div>' +
       '<div class="dstat2"><b>' + total + '</b><small>جملة</small></div>' +
-      '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل</small></div>' +
+      bestCard(S.games.build.best, isBest, 'أفضل') +
       '</div>' +
       shareBtnHtml('رتّب الجملة', Bd.score, 0, total) +
       '<button class="btn primary big" id="buildAgain">جولة جديدة</button>' +
