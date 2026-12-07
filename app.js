@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.20.0';
+  var APP_VERSION = '2.21.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -625,6 +625,15 @@
     });
     $('#deckReviewBtn').onclick = function () { startSession([d.id], { onlyNew: false }); };
     $('#deckNewBtn').onclick = function () { startSession([d.id], { onlyNew: true }); };
+    var dqb = $('#deckQuizBtn');
+    if (dqb) {
+      var qpool = cardsOf([d.id]);
+      var canQuiz = qpool.length >= 6;
+      dqb.disabled = !canQuiz;
+      dqb.style.opacity = canQuiz ? '1' : '.45';
+      dqb.textContent = canQuiz ? ('اختبرني في الحزمة · ' + Math.min(10, qpool.length) + ' سؤال') : 'الحزمة صغيرة على الاختبار';
+      dqb.onclick = function () { startQuiz(shuffle(qpool).slice(0, 10)); };
+    }
   }
   function renderCardRows() {
     var d = getDeck(deckCtx.id);
@@ -1052,10 +1061,10 @@
     show('quiz', { keepSession: true, render: false });
     renderQuizQuestion();
   }
-  function startQuiz() {
-    var qs = buildQuestions(10);
+  function startQuiz(poolOverride) {
+    var qs = buildQuestions(10, poolOverride);
     if (!qs.length) { toast('محتاج كلمات أكتر الأول'); return; }
-    Qz = { items: qs, i: 0, score: 0, combo: 1, left: 12, timer: null, locked: false, right: 0, missed: [] };
+    Qz = { items: qs, i: 0, score: 0, combo: 1, left: 12, timer: null, locked: false, right: 0, missed: [], deckQuiz: poolOverride ? true : false };
     show('quiz', { keepSession: true, render: false });
     renderQuizQuestion();
   }
@@ -1138,7 +1147,7 @@
     if (Qz.daily) { S.daily = { day: dayKey(), score: Qz.score, right: Qz.right }; addXp(40); }
     save();
     show('quiz', { keepSession: true, render: false });
-    $('#quizDir').textContent = Qz.daily ? 'نتيجة تحدي اليوم' : 'نتيجة الاختبار';
+    $('#quizDir').textContent = Qz.daily ? 'نتيجة تحدي اليوم' : (Qz.deckQuiz ? 'نتيجة اختبار الحزمة' : 'نتيجة الاختبار');
     $('#quizPrompt').textContent = Qz.score + ' نقطة';
     $('#quizPrompt').className = 'q-prompt';
     $('#quizOptions').innerHTML = '';

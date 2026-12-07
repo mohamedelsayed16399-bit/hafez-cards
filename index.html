@@ -23,6 +23,8 @@
     .miss-card .miss-body small{font-size:12px;color:var(--muted);line-height:1.45}
     .miss-card .miss-go{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#FF9B9B;flex:0 0 auto}
     .miss-card .miss-go b{font-size:19px;line-height:1}
+    .deck-actions{flex-wrap:wrap}
+    .deck-actions #deckQuizBtn{flex:1 0 100%;margin-top:8px;order:3;min-height:48px}
   </style>
 </head>
 <body>
@@ -157,6 +159,7 @@
       <div class="deck-actions">
         <button class="btn primary" id="deckReviewBtn">راجع المستحق</button>
         <button class="btn ghost" id="deckNewBtn">تعلّم جديد</button>
+        <button class="btn ghost" id="deckQuizBtn">اختبرني في الحزمة</button>
       </div>
       <div class="search-row">
         <input id="deckSearch" class="input" type="search" placeholder="ابحث في الحزمة…" autocomplete="off">
