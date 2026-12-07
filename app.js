@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.4';
+  var APP_VERSION = '2.38.5';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -73,10 +73,15 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
+  // كلمات بذيئة: تظهر في القراءة بوسم «(بذيء)»، ومبتدخلش كروت مراجعة ولا اختبار
+  var PROFANE = { bastard: 1, motherfucker: 1, shit: 1, fuck: 1, fucking: 1, fucked: 1, asshole: 1, bitch: 1, dick: 1,
+    cock: 1, whore: 1, slut: 1, prick: 1, wanker: 1, bugger: 1, bullshit: 1, crap: 1, piss: 1, goddamn: 1, screw: 1,
+    cunt: 1, douchebag: 1, jackass: 1, dumbass: 1, nigger: 1, faggot: 1, retard: 1 };
+  function isProfane(en) { return !!PROFANE[String(en || '').toLowerCase().trim()]; }
   function allCards() {
     var out = [];
     allDecks().forEach(function (d) { out = out.concat(d.cards); });
-    return out;
+    return out.filter(function (c) { return !isProfane(c.en); });
   }
   var CARD_MAP = {};
   function cardIndex() {
