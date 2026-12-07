@@ -5,8 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.37.2';
-  var PENDING_FN = ["be", "are", "as", "an", "which", "am", "over", "into", "such", "through", "each", "under", "ebay", "those", "within", "dvd", "between", "own", "without", "another", "shall", "second", "against", "below", "above", "might", "rss", "once", "faq", "upon", "done", "either", "via", "else", "golf", "none", "among"];
+  var APP_VERSION = '2.37.3';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2004,8 +2003,6 @@
       'الحزم: ' + BUILTIN.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كارت للمذاكرة · حِزمك الخاصة: ' +
       S.customDecks.reduce(function (a, d) { return a + d.cards.length; }, 0) + ' كارت<br>' +
       'قاموس الضغط: ' + dictSize() + ' كلمة<br>' +
-      'لسه ' + PENDING_FN.length + ' كلمة من أعلى 1000 مش متسجلة ومحتاجة مراجعة يدوية قبل ما تتدخل القاموس.<br>' +
-      '<div dir="ltr" style="opacity:.75;margin:4px 0">' + PENDING_FN.join(', ') + '</div>' +
       'قاموس الضغط مبني على <a href="https://freedict.org/" target="_blank" rel="noopener">FreeDict English–Arabic</a> (GPL) ' +
       'و<a href="https://www.lisaanmasry.org/" target="_blank" rel="noopener">lisaanmasry.org</a>.';
   }
