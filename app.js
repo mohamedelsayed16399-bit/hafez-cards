@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.35';
+  var APP_VERSION = '2.38.36';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -1409,13 +1409,7 @@
     };
     return f(a) === f(b);
   }
-  // الفراغ بعدد حروف الإجابة — إشارة طبيعية للمتعلم
-  function blankMask(word) {
-    return String(word).split(/\s+/).map(function (w) {
-      var n = Math.max(3, Math.min(16, w.replace(/[^A-Za-z']/g, '').length));
-      return new Array(n + 1).join('_');
-    }).join(' ');
-  }
+  function letterLen(s) { return String(s || '').replace(/[^A-Za-z']/g, '').length; }
   function buildBlankQuestions(n) {
     var pool = shuffle(gamePool()).filter(function (c) {
       if (!c.ex || c.en.length < 3) return false;
@@ -1426,10 +1420,19 @@
     for (var i = 0; i < pool.length && qs.length < n; i++) {
       var c = pool[i];
       var re2 = new RegExp('\\b' + c.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?\\b', 'i');
-      var blanked = c.ex.replace(re2, blankMask(c.en));
+      var blanked = c.ex.replace(re2, '______');
       if (blanked === c.ex) continue;
       var others = shuffle(cardsOf([c.deck]).filter(function (x) { return x.id !== c.id && x.en && x.en !== c.en; }));
+      // لازم خيار تاني بنفس عدد حروف الإجابة، عشان عدد الحروف ما يبقاش هو الإجابة
+      var need = letterLen(c.en);
+      var sameLen = others.filter(function (x) { return !sameWordForm(x.en, c.en) && letterLen(x.en) === need; });
+      if (!sameLen.length) {
+        sameLen = shuffle(gamePool()).filter(function (x) {
+          return x.id !== c.id && x.en && x.en !== c.en && !sameWordForm(x.en, c.en) && letterLen(x.en) === need;
+        });
+      }
       var opts = [];
+      if (sameLen.length) opts.push(sameLen[0].en);
       for (var k = 0; k < others.length && opts.length < 3; k++) {
         if (sameWordForm(others[k].en, c.en)) continue;
         if (opts.indexOf(others[k].en) < 0) opts.push(others[k].en);
