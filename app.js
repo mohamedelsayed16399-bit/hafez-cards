@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.1';
+  var APP_VERSION = '2.38.2';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2560,6 +2560,31 @@
     hideWordPop();
   }
   var LEMMA_IRR = { would: 'will', could: 'can', should: 'shall', went: 'go', gone: 'go', had: 'have', has: 'have', got: 'get', was: 'be', were: 'be', been: 'be', am: 'be', is: 'be', are: 'be', said: 'say', told: 'tell', gave: 'give', took: 'take', made: 'make', came: 'come', did: 'do', does: 'do', felt: 'feel', left: 'leave', lost: 'lose', paid: 'pay', ran: 'run', sat: 'sit', spoke: 'speak', stood: 'stand', thought: 'think', wrote: 'write', broke: 'break', broken: 'break', ate: 'eat', drank: 'drink', bought: 'buy', brought: 'bring', found: 'find', held: 'hold', kept: 'keep', sent: 'send', spent: 'spend', taught: 'teach', understood: 'understand', wore: 'wear', won: 'win', put: 'put', children:'child', men:'man', women:'woman', feet:'foot', teeth:'tooth', mice:'mouse', geese:'goose', people:'person', better:'good', best:'good', worse:'bad', worst:'bad', "won't":'will', "can't":'can', "don't":'do', "doesn't":'do', "didn't":'do', "isn't":'be', "aren't":'be', "wasn't":'be', "weren't":'be', "hasn't":'have', "haven't":'have', "hadn't":'have', "couldn't":'can', "wouldn't":'will', "shouldn't":'shall', "mustn't":'must', "needn't":'need', "let's":'let', "it's":'it', "that's":'that', "there's":'there', "here's":'here', "what's":'what', "where's":'where', "who's":'who', "how's":'how', "i'm":'be', "i've":'have', "i'll":'will', "i'd":'would', "you're":'be', "we're":'be', "they're":'be', "you've":'have', "we've":'have', "they've":'have', "you'll":'will', "we'll":'will', "they'll":'will', "you'd":'would', "we'd":'would', "they'd":'would', "he's":'he', "she's":'she', "he'd":'he', "she'd":'she', "he'll":'he', "she'll":'she', "that'll":'that' };
+  // الماضي والتالت الشاذ — الشكلين لازم يرجعوا للفعل الأصلي
+  var LEMMA_PAST = { blew:'blow', blown:'blow', eaten:'eat', forgot:'forget', forgotten:'forget', began:'begin', begun:'begin',
+    chose:'choose', chosen:'choose', drove:'drive', driven:'drive', fell:'fall', fallen:'fall', flew:'fly', flown:'fly',
+    froze:'freeze', frozen:'freeze', grew:'grow', grown:'grow', hid:'hide', hidden:'hide', knew:'know', known:'know',
+    laid:'lay', led:'lead', lent:'lend', lit:'light', meant:'mean', met:'meet', rode:'ride', ridden:'ride', rang:'ring',
+    rung:'ring', rose:'rise', risen:'rise', shook:'shake', shaken:'shake', shone:'shine', shot:'shoot', shown:'show',
+    sang:'sing', sung:'sing', sank:'sink', sunk:'sink', slept:'sleep', slid:'slide', spoken:'speak', stole:'steal',
+    stolen:'steal', stuck:'stick', struck:'strike', swore:'swear', sworn:'swear', swept:'sweep', swam:'swim', swum:'swim',
+    swung:'swing', taken:'take', tore:'tear', torn:'tear', threw:'throw', thrown:'throw', woke:'wake', woken:'wake',
+    worn:'wear', wept:'weep', written:'write', beat:'beat', beaten:'beat', bit:'bite', bitten:'bite', bled:'bleed',
+    bred:'breed', built:'build', burnt:'burn', burst:'burst', cast:'cast', caught:'catch', clung:'cling', crept:'creep',
+    dealt:'deal', dug:'dig', drew:'draw', drawn:'draw', dreamt:'dream', fed:'feed', fought:'fight', fled:'flee',
+    flung:'fling', forbade:'forbid', forbidden:'forbid', forgave:'forgive', forgiven:'forgive', ground:'grind',
+    hung:'hang', heard:'hear', hit:'hit', hurt:'hurt', knelt:'kneel', leapt:'leap', learnt:'learn', let:'let',
+    misunderstood:'misunderstand', overcame:'overcome', overslept:'oversleep', proved:'prove', proven:'prove',
+    quit:'quit', read:'read', rebuilt:'rebuild', saw:'see', seen:'see', sold:'sell', sought:'seek', sped:'speed',
+    spelt:'spell', spilt:'spill', spun:'spin', split:'split', spoilt:'spoil', spread:'spread', sprang:'spring',
+    stank:'stink', stung:'sting', strode:'stride', trod:'tread', trodden:'tread', undertook:'undertake',
+    undertaken:'undertake', underwent:'undergo', undergone:'undergo', wrung:'wring', wound:'wind', arose:'arise',
+    arisen:'arise', awoke:'awake', awoken:'awake', bore:'bear', borne:'bear', born:'bear', mistook:'mistake',
+    mistaken:'mistake', oversaw:'oversee', overseen:'oversee', repaid:'repay', rewrote:'rewrite', rewritten:'rewrite',
+    sewn:'sew', sewed:'sew', slain:'slay', slew:'slay', strove:'strive', striven:'strive', wove:'weave', woven:'weave',
+    withdrew:'withdraw', withdrawn:'withdraw', drunk:'drink', shrank:'shrink', shrunk:'shrink', stank:'stink',
+    swore:'swear', tore:'tear', undertook:'undertake', woke:'wake' };
+  for (var _lp in LEMMA_PAST) { if (!LEMMA_IRR[_lp]) LEMMA_IRR[_lp] = LEMMA_PAST[_lp]; }
   function rawLookup(k) {
     var ci = cardIndex();
     var ids = Object.keys(ci);
