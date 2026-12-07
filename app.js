@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.49';
+  var APP_VERSION = '2.38.50';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -3071,6 +3071,8 @@
         var word = w.getAttribute('data-w');
         var pi = parseInt(w.getAttribute('data-pi'), 10) || 0;
         var hit = dictResolve(word);
+        // كلمات معناها في القاموس مش زي معناها في النص ده: منعرضش معنى غلط — بنقول «مش في القاموس لسه»
+        if (hit && r.x && r.x.indexOf(String(word).toLowerCase()) >= 0) hit = null;
         // معنى خاص بالنص ده: الكلمة الواحدة ممكن تكون فعل في نص وصفة في نص تاني
         var _ov = w.getAttribute('data-ph') || (r.g && r.g[String(word).toLowerCase().replace(/'s$/, '')]);
         if (_ov) hit = { ar: _ov, base: (hit && hit.base) || null };
