@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.35.0';
+  var APP_VERSION = '2.35.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2586,8 +2586,59 @@
   function hideWordPop() {
     var el = $('#wordPop');
     if (el) el.classList.add('hidden');
+    popAnchors = null;
   }
-  function showWordPop(word, hit, sentAr) {
+  var popAnchors = null;
+  function navTopPx() {
+    var nav = document.getElementById('bottomNav');
+    return nav ? nav.getBoundingClientRect().top : window.innerHeight;
+  }
+  function placeWordPop(el, anchors, noScroll) {
+    if (!el || !anchors || !anchors.word) return;
+    el.style.bottom = 'auto';
+    el.style.top = '-9999px';
+    var ph = el.offsetHeight, gap = 10, limit = navTopPx() - 6;
+    var wr = anchors.word.getBoundingClientRect();
+    var sr = anchors.sent ? anchors.sent.getBoundingClientRect() : null;
+    var para = anchors.word.closest('p');
+    var pr = para ? para.getBoundingClientRect() : null;
+    function tryPlace(forbid) {
+      var cands = [];
+      if (sr) cands.push(sr.bottom + gap);
+      cands.push(wr.bottom + gap);
+      if (sr && sr.top - gap - ph >= 8) cands.push(sr.top - gap - ph);
+      if (wr.top - gap - ph >= 8) cands.push(wr.top - gap - ph);
+      for (var i = 0; i < cands.length; i++) {
+        var t = cands[i];
+        if (t < 8 || t + ph > limit) continue;
+        var bad = false;
+        for (var j = 0; j < forbid.length; j++) {
+          var f = forbid[j];
+          if (f && t < f.bottom && t + ph > f.top) { bad = true; break; }
+        }
+        if (!bad) { el.style.top = Math.round(t) + 'px'; return true; }
+      }
+      return false;
+    }
+    var ctrls = ['#readDone', '#readTrBtn', '#readSpeak'].map(function (sel) {
+      var n = $(sel);
+      if (!n) return null;
+      var rc = n.getBoundingClientRect();
+      return rc.height ? rc : null;
+    }).filter(Boolean);
+    var hard = [wr, sr].concat(ctrls).filter(Boolean);
+    var soft = [wr, sr, pr].concat(ctrls).filter(Boolean);
+    if (tryPlace(soft)) return;
+    if (!noScroll) {
+      var lowest = Math.max(wr.bottom, sr ? sr.bottom : wr.bottom);
+      var need = lowest + gap + ph - limit;
+      if (need > 0 && need <= 140) { window.scrollBy(0, Math.round(need + 12)); placeWordPop(el, anchors, true); return; }
+    }
+    if (tryPlace(hard)) return;
+    var fallback = Math.max(8, Math.min(limit - ph, wr.top - gap - ph));
+    el.style.top = Math.round(fallback) + 'px';
+  }
+  function showWordPop(word, hit, sentAr, wordEl) {
     var el = $('#wordPop');
     if (!el) return;
     var speakBtn = '<button class="w-speak" id="wpSpeak" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>';
@@ -2606,6 +2657,14 @@
     }
     el.innerHTML = html;
     el.classList.remove('hidden');
+    var sentEl = null;
+    if (wordEl) {
+      var p = wordEl.closest('p');
+      var ar = p && p.nextElementSibling;
+      if (ar && ar.classList.contains('read-ar') && !ar.classList.contains('hidden')) sentEl = ar;
+    }
+    popAnchors = { word: wordEl, sent: sentEl };
+    placeWordPop(el, popAnchors, false);
     var sp = $('#wpSpeak');
     if (sp) sp.onclick = function (e) { e.stopPropagation(); speak(word); };
   }
@@ -2640,7 +2699,7 @@
         var word = w.getAttribute('data-w');
         var pi = parseInt(w.getAttribute('data-pi'), 10) || 0;
         var hit = dictResolve(word);
-        showWordPop(word, hit, r.ar[pi] || '');
+        showWordPop(word, hit, r.ar[pi] || '', w);
       };
     });
     $('#readSpeak').onclick = function (e) { e.stopPropagation(); speak(r.en.join(' ')); };
@@ -2665,6 +2724,18 @@
   }
   document.addEventListener('click', function (e) {
     if (!e.target.closest('#wordPop') && !e.target.closest('#readText')) hideWordPop();
+  });
+  window.addEventListener('scroll', function () {
+    if (!popAnchors) return;
+    var el = $('#wordPop');
+    if (!el || el.classList.contains('hidden')) return;
+    placeWordPop(el, popAnchors, true);
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (!popAnchors) return;
+    var el = $('#wordPop');
+    if (!el || el.classList.contains('hidden')) return;
+    placeWordPop(el, popAnchors, true);
   });
 
 
