@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.28';
+  var APP_VERSION = '2.38.29';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -266,6 +266,14 @@
 
   /* ---------------- ui plumbing ---------------- */
   var toastTimer = null;
+  var hintTimer = null;
+  function hint(msg) {
+    var el = $('#hintBar');
+    if (!el) { toast(msg); return; }
+    el.textContent = msg; el.classList.remove('hidden');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { el.classList.add('hidden'); }, 6000);
+  }
   function toast(msg) {
     var el = $('#toast');
     el.textContent = msg; el.classList.add('on');
@@ -717,12 +725,12 @@
     if (_sp && !_sp.dataset.wired) {
       _sp.dataset.wired = '1';
       _sp.style.cursor = 'pointer';
-      _sp.onclick = function () { toast('ستريك: ' + S.streak + ' يوم متتالٍ — أفضل سلسلة: ' + S.bestStreak + ' يوم'); };
+      _sp.onclick = function () { hint('ستريك: ' + S.streak + ' يوم متتالٍ — أفضل سلسلة: ' + S.bestStreak + ' يوم'); };
     }
     if (_xp && !_xp.dataset.wired) {
       _xp.dataset.wired = '1';
       _xp.style.cursor = 'pointer';
-      _xp.onclick = function () { var l = levelInfo(); toast('المستوى ' + l.lvl + ' — ' + l.cur + '/' + l.need + ' نقطة'); };
+      _xp.onclick = function () { var l = levelInfo(); hint('المستوى ' + l.lvl + ' — ' + l.cur + '/' + l.need + ' نقطة'); };
     }
     $('#streakNum').textContent = S.streak;
     $('#lvlNum').textContent = lv.lvl;
@@ -2571,7 +2579,7 @@
     var box = $('#shareBox');
     if (!box) return;
     var ws = tappedWords(r.id);
-    var cvH = 820 + Math.max(1, ws.length) * 108 + 190;
+    var cvH = 800 + Math.max(1, ws.length) * 108 + 98;
     box.innerHTML = '<div class="share-wrap">' +
       '<div class="share-h">كارت النهارده</div>' +
       '<canvas id="shareCv" class="share-cv" width="1080" height="' + cvH + '"></canvas>' +
@@ -2650,7 +2658,7 @@
     g.fillStyle = '#FFFFFF'; g.font = '800 62px ' + fam;
     g.fillText(r.titleAr, W - 90, 605);
     g.fillStyle = 'rgba(62,233,184,.85)'; g.font = '600 30px ' + fam;
-    g.fillText(r.level + ' · ' + r.mins + ' ' + minsAr(r.mins), W - 90, 655);
+    g.fillText(r.mins + ' ' + minsAr(r.mins) + ' قراءة', W - 90, 655);
     g.fillStyle = 'rgba(233,240,246,.55)'; g.font = '600 32px ' + fam;
     g.fillText('كلمات من النص', W - 90, 740);
     var y = 800;
@@ -2670,7 +2678,7 @@
       });
     }
     g.fillStyle = 'rgba(233,240,246,.45)'; g.font = '500 28px ' + fam;
-    g.fillText('تطبيق حافظ — يشتغل من غير إنترنت', W - 90, H - 120);
+    g.fillText('تطبيق حافظ — يشتغل من غير إنترنت', W - 90, H - 90);
   }
   /* streak mirror: keeps the streak if the browser clears localStorage */
   function streakMirror() {
