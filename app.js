@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.32.1';
+  var APP_VERSION = '2.33.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -356,6 +356,7 @@
     Tf = { items: pool, i: 0, score: 0, right: 0, combo: 1, left: 30, timer: null, isTrue: true, card: null, locked: false, missed: [] };
     show('tf', { keepSession: true, render: false });
     $('#tfScore').textContent = '0';
+    var tgs2 = document.querySelector('#view-tf .g-score'); if (tgs2) tgs2.style.display = '';
     $('#tfFoot').innerHTML = '';
     var ta = document.querySelector('#view-tf .type-actions'); if (ta) ta.style.display = '';
     var lbls2 = document.querySelectorAll('#view-tf .q-prompt-label');
@@ -422,14 +423,15 @@
     save(); renderTop();
     $('#tfWord').textContent = '⏱';
     $('#tfMeaning').textContent = Tf.score + ' نقطة';
+    var tgs = document.querySelector('#view-tf .g-score'); if (tgs) tgs.style.display = 'none';
     var ta2 = document.querySelector('#view-tf .type-actions'); if (ta2) ta2.style.display = 'none';
     var lbls = document.querySelectorAll('#view-tf .q-prompt-label');
     for (var li = 0; li < lbls.length; li++) lbls[li].style.display = 'none';
     $('#tfFoot').innerHTML =
       '<div class="done-stats" style="margin:6px 0 14px">' +
-      '<div class="dstat2"><b>' + Tf.score + '</b><small>نقطة</small></div>' +
+      bestCardNoRepeat(S.games.tf.best, isBest, 'أفضل نتيجة') +
       '<div class="dstat2"><b>' + Tf.right + '</b><small>صح</small></div>' +
-      bestCard(S.games.tf.best, isBest, 'أفضل نتيجة') +
+      '<div class="dstat2"><b>' + Math.round(Tf.right / Math.max(1, Tf.i) * 100) + '%</b><small>دقة</small></div>' +
       '</div>' +
       (Tf.missed.length ? '<button class="btn primary big" id="tfMiss">راجع غلطاتك (' + Tf.missed.length + ')</button>' : '') +
       shareBtnHtml('سريع أو خطأ', Tf.score, Tf.right, 0) +
@@ -613,6 +615,14 @@
     document.body.removeChild(ta);
   }
   var SHARE_URL = 'https://mohamedelsayed16399-bit.github.io/hafez-cards/';
+  function bestCardNoRepeat(best, isBest, label) {
+    var lab = label || 'أفضل نتيجة';
+    if (isBest) {
+      return '<div class="dstat2"><b>\uD83C\uDFC6</b><small>' + lab + '</small>' +
+        '<i style="display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--accent);margin-top:2px">رقم جديد</i></div>';
+    }
+    return '<div class="dstat2"><b>' + best + '</b><small>' + lab + '</small></div>';
+  }
   function bestCard(best, isBest, label) {
     return '<div class="dstat2"><b>' + best + '</b><small>' + (label || 'أفضل نتيجة') + '</small>' +
       (isBest ? '<i style="display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--accent);margin-top:2px">🏆 رقم جديد</i>' : '') +
@@ -680,7 +690,7 @@
       '<div class="q-prompt-label" style="margin-bottom:18px">نقطة</div>' +
       '<div class="done-stats" style="margin:6px 0 14px">' +
       '<div class="dstat2"><b>' + Scr.right + '/' + Math.min(Scr.total, Scr.items.length) + '</b><small>صح من أول مرة</small></div>' +
-      bestCard(S.games.scramble.best, isBest, 'أفضل نتيجة') +
+      bestCardNoRepeat(S.games.scramble.best, isBest, 'أفضل نتيجة') +
       '</div>' +
       shareBtnHtml('رتّب الحروف', Scr.score, Scr.right, Math.min(Scr.total, Scr.items.length)) +
       (Scr.missed.length ? '<button class="btn primary big" id="scrMiss">راجع غلطاتك (' + Scr.missed.length + ')</button>' : '') +
@@ -1343,6 +1353,7 @@
     var qs = buildQuestions(10, poolOverride);
     if (!qs.length) { toast('محتاج كلمات أكتر الأول'); return; }
     Qz = { items: qs, i: 0, score: 0, combo: 1, left: 12, timer: null, locked: false, right: 0, missed: [], deckQuiz: poolOverride ? true : false };
+    var qgs2 = document.querySelector('#view-quiz .g-score'); if (qgs2) qgs2.style.display = '';
     show('quiz', { keepSession: true, render: false });
     renderQuizQuestion();
   }
@@ -1468,9 +1479,10 @@
     $('#quizPrompt').className = 'q-prompt';
     $('#quizOptions').innerHTML = '';
     $('#quizTimer').parentNode.style.display = 'none';
+    var qgs = document.querySelector('#view-quiz .g-score'); if (qgs) qgs.style.display = 'none';
     $('#quizFoot').innerHTML =
       '<div class="done-stats" style="margin:6px 0 14px">' +
-      bestCard(gBest, isBest, 'أفضل نتيجة') +
+      bestCardNoRepeat(gBest, isBest, 'أفضل نتيجة') +
       '<div class="dstat2"><b>' + Qz.right + '/' + total + '</b><small>صح</small></div>' +
       '<div class="dstat2"><b>' + acc + '%</b><small>دقة</small></div>' +
       '</div>' +
