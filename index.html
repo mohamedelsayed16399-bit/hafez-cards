@@ -25,14 +25,18 @@
     .miss-card .miss-go b{font-size:19px;line-height:1}
     .deck-actions{flex-wrap:wrap}
     .deck-actions #deckQuizBtn{flex:1 0 100%;margin-top:8px;order:3;min-height:48px}
-    .scr-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;min-height:56px;direction:ltr}
+    #view-scramble.on{display:flex;flex-direction:column;min-height:100vh}
+    #view-scramble .quiz-q{margin-top:auto}
+    #view-scramble .quiz-foot{margin-bottom:auto}
+    #view-scramble.scr-done .quiz-foot{margin-top:auto;margin-bottom:auto}
+    .scr-slots{display:grid;gap:6px;justify-content:center;justify-items:center;margin-top:18px;min-height:56px;direction:ltr}
     .scr-slot{width:44px;height:52px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);display:grid;place-items:center;
       font-size:22px;font-weight:800;color:var(--text);background:rgba(255,255,255,.03);font-family:inherit;padding:0}
     .scr-slot.filled{border-style:solid;border-color:rgba(56,225,176,.5);background:rgba(56,225,176,.10)}
     .scr-slot.ok{border-color:var(--accent);background:rgba(56,225,176,.22)}
     .scr-slot.bad{border-color:rgba(255,107,107,.7);background:rgba(255,107,107,.16)}
-    .scr-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 4px;direction:ltr}
-    .scr-tile{min-width:52px;height:52px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+    .scr-tiles{display:grid;gap:6px;justify-content:center;justify-items:center;margin:18px 0 4px;direction:ltr}
+    .scr-tile{width:48px;height:52px;padding:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);
       color:var(--text);font-size:22px;font-weight:800;font-family:inherit;cursor:pointer}
     .scr-tile:active{transform:scale(.95)}
     .scr-tile.used{opacity:.22;pointer-events:none}

@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.28.0';
+  var APP_VERSION = '2.28.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -457,6 +457,8 @@
     var lbl = document.querySelector('#view-scramble .q-prompt-label'); if (lbl) lbl.style.display = '';
     var m = $('#scrMeaning'); if (m) m.style.display = '';
     var qc = document.querySelector('#view-scramble .quiz-q'); if (qc) qc.style.display = '';
+    var tst = $('#scrTiles'); if (tst) tst.style.display = '';
+    var scv2 = $('#view-scramble'); if (scv2) scv2.classList.remove('scr-done');
     renderScr();
   }
   function scrambleLetters(word) {
@@ -482,8 +484,20 @@
     $('#scrFoot').innerHTML = '';
     renderScrBoard();
   }
+  function scrFit(n, avail, cell, gap) {
+    var max = Math.max(1, Math.floor((avail + gap) / (cell + gap)));
+    var rows = Math.ceil(n / max);
+    var cols = Math.ceil(n / rows);
+    if (cols > n) cols = n;
+    return cols;
+  }
   function renderScrBoard(state) {
     var word = Scr.card ? Scr.card.en : '';
+    var host = $('#scrSlots');
+    var avail = (host && host.clientWidth) ? host.clientWidth : Math.max(180, (window.innerWidth || 360) - 96);
+    if (host) host.style.gridTemplateColumns = 'repeat(' + scrFit(word.length, avail, 44, 6) + ', 44px)';
+    var tilesHost = $('#scrTiles');
+    if (tilesHost) tilesHost.style.gridTemplateColumns = 'repeat(' + scrFit(Scr.tiles.length, avail, 48, 6) + ', 48px)';
     var slots = '';
     for (var i = 0; i < word.length; i++) {
       var ch = Scr.built[i] != null ? Scr.tiles[Scr.built[i]] : '';
@@ -527,7 +541,7 @@
     Scr.locked = true;
     if (ok) {
       missClear(c.id);
-      Scr.right++;
+      if (Scr.missed.indexOf(c.id) < 0) Scr.right++;
       Scr.score += 10 * Math.min(Scr.combo, 5);
       Scr.combo = Math.min(5, Scr.combo + 1);
       sndGood();
@@ -584,12 +598,16 @@
     save(); renderTop();
     var qc2 = document.querySelector('#view-scramble .quiz-q'); if (qc2) qc2.style.display = 'none';
     $('#scrTiles').innerHTML = '';
+    $('#scrTiles').style.display = 'none';
+    var scv = $('#view-scramble'); if (scv) scv.classList.add('scr-done');
     var ta = document.querySelector('#view-scramble .type-actions'); if (ta) ta.style.display = 'none';
     $('#scrFoot').innerHTML =
+      '<div class="q-prompt-label">خلصت اللعبة</div>' +
+      '<div style="font-size:52px;font-weight:800;color:var(--accent);line-height:1.15;margin:6px 0 2px">' + Scr.score + '</div>' +
+      '<div class="q-prompt-label" style="margin-bottom:18px">نقطة</div>' +
       '<div class="done-stats" style="margin:6px 0 14px">' +
-      '<div class="dstat2"><b>' + Scr.score + '</b><small>نقطة</small></div>' +
-      '<div class="dstat2"><b>' + Scr.right + '/' + Math.min(Scr.total, Scr.items.length) + '</b><small>صح</small></div>' +
-      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.scramble.best) + '</b><small>أفضل نتيجة</small></div>' +
+      '<div class="dstat2"><b>' + Scr.right + '/' + Math.min(Scr.total, Scr.items.length) + '</b><small>صح من أول مرة</small></div>' +
+      '<div class="dstat2"><b>' + S.games.scramble.best + (isBest ? ' 🏆' : '') + '</b><small>أفضل نتيجة</small></div>' +
       '</div>' +
       (Scr.missed.length ? '<button class="btn primary big" id="scrMiss">راجع اللي غلطت فيه · ' + Scr.missed.length + '</button>' : '') +
       '<button class="btn' + (Scr.missed.length ? ' ghost' : ' primary') + ' big" id="scrAgain">العب تاني</button>' +
