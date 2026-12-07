@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.32.0';
+  var APP_VERSION = '2.32.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -615,7 +615,7 @@
   var SHARE_URL = 'https://mohamedelsayed16399-bit.github.io/hafez-cards/';
   function bestCard(best, isBest, label) {
     return '<div class="dstat2"><b>' + best + '</b><small>' + (label || 'أفضل نتيجة') + '</small>' +
-      (isBest ? '<i style="display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--accent);margin-top:2px">🎉 رقم جديد</i>' : '') +
+      (isBest ? '<i style="display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--accent);margin-top:2px">🏆 رقم جديد</i>' : '') +
       '</div>';
   }
   function shareBtnHtml(name, score, right, total) {
