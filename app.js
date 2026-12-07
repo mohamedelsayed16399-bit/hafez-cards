@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.47';
+  var APP_VERSION = '2.38.48';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2973,10 +2973,9 @@
     }
     if (!hit) {
       el.classList.add('wp-miss');
-      html += '<div class="wp-state">الكلمة دي مش متسجلة لسه</div>';
+      html += '<div class="wp-state">الكلمة دي مش في القاموس لسه' + (sentAr ? ' — معنى الجملة:' : '') + '</div>';
       if (sentAr && !sentVisible) {
-        html += '<div class="wp-sent"><small>ترجمة الجملة اللي فيها الكلمة — مش معنى الكلمة</small>' +
-          '<p dir="rtl">' + esc(sentAr) + '</p></div>';
+        html += '<div class="wp-sent"><p dir="rtl">' + esc(sentAr) + '</p></div>';
       }
     } else {
       el.classList.remove('wp-miss');
