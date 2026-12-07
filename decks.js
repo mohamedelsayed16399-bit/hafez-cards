@@ -798,7 +798,7 @@ window.HAFEZ_DECKS = [
       { en: "priority", ar: "أولوية", pos: "اسم", ex: "Your case is a priority.", exAr: "حالتك أولوية." },
       { en: "engineer", ar: "مهندس", pos: "اسم", ex: "The engineer will check the line.", exAr: "المهندس هيكشف على الخط." },
       { en: "bill", ar: "فاتورة", pos: "اسم", ex: "Your bill is ready.", exAr: "الفاتورة بتاعتك جاهزة." },
-      { en: "repair", ar: "تصليح (عامية)", pos: "اسم", ex: "The repair will take two days.", exAr: "التصليح هياخد يومين." },
+      { en: "repair", ar: "تصليح", pos: "اسم", ex: "The repair will take two days.", exAr: "التصليح هياخد يومين." },
       { en: "branch", ar: "فرع", pos: "اسم", ex: "Go to the nearest branch.", exAr: "روح أقرب فرع." },
       { en: "wire", ar: "سلك", pos: "اسم", ex: "The wire is broken.", exAr: "السلك مقطوع." },
       { en: "tower", ar: "برج", pos: "اسم", ex: "The tower near your house is down.", exAr: "البرج اللي جنب بيتك واقع." },
