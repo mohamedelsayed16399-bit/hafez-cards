@@ -436,6 +436,8 @@ window.HAFEZ_READINGS = [
 ];
 
 window.HAFEZ_GLOSSARY = {
+  "reach": "بَلَغَ",
+  "cover": "غَطَّى",
   "jumper": "كَنْزَة",
   "slid": "مَرَّرَ",
   "sliding": "يُمَرِّر",

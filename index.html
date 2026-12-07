@@ -85,6 +85,9 @@
   /* شاشة اللعب: توسيط السؤال والخيارات في المساحة، وخط أكبر على الشاشات الطويلة */
   #view-quiz.on{display:flex;flex-direction:column;padding-bottom:12px}
   #view-quiz .quiz-q{margin-top:auto}
+  /* v2.38.44: الهيدر يغطي النص اللي وراه بالكامل — مفيش نص بيبان من تحته */
+  .topbar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
+    box-shadow:0 1px 0 var(--line);padding-bottom:10px}
   #view-quiz #quizFoot{margin-top:auto;min-height:92px}
   @media (min-height:760px){
     #view-quiz .q-prompt{font-size:34px}
