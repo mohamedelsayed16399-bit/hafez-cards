@@ -435,6 +435,14 @@ window.HAFEZ_READINGS = [
 ];
 
 window.HAFEZ_GLOSSARY = {
+  "fill": "مَلَأَ",
+  "filled": "مَلِيء",
+  "guard": "حَارِس",
+  "pass": "مَرَّ",
+  "pipe": "مَاسُورَة",
+  "running": "رَكْض",
+  "story": "قِصَّة",
+  "worker": "عَامِل",
   "part": "جُزء",
   "put": "يَضَع / حَطَّ",
   "service": "خِدمة",
