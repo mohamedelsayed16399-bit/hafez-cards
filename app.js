@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.21';
+  var APP_VERSION = '2.38.22';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2299,19 +2299,19 @@
     return [
       b('first', 'star', 'أول خطوة', 'راجعت أول كلمة', reviews, 1),
       b('r100', 'repeat', 'مية مراجعة', '100 مراجعة', reviews, 100),
-      b('r500', 'repeat', '٥٠٠ مراجعة', '500 مراجعة', reviews, 500),
+      b('r500', 'repeat', '500 مراجعة', '500 مراجعة', reviews, 500),
       b('r1000', 'trophy', 'ألف مراجعة', '1000 مراجعة', reviews, 1000),
-      b('s3', 'flame', '٣ أيام', 'سلسلة 3 أيام', S.bestStreak, 3),
+      b('s3', 'flame', '3 أيام', 'سلسلة 3 أيام', S.bestStreak, 3),
       b('s7', 'flame', 'أسبوع كامل', 'سلسلة 7 أيام', S.bestStreak, 7),
       b('s30', 'flame', 'شهر متواصل', 'سلسلة 30 يوم', S.bestStreak, 30),
-      b('m50', 'target', '٥٠ كلمة', 'أتقنت 50 كلمة', mastered, 50),
-      b('m150', 'target', '١٥٠ كلمة', 'أتقنت 150 كلمة', mastered, 150),
-      b('m300', 'trophy', '٣٠٠ كلمة', 'أتقنت 300 كلمة', mastered, 300),
+      b('m50', 'target', '50 كلمة', 'أتقنت 50 كلمة', mastered, 50),
+      b('m150', 'target', '150 كلمة', 'أتقنت 150 كلمة', mastered, 150),
+      b('m300', 'trophy', '300 كلمة', 'أتقنت 300 كلمة', mastered, 300),
       b('g10', 'game', 'لاعب', '10 جولات ألعاب', gp, 10),
       b('g50', 'game', 'محترف', '50 جولة', gp, 50),
       b('d10', 'star', 'تحدي كامل', '10/10 في تحدي اليوم', dailyBest, 10),
-      b('l5', 'bolt', 'مستوى ٥', 'وصلت للمستوى 5', lv, 5),
-      b('l10', 'bolt', 'مستوى ١٠', 'وصلت للمستوى 10', lv, 10)
+      b('l5', 'bolt', 'مستوى 5', 'وصلت للمستوى 5', lv, 5),
+      b('l10', 'bolt', 'مستوى 10', 'وصلت للمستوى 10', lv, 10)
     ];
   }
   function renderBadges() {
@@ -2545,6 +2545,155 @@
     Object.keys(FDICT).forEach(function (k) { s[k] = 1; });
     return Object.keys(s).length;
   }
+
+  /* ---------------- share card (streak + words) ---------------- */
+  var READ_TAPS = {};
+  var CARD_STOP = { i:1, it:1, the:1, a:1, an:1, is:1, are:1, was:1, were:1, to:1, of:1, in:1, on:1, and:1, my:1, he:1, she:1, we:1, they:1, you:1, that:1, this:1, for:1, with:1, at:1, be:1, been:1, have:1, has:1, had:1, not:1, but:1, so:1, if:1, as:1, do:1, did:1, does:1, me:1, him:1, her:1, them:1, us:1, his:1, its:1, their:1, our:1, your:1, from:1, by:1, or:1, no:1, yes:1, there:1, here:1, what:1, who:1, when:1, will:1, would:1, can:1, could:1, should:1, about:1, up:1, out:1, into:1, than:1, then:1, now:1, just:1, very:1, too:1, also:1, all:1, some:1, any:1, one:1, more:1, most:1 };
+  function tappedWords(rid) {
+    var all = (READ_TAPS[rid] || []);
+    var keep = all.filter(function (x) { return !CARD_STOP[String(x.w).toLowerCase()] && String(x.w).length > 2; });
+    var out = (keep.length >= 2 ? keep : all).slice(0, 6);
+    return out;
+  }
+  function sharePanel(r) {
+    var box = $('#shareBox');
+    if (!box) return;
+    var ws = tappedWords(r.id);
+    box.innerHTML = '<div class="share-wrap">' +
+      '<div class="share-h">كارت النهارده</div>' +
+      '<canvas id="shareCv" class="share-cv" width="1080" height="1350"></canvas>' +
+      '<div class="share-acts">' +
+        '<button class="btn primary" id="shareGo">شارك</button>' +
+        '<button class="btn ghost" id="shareDl">نزّل الصورة</button>' +
+      '</div>' +
+      '<div class="share-note">الكارت فيه الستريك والكلمات اللي دوست عليها في النص.</div>' +
+    '</div>';
+    box.classList.remove('hidden');
+    var cv = $('#shareCv');
+    drawShareCard(cv, r, ws);
+    var dl = function () {
+      cv.toBlob(function (blob) {
+        if (!blob) { toast('مش قادر أعمل الصورة'); return; }
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'hafez-' + r.id + '.png';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+        toast('الصورة اتحفظت — تقدر تبعتها واتساب');
+      }, 'image/png');
+    };
+    $('#shareDl').onclick = dl;
+    $('#shareGo').onclick = function () {
+      cv.toBlob(function (blob) {
+        if (!blob) { dl(); return; }
+        var file = null;
+        try { file = new File([blob], 'hafez-' + r.id + '.png', { type: 'image/png' }); } catch (e) { file = null; }
+        var txt = 'حافظ · ' + r.titleAr + ' · سلسلة ' + S.streak + ' يوم';
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: txt }).catch(function () {});
+        } else if (navigator.share) {
+          navigator.share({ text: txt }).catch(function () { dl(); });
+        } else {
+          dl();
+          setTimeout(function () {
+            window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' https://mohamedelsayed16399-bit.github.io/hafez-cards/'), '_blank');
+          }, 700);
+        }
+      }, 'image/png');
+    };
+  }
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
+  }
+  function drawShareCard(cv, r, ws) {
+    var g = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    var bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0a1420'); bg.addColorStop(0.55, '#0d1b2c'); bg.addColorStop(1, '#101f33');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(62,233,184,.13)'; g.beginPath(); g.arc(W * 0.86, 150, 300, 0, 7); g.fill();
+    g.fillStyle = 'rgba(31,168,240,.10)'; g.beginPath(); g.arc(90, H - 120, 260, 0, 7); g.fill();
+    var fam = '"Cairo","Segoe UI",system-ui,sans-serif';
+    g.direction = 'rtl'; g.textAlign = 'right';
+    g.fillStyle = '#3EE9B8'; g.font = '800 76px ' + fam;
+    g.fillText('حافظ', W - 90, 150);
+    g.fillStyle = 'rgba(233,240,246,.62)'; g.font = '500 34px ' + fam;
+    g.fillText('إنجليزي كل يوم — نص وقراءة', W - 90, 205);
+    g.fillStyle = 'rgba(255,255,255,.06)';
+    roundRect(g, 90, 260, W - 180, 190, 34); g.fill();
+    g.fillStyle = '#FFC24B'; g.font = '800 96px ' + fam; g.textAlign = 'left';
+    g.fillText(String(S.streak), 150, 390);
+    g.textAlign = 'right';
+    g.fillStyle = '#E9F0F6'; g.font = '700 44px ' + fam;
+    g.fillText('يوم متتابع', W - 160, 350);
+    g.fillStyle = 'rgba(233,240,246,.6)'; g.font = '500 30px ' + fam;
+    g.fillText('أفضل سلسلة: ' + S.bestStreak + ' يوم', W - 160, 400);
+    g.fillStyle = 'rgba(233,240,246,.55)'; g.font = '600 32px ' + fam;
+    g.fillText('النهارده قريت', W - 90, 530);
+    g.fillStyle = '#FFFFFF'; g.font = '800 62px ' + fam;
+    g.fillText(r.titleAr, W - 90, 605);
+    g.fillStyle = 'rgba(62,233,184,.85)'; g.font = '600 30px ' + fam;
+    g.fillText(r.level + ' · ' + r.mins + ' دقيقة', W - 90, 655);
+    g.fillStyle = 'rgba(233,240,246,.55)'; g.font = '600 32px ' + fam;
+    g.fillText('كلمات من النص', W - 90, 740);
+    var y = 800;
+    if (!ws.length) {
+      g.fillStyle = 'rgba(233,240,246,.75)'; g.font = '500 34px ' + fam;
+      g.fillText('دوس على أي كلمة في النص وشوف معناها', W - 90, y + 20);
+    } else {
+      ws.forEach(function (it) {
+        g.fillStyle = 'rgba(255,255,255,.055)';
+        roundRect(g, 90, y - 52, W - 180, 96, 26); g.fill();
+        g.fillStyle = '#3EE9B8'; g.font = '700 40px ' + fam; g.textAlign = 'left';
+        g.fillText(String(it.w).slice(0, 18), 130, y + 12);
+        g.textAlign = 'right';
+        g.fillStyle = '#E9F0F6'; g.font = '500 36px ' + fam;
+        g.fillText(String(it.ar).slice(0, 34), W - 130, y + 12);
+        y += 108;
+      });
+    }
+    g.fillStyle = 'rgba(233,240,246,.45)'; g.font = '500 28px ' + fam;
+    g.fillText('تطبيق حافظ — يشتغل من غير إنترنت', W - 90, H - 70);
+  }
+  /* streak mirror: keeps the streak if the browser clears localStorage */
+  function streakMirror() {
+    try {
+      if (!window.indexedDB) return;
+      var oq = indexedDB.open('hafez-streak', 1);
+      oq.onupgradeneeded = function () { oq.result.createObjectStore('k'); };
+      oq.onsuccess = function () {
+        try {
+          oq.result.transaction('k', 'readwrite').objectStore('k')
+            .put({ streak: S.streak, best: S.bestStreak, last: S.lastDay, days: S.days }, 'state');
+        } catch (e) {}
+      };
+    } catch (e) {}
+  }
+  function streakRestore() {
+    try {
+      if (!window.indexedDB || S.lastDay) return;
+      var oq = indexedDB.open('hafez-streak', 1);
+      oq.onupgradeneeded = function () { oq.result.createObjectStore('k'); };
+      oq.onsuccess = function () {
+        try {
+          var g = oq.result.transaction('k', 'readonly').objectStore('k').get('state');
+          g.onsuccess = function () {
+            var v = g.result;
+            if (v && !S.lastDay) {
+              S.streak = v.streak || 0; S.bestStreak = v.best || 0;
+              S.lastDay = v.last || null; if (v.days) S.days = v.days;
+              try { renderTop(); } catch (e) {}
+            }
+          };
+        } catch (e) {}
+      };
+    } catch (e) {}
+  }
+
   function readDone(id) { return !!(S.reading && S.reading[id]); }
   function renderRead() {
     var box = $('#readList');
@@ -2747,6 +2896,10 @@
         var word = w.getAttribute('data-w');
         var pi = parseInt(w.getAttribute('data-pi'), 10) || 0;
         var hit = dictResolve(word);
+        if (hit) {
+          var _t = READ_TAPS[r.id] || (READ_TAPS[r.id] = []);
+          if (_t.length < 20 && !_t.some(function (x) { return x.w === word; })) _t.push({ w: word, ar: hit.ar });
+        }
         showWordPop(word, hit, r.ar[pi] || '', w);
       };
     });
@@ -2768,10 +2921,17 @@
       var first = !S.reading[r.id];
       S.reading[r.id] = dayKey();
       if (first) addXp(25);
-      save(); renderTop();
+      touchDay();
+      save(); renderTop(); streakMirror();
+      sharePanel(r);
       toast(first ? 'قرأت نص جديد — +25 نقطة' : 'تمام، النص ده قريته قبل كده');
-      renderRead();
+      var _d = $('#readDone'); if (_d) { _d.textContent = 'ارجع لقايمة النصوص'; _d.onclick = function () { renderRead(); }; }
+      setTimeout(function () {
+        var sb = $('#shareBox');
+        if (sb && !sb.classList.contains('hidden')) sb.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 220);
     };
+    var _sb = $('#shareBox'); if (_sb) { _sb.classList.add('hidden'); _sb.innerHTML = ''; }
     hideWordPop();
     window.scrollTo(0, 0);
   }
@@ -2794,7 +2954,7 @@
       html += '<div class="td-row"><span class="td-ic"><svg class="ic"><use href="#i-star"/></svg></span>' +
         '<div class="td-body"><b>خطة النهارده</b><small>' + news + ' كلمة جديدة + ' + due + ' مراجعة ≈ ' + mins + ' دقيقة</small></div>' +
         '<button class="btn primary td-btn" id="planStart">ابدأ</button></div>' +
-        '<div class="td-quick"><button class="btn ghost td-btn wide" id="quickStart">مراجعة سريعة ٣ دقايق (15 كلمة)</button></div>';
+        '<div class="td-quick"><button class="btn ghost td-btn wide" id="quickStart">مراجعة سريعة 3 دقايق (15 كلمة)</button></div>';
     } else {
       html += '<div class="td-row"><span class="td-ic done"><svg class="ic"><use href="#i-trophy"/></svg></span>' +
         '<div class="td-body"><b>خطة النهارده خلصت</b><small>مفيش حاجة مستحقة — العب لعبة أو اقرأ نص</small></div></div>';
@@ -3116,6 +3276,7 @@
     autoSnapshot();
     show('home');
     handleShareLaunch();
+    streakRestore();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('sw.js').then(function (reg) {
         // بنسأل عن تحديث لما المستخدم يرجع للتاب ولما الصفحة تبقى ظاهرة — من غير كده المتصفح مش بيسأل غير مع التنقل
