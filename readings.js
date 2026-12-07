@@ -343,6 +343,11 @@ window.HAFEZ_READINGS = [
 ];
 
 window.HAFEZ_GLOSSARY = {
+  "part": "جُزء",
+  "put": "يَضَع / حَطَّ",
+  "service": "خِدمة",
+  "sore": "مُوجِع",
+  "stand": "يَقِف",
   "account": "حِسَاب",
   "annoyed": "مُنْزَعِج",
   "away": "بَعِيدًا",

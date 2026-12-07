@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.26';
+  var APP_VERSION = '2.38.27';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -712,6 +712,18 @@
   /* ---------------- home ---------------- */
   function renderTop() {
     var lv = levelInfo();
+    // الشارة مبقتش واضحة لوحدها: دوس عليها تقولك هي إيه
+    var _sp = $('#streakPill'), _xp = $('#xpPill');
+    if (_sp && !_sp.dataset.wired) {
+      _sp.dataset.wired = '1';
+      _sp.style.cursor = 'pointer';
+      _sp.onclick = function () { toast('ستريك: ' + S.streak + ' يوم متتالٍ — أفضل سلسلة: ' + S.bestStreak + ' يوم'); };
+    }
+    if (_xp && !_xp.dataset.wired) {
+      _xp.dataset.wired = '1';
+      _xp.style.cursor = 'pointer';
+      _xp.onclick = function () { var l = levelInfo(); toast('المستوى ' + l.lvl + ' — ' + l.cur + '/' + l.need + ' نقطة'); };
+    }
     $('#streakNum').textContent = S.streak;
     $('#lvlNum').textContent = lv.lvl;
     $('#xpFill').style.width = clamp(lv.pct, 0, 100) + '%';
@@ -1797,7 +1809,7 @@
     $('#kpis').innerHTML =
       '<div class="kpi"><span class="k-ic"><svg class="ic"><use href="#i-repeat"/></svg></span><b>' + total + '</b><small>إجمالي المراجعات</small></div>' +
       '<div class="kpi"><span class="k-ic"><svg class="ic"><use href="#i-target"/></svg></span><b>' + retention() + '%</b><small>نسبة الإجابات الصح</small></div>' +
-      '<div class="kpi"><span class="k-ic"><svg class="ic"><use href="#i-flame"/></svg></span><b>' + S.streak + '</b><small>أيام متتابعة (أفضل: ' + S.bestStreak + ')</small></div>' +
+      '<div class="kpi"><span class="k-ic"><svg class="ic"><use href="#i-flame"/></svg></span><b>' + S.streak + '</b><small>أيام متتالية (أفضل: ' + S.bestStreak + ')</small></div>' +
       '<div class="kpi"><span class="k-ic"><svg class="ic"><use href="#i-trophy"/></svg></span><b>' + mastered + '</b><small>كلمة متقنة</small></div>';
     var todayRec = S.days[dayKey()] || { r: 0 };
     var week = 0;
@@ -1944,7 +1956,7 @@
     ctx.fillText('بطاقات عربي ⇄ إنجليزي · مراجعة ذكية', W - 80, 205);
     var lv = levelInfo();
     var items = [
-      { v: String(S.streak), l: 'يوم متتابع' },
+      { v: String(S.streak), l: 'يوم متتالٍ' },
       { v: String(S.totals.reviews || 0), l: 'مراجعة' },
       { v: String(allCards().filter(function (c) { return statusOf(c.id) === 'mastered'; }).length), l: 'كلمة متقنة' },
       { v: String(lv.lvl), l: 'مستوى' }
