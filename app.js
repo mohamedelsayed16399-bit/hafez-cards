@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.60';
+  var APP_VERSION = '2.38.61';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -21,7 +21,7 @@
   function defaultState() {
     return {
       v: 1,
-      settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
+      settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark', remind: false, remindTime: '19:00' },
       cards: {}, read: {}, customDecks: [], overrides: {}, days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
       games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 }, blank: { best: 0, plays: 0 }, scramble: { best: 0, plays: 0 } },
       miss: {},
@@ -2083,10 +2083,68 @@
     var slow = $('#setSlow');
     if (slow) slow.checked = Number(s.ttsRate) <= 0.55;
     $('#setTts').value = s.ttsRate; $('#setTtsVal').textContent = Number(s.ttsRate).toFixed(1) + '×';
+    var rem = $('#setRemind'); if (rem) rem.checked = !!s.remind;
+    var remT = $('#setRemindTime'); if (remT) remT.value = s.remindTime || '19:00';
+    var remH = $('#setRemindHint');
+    if (remH) remH.textContent = !('Notification' in window) ? 'المتصفح ده مش بيدعم الإشعارات.' :
+      (Notification.permission === 'denied' ? 'الإشعارات مقفولة من إعدادات المتصفح — افتحها من هناك.' :
+        'التنبيه بيظهر والتطبيق مفتوح، وبيتلحق أول ما تفتح التطبيق لو الوقت عدّى.');
     renderAutoBackup();
     var hint = $('#setTtsHint');
     if (hint) hint.textContent = Number(s.ttsRate) <= 0.55 ? 'ده المستوى البطيء للمبتدئين' : 'كل ما زوّدت، النطق يبقى أسرع';
-    $$('#themeSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme') === s.theme); });
+    /* ---------------- التذكير اليومي ---------------- */
+  function reminderTimeToday() {
+    var t = String(S.settings.remindTime || '19:00').split(':');
+    var d = new Date();
+    d.setHours(parseInt(t[0], 10) || 0, parseInt(t[1], 10) || 0, 0, 0);
+    return d;
+  }
+  function todayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function showReminder(title, body) {
+    if (!('serviceWorker' in navigator) || !('Notification' in window) || Notification.permission !== 'granted') return Promise.resolve(false);
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.showNotification(title, { tag: 'hafez-daily', body: body, icon: 'icon-192.png', badge: 'icon-192.png', dir: 'rtl', lang: 'ar', data: { url: './' } });
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+  function scheduleReminder() {
+    if (!S.settings.remind) return;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    var at = reminderTimeToday();
+    if (at.getTime() <= Date.now()) at.setDate(at.getDate() + 1);
+    // لو فات وقت النهارده ومفيش تنبيه اتبعت النهارده — نبعته دلوقتي مرة واحدة
+    var today = reminderTimeToday();
+    if (today.getTime() <= Date.now() && S.remindShown !== todayKey()) {
+      showReminder('حافظ: وقت مراجعتك', 'مراجعة قصيرة اليوم تُثبّت الكلمات.').then(function (ok) {
+        if (ok) { S.remindShown = todayKey(); save(); }
+      });
+    }
+    clearTimeout(window.__remindT);
+    window.__remindT = setTimeout(function () {
+      showReminder('حافظ: وقت مراجعتك', 'مراجعة قصيرة اليوم تُثبّت الكلمات.').then(function (ok) {
+        if (ok) { S.remindShown = todayKey(); save(); }
+        scheduleReminder();
+      });
+    }, Math.max(2000, Math.min(at.getTime() - Date.now(), 2147000000)));
+  }
+  var remindEl = $('#setRemind');
+  if (remindEl) remindEl.addEventListener('change', function (e) {
+    var want = e.target.checked;
+    if (!want) { S.settings.remind = false; save(); clearTimeout(window.__remindT); renderSettings(); return; }
+    if (!('Notification' in window)) { e.target.checked = false; toast('المتصفح ده مش بيدعم الإشعارات'); return; }
+    if (Notification.permission === 'granted') { S.settings.remind = true; save(); scheduleReminder(); renderSettings(); toast('التذكير اليومي اتفعّل'); return; }
+    Notification.requestPermission().then(function (perm) {
+      if (perm === 'granted') { S.settings.remind = true; save(); scheduleReminder(); toast('التذكير اليومي اتفعّل'); }
+      else { S.settings.remind = false; save(); toast('الإشعارات مرفوضة من المتصفح'); }
+      renderSettings();
+    }).catch(function () { e.target.checked = false; renderSettings(); });
+  });
+  var remindTimeEl = $('#setRemindTime');
+  if (remindTimeEl) remindTimeEl.addEventListener('change', function (e) {
+    S.settings.remindTime = e.target.value || '19:00'; save(); scheduleReminder(); renderSettings();
+  });
+  setTimeout(scheduleReminder, 3000);
+
+  $$('#themeSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme') === s.theme); });
     $('#aboutBox').innerHTML =
       'حافظ — الإصدار ' + APP_VERSION + '<br>' +
       'كل حاجة بتشتغل على جهازك: مفيش حساب، مفيش إنترنت، ومفيش بيانات بتطلع من الموبايل.<br>' +

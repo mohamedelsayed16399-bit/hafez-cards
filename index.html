@@ -98,7 +98,8 @@
     #view-quiz .options{gap:12px}
     #view-quiz .opt{padding:18px 18px;font-size:16px}
   }
-</style>
+    .time-input{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:15px}
+  </style>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -620,6 +621,15 @@
           <label for="setSlow">نطق بطيء (للمبتدئين)</label>
           <label class="switch"><input type="checkbox" id="setSlow"><i></i></label>
         </div>
+        <div class="set-row">
+          <label for="setRemind">تذكير يومي</label>
+          <label class="switch"><input type="checkbox" id="setRemind"><i></i></label>
+        </div>
+        <div class="set-row" id="remindTimeRow">
+          <label for="setRemindTime">وقت التذكير</label>
+          <input type="time" id="setRemindTime" value="19:00" class="time-input">
+        </div>
+        <p class="set-hint" id="setRemindHint">التنبيه بيظهر والتطبيق مفتوح، وبيتلحق أول ما تفتح التطبيق لو الوقت عدّى.</p>
         <div class="set-row">
           <label>المظهر</label>
           <div class="seg" id="themeSeg">
