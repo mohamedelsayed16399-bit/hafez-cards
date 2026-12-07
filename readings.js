@@ -784,4 +784,8 @@ window.HAFEZ_GLOSSARY = {
   "marry": "اتجوّز / يتزوج",
   "forgive": "اتسامح / يسامح",
   "gentlemen": "الرجل المحترم (جمع gentleman)",
+  "except": "إلا / ما عدا",
+  "swear": "حلف / أقسم",
+  "idiot": "عبيط / أهبل",
+  "bastard": "ابن حرام / ولد غير شرعي",
 };
