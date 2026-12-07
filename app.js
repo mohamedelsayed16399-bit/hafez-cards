@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.28.3';
+  var APP_VERSION = '2.29.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -588,6 +588,40 @@
     renderScrBoard();
     if (Scr.built.length === word.length) checkScr();
   }
+  function copyText(txt, cb) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(cb, function () { legacyCopy(txt, cb); });
+        return;
+      }
+    } catch (e) {}
+    legacyCopy(txt, cb);
+  }
+  function legacyCopy(txt, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    try { ta.select(); document.execCommand('copy'); cb(); }
+    catch (e) { toast('مش قادر أنسخ دلوقتي — جرّب تاني'); }
+    document.body.removeChild(ta);
+  }
+  function shareScr() {
+    var total = Math.min(Scr.total, Scr.items.length) || 10;
+    var txt = 'جبت ' + Scr.score + ' نقطة و' + Scr.right + '/' + total + ' من أول مرة في لعبة «رتّب الحروف» على حافظ — تقدر تكسبني؟';
+    var url = 'https://mohamedelsayed16399-bit.github.io/hafez-cards/';
+    if (navigator.share) {
+      try {
+        var pr = navigator.share({ title: 'حافظ', text: txt, url: url });
+        if (pr && pr.catch) pr.catch(function () {});
+        return;
+      } catch (e) {}
+    }
+    copyText(txt + '\n' + url, function () { toast('اتنسخ — ابعته لأصحابك'); });
+  }
   function finishScr() {
     Scr.locked = true;
     S.games.scramble = S.games.scramble || { best: 0, plays: 0 };
@@ -615,11 +649,14 @@
         ? '<div class="dstat2"><b>🏆</b><small>رقم قياسي جديد</small></div>'
         : '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل نتيجة</small></div>') +
       '</div>' +
+      '<button class="btn big" id="scrShare" style="border-color:rgba(56,225,176,.55);color:var(--accent)">' +
+      '<svg class="ic" style="width:20px;height:20px;vertical-align:-4px;margin-inline-end:8px"><use href="#i-share"/></svg>شارك نتيجتك</button>' +
       (Scr.missed.length ? '<button class="btn primary big" id="scrMiss">راجع اللي غلطت فيه · ' + Scr.missed.length + '</button>' : '') +
       '<button class="btn' + (Scr.missed.length ? ' ghost' : ' primary') + ' big" id="scrAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     var ag = $('#scrAgain'); if (ag) ag.onclick = function () { startScramble(); };
     var ms = $('#scrMiss'); if (ms) ms.onclick = function () { startSession(allDecks().map(function (d) { return d.id; }), { ids: Scr.missed.slice() }); };
+    var sh = $('#scrShare'); if (sh) sh.onclick = shareScr;
     var best = $('#scrBest'); if (best) best.textContent = 'أفضل: ' + S.games.scramble.best;
   }
   var scrC = $('#scrClear'), scrH = $('#scrHint');
