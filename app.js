@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.38';
+  var APP_VERSION = '2.38.39';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2779,9 +2779,16 @@
     var k = String(w || '').toLowerCase().replace(/[’‘]/g, "'").replace(/'s$/, '').replace(/s'$/, 's').replace(/[^a-z']/g, '');
     if (!k) return false;
     var dw = deckWordSet();
-    if (GLOSS[k] || dw[k]) return true;
-    var forms = lemmaForms(k);
-    for (var i = 0; i < forms.length; i++) { if (GLOSS[forms[i]] || dw[forms[i]]) return true; }
+    // بنجرّب التصريف والتهجئة البديلة مع بعض، وعلى أكتر من خطوة (apologised → apologized → apologize)
+    var seen = {}, queue = [k], head = 0;
+    while (head < queue.length && head < 24) {
+      var cur = queue[head++];
+      if (!cur || seen[cur]) continue;
+      seen[cur] = 1;
+      if (GLOSS[cur] || dw[cur]) return true;
+      var next = lemmaForms(cur).concat(spellVariants(cur));
+      for (var i = 0; i < next.length; i++) { if (next[i] && !seen[next[i]]) queue.push(next[i]); }
+    }
     return false;
   }
   function readDone(id) { return !!(S.reading && S.reading[id]); }
