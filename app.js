@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.12';
+  var APP_VERSION = '2.38.13';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -3115,6 +3115,7 @@
       navigator.serviceWorker.register('sw.js').catch(function () {});
       // تحديث ذاتي مرة واحدة: أول ما SW جديد ياخد السيطرة نعمل reload — بس لو المستخدم مش في نص حاجة
       var SW_RELOAD_AT = 'hafez_sw_reload_at';
+      var SW_RELOAD_N = 'hafez_sw_reloads';
       var swReloadDone = false;
       function swUserBusy() {
         var m = document.querySelector('#modal');
@@ -3128,15 +3129,15 @@
       }
       function swMaybeReload(tries) {
         if (swReloadDone) return;
-        var last = 0;
-        try { last = Number(sessionStorage.getItem(SW_RELOAD_AT) || 0); } catch (e) { last = 0; }
-        if (last && Date.now() - last < 120000) { swReloadDone = true; return; }
+        var last = 0, n = 0;
+        try { last = Number(sessionStorage.getItem(SW_RELOAD_AT) || 0); n = Number(sessionStorage.getItem(SW_RELOAD_N) || 0); } catch (e) { last = 0; n = 0; }
+        if (n >= 5 || (last && Date.now() - last < 15000)) { swReloadDone = true; return; }
         if (swUserBusy()) {
           if ((tries || 0) < 40) setTimeout(function () { swMaybeReload((tries || 0) + 1); }, 15000);
           return;
         }
         swReloadDone = true;
-        try { sessionStorage.setItem(SW_RELOAD_AT, String(Date.now())); } catch (e) {}
+        try { sessionStorage.setItem(SW_RELOAD_AT, String(Date.now())); sessionStorage.setItem(SW_RELOAD_N, String(n + 1)); } catch (e) {}
         location.reload();
       }
       navigator.serviceWorker.addEventListener('controllerchange', function () { swMaybeReload(0); });
