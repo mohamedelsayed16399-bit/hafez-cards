@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.5';
+  var APP_VERSION = '2.38.6';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -3020,12 +3020,29 @@
       if (!q) return true;
       return c.en.toLowerCase().indexOf(q) >= 0 || normAr(c.ar).indexOf(normAr(searchCtx.q)) >= 0;
     });
+    // كلمات القاموس اللي مش بطاقات — بتظهر في البحث بوسم «قاموس»
+    var dictRows = [];
+    if (q.length >= 2) {
+      var haveEn = {};
+      all.forEach(function (c) { haveEn[String(c.en).toLowerCase()] = 1; });
+      var keys = Object.keys(GLOSS).concat(Object.keys(FDICT));
+      for (var i = 0; i < keys.length && dictRows.length < 40; i++) {
+        var k = keys[i];
+        if (!k || k.indexOf(q) < 0) continue;
+        if (haveEn[k]) continue;
+        var arv = GLOSS[k] || FDICT[k];
+        if (!arv) continue;
+        haveEn[k] = 1;
+        dictRows.push({ en: k, ar: arv });
+      }
+    }
     var total = rows.length;
     var shown = rows.slice(0, 120);
+    var dictN = dictRows.length;
     $('#searchCount').textContent = q || searchCtx.deck !== 'all' || searchCtx.st !== 'all'
-      ? (total + ' نتيجة من ' + all.length + ' كلمة')
+      ? ((total + dictN) + ' نتيجة' + (dictN ? ' (' + dictN + ' من القاموس)' : '') + ' من ' + all.length + ' كلمة')
       : (all.length + ' كلمة في التطبيق');
-    if (!shown.length) {
+    if (!shown.length && !dictRows.length) {
       $('#searchResults').innerHTML = '<div class="empty">مفيش كلمة بالبحث ده. جرّب كلمة تانية.</div>';
       return;
     }
@@ -3037,6 +3054,10 @@
         '<span class="st ' + st + '">' + label[st] + '</span>' +
         '<button class="row-speak" data-say="' + esc(c.id) + '" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>' +
         '<button class="row-fix" data-fix="' + esc(c.id) + '" aria-label="عدّل المعنى">✎</button></div>';
+    }).join('') + dictRows.map(function (d) {
+      return '<div class="crow dictrow">' +
+        '<div class="cw"><span class="en">' + esc(d.en) + '</span><span class="ar">' + esc(d.ar) + '</span></div>' +
+        '<span class="st new">قاموس</span></div>';
     }).join('') + (total > shown.length ? '<p class="fine center" style="margin-top:10px">بيت عرض أول ' + shown.length + ' نتيجة بس — ضيّق البحث</p>' : '');
     $$('#searchResults .row-speak').forEach(function (b) {
       b.onclick = function (e) {
