@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.34.0';
+  var APP_VERSION = '2.34.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2580,15 +2580,16 @@
     $('#readLvl').textContent = r.level;
     $('#readMins').textContent = r.mins + ' دقيقة قراءة';
     $('#readTitle').textContent = r.titleEn;
-    $('#readText').innerHTML = r.en.map(function (p) {
+    $('#readText').innerHTML = r.en.map(function (p, pi) {
       return '<p>' + p.split(/(\s+)/).map(function (tok) {
         if (!tok.trim()) return tok;
         var clean = tok.replace(/[^A-Za-z']/g, '');
         if (!clean) return esc(tok);
         return '<span class="w" data-w="' + esc(clean) + '">' + esc(tok) + '</span>';
-      }).join('') + '</p>';
+      }).join('') + '</p>' +
+      '<p class="read-ar hidden" dir="rtl">' + esc(r.ar[pi] || '') + '</p>';
     }).join('');
-    $('#readAr').innerHTML = r.ar.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    $('#readAr').innerHTML = '';
     $('#readAr').classList.add('hidden');
     $('#readTrBtn').textContent = 'اعرض الترجمة العربية';
     $$('#readText .w').forEach(function (w) {
@@ -2602,11 +2603,12 @@
     });
     $('#readSpeak').onclick = function (e) { e.stopPropagation(); speak(r.en.join(' ')); };
     $('#readTrBtn').onclick = function () {
-      var ar = $('#readAr');
-      var show = ar.classList.contains('hidden');
-      ar.classList.toggle('hidden', !show);
+      var show = $('#readTrBtn').getAttribute('data-on') !== '1';
+      $('#readTrBtn').setAttribute('data-on', show ? '1' : '0');
+      $$('#readText .read-ar').forEach(function (el) { el.classList.toggle('hidden', !show); });
       $('#readTrBtn').textContent = show ? 'اخفِ الترجمة' : 'اعرض الترجمة العربية';
     };
+    $('#readTrBtn').setAttribute('data-on', '0');
     $('#readDone').onclick = function () {
       if (!S.reading) S.reading = {};
       var first = !S.reading[r.id];
