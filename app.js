@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.28.2';
+  var APP_VERSION = '2.28.3';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -460,6 +460,7 @@
     var tst = $('#scrTiles'); if (tst) tst.style.display = '';
     var scv2 = $('#view-scramble'); if (scv2) scv2.classList.remove('scr-done');
     var gsc2 = document.querySelector('#view-scramble .g-score'); if (gsc2) gsc2.style.display = '';
+    var gcm2 = document.querySelector('#view-scramble .g-combo'); if (gcm2) gcm2.style.display = '';
     renderScr();
   }
   function scrambleLetters(word) {
@@ -602,6 +603,7 @@
     $('#scrTiles').style.display = 'none';
     var scv = $('#view-scramble'); if (scv) scv.classList.add('scr-done');
     var gsc = document.querySelector('#view-scramble .g-score'); if (gsc) gsc.style.display = 'none';
+    var gcm = document.querySelector('#view-scramble .g-combo'); if (gcm) gcm.style.display = 'none';
     var ta = document.querySelector('#view-scramble .type-actions'); if (ta) ta.style.display = 'none';
     $('#scrFoot').innerHTML =
       '<div class="q-prompt-label">خلصت اللعبة</div>' +
