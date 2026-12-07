@@ -259,15 +259,15 @@ window.HAFEZ_DECKS = [
       { en: "file", ar: "ملف", pos: "اسم", ex: "Open the file on your laptop.", exAr: "افتح الملف على اللابتوب." },
       { en: "computer", ar: "كمبيوتر", pos: "اسم", ex: "The computer is very slow.", exAr: "الكمبيوتر بطيء جداً." },
       { en: "screen", ar: "شاشة", pos: "اسم", ex: "Look at the screen, please.", exAr: "بص على الشاشة لو سمحت." },
-      { en: "keyboard", ar: "لوحة مفاتيح", pos: "اسم", ex: "My keyboard is not working.", exAr: "الكيبورد بتاعي مش شغال." },
+      { en: "keyboard", ar: "لوحة مفاتيح", pos: "اسم", ex: "My keyboard is not working.", exAr: "لوحة المفاتيح لا تعمل." },
       { en: "contract", ar: "عقد", pos: "اسم", ex: "Read the contract before signing.", exAr: "اقرأ العقد قبل التوقيع." },
       { en: "experience", ar: "خبرة", pos: "اسم", ex: "He has five years of experience.", exAr: "عنده خمس سنين خبرة." },
       { en: "interview", ar: "مقابلة", pos: "اسم", ex: "My interview is tomorrow.", exAr: "مقابلتي بكرة." },
-      { en: "training", ar: "تدريب", pos: "اسم", ex: "The training lasts two weeks.", exAr: "التدريب بياخد أسبوعين." },
+      { en: "training", ar: "تدريب", pos: "اسم", ex: "The training lasts two weeks.", exAr: "يستمر التدريب أسبوعين." },
       { en: "goal", ar: "هدف", pos: "اسم", ex: "My goal is ten words a day.", exAr: "هدفي عشر كلمات في اليوم." },
       { en: "plan", ar: "خطة", pos: "اسم", ex: "We need a clear plan.", exAr: "محتاجين خطة واضحة." },
       { en: "result", ar: "نتيجة", pos: "اسم", ex: "The result was better than expected.", exAr: "النتيجة كانت أحسن من المتوقع." },
-      { en: "problem", ar: "مشكلة", pos: "اسم", ex: "No problem at all.", exAr: "مفيش مشكلة خالص." },
+      { en: "problem", ar: "مشكلة", pos: "اسم", ex: "No problem at all.", exAr: "لا مشكلة على الإطلاق." },
       { en: "solution", ar: "حل", pos: "اسم", ex: "We found a simple solution.", exAr: "لاقينا حل بسيط." },
       { en: "question", ar: "سؤال", pos: "اسم", ex: "I have a question about the lesson.", exAr: "عندي سؤال عن الدرس." },
       { en: "answer", ar: "إجابة", pos: "اسم", ex: "Your answer is correct.", exAr: "إجابتك صح." },
@@ -276,9 +276,9 @@ window.HAFEZ_DECKS = [
       { en: "homework", ar: "واجب", pos: "اسم", ex: "Do your homework before dinner.", exAr: "اعمل الواجب قبل العشا." },
       { en: "lesson", ar: "درس", pos: "اسم", ex: "Today's lesson is easy.", exAr: "درس النهارده سهل." },
       { en: "course", ar: "دورة", pos: "اسم", ex: "I joined an English course.", exAr: "دخلت دورة إنجليزي." },
-      { en: "university", ar: "جامعة", pos: "اسم", ex: "He studies at the university.", exAr: "بيدرس في الجامعة." },
+      { en: "university", ar: "جامعة", pos: "اسم", ex: "He studies at the university.", exAr: "يدرس في الجامعة." },
       { en: "research", ar: "بحث", pos: "اسم", ex: "She does research on language.", exAr: "بتعمل بحث عن اللغة." },
-      { en: "success", ar: "نجاح", pos: "اسم", ex: "Hard work brings success.", exAr: "الشغل الجاد بيجيب النجاح." }
+      { en: "success", ar: "نجاح", pos: "اسم", ex: "Hard work brings success.", exAr: "العمل الجاد يجلب النجاح." }
     ]
   },
   {
@@ -373,7 +373,7 @@ window.HAFEZ_DECKS = [
       { en: "grandfather", ar: "جدّ", pos: "اسم", ex: "My grandfather lives in Alexandria.", exAr: "جدي يعيش في الإسكندرية."},
       { en: "uncle", ar: "خال", pos: "اسم", ex: "My uncle works in a bank.", exAr: "خالي يعمل في بنك."},
       { en: "girl", ar: "صبية", pos: "اسم", ex: "The girl is reading a book.", exAr: "الصبية تقرأ كتاباً."},
-      { en: "driver", ar: "سائق", pos: "اسم", ex: "The driver stopped the car.", exAr: "السوّاق وقف العربية."},
+      { en: "driver", ar: "سائق", pos: "اسم", ex: "The driver stopped the car.", exAr: "أوقف السائق السيارة."},
       { en: "boss", ar: "رئيس", pos: "اسم", ex: "My boss is very kind.", exAr: "رئيسي طيب جداً."},
       { en: "grandmother", ar: "جدة", pos: "اسم", ex: "My grandmother makes good tea.", exAr: "جدتي تعمل شاياً حلواً."},
       { en: "arm", ar: "ذراع", pos: "اسم", ex: "My arm hurts.", exAr: "ذراعي تؤلمني."},
@@ -553,7 +553,7 @@ window.HAFEZ_DECKS = [
             "ar": "شكوى",
             "pos": "اسم",
             "ex": "I want to make a complaint about the service.",
-            "exAr": "عايز أقدم شكوى عن الخدمة."
+            "exAr": "أريد تقديم شكوى عن الخدمة."
       },
       {
             "en": "apologize",
@@ -637,7 +637,7 @@ window.HAFEZ_DECKS = [
             "ar": "حساب",
             "pos": "اسم",
             "ex": "Your account is active now.",
-            "exAr": "حسابك شغال دلوقتي."
+            "exAr": "حسابك نشط الآن."
       },
       {
             "en": "balance",
@@ -672,7 +672,7 @@ window.HAFEZ_DECKS = [
             "ar": "عميل",
             "pos": "اسم",
             "ex": "The customer is not happy with the price.",
-            "exAr": "العميل مش مبسوط من السعر."
+            "exAr": "العميل غير راضٍ عن السعر."
       },
       {
             "en": "satisfied",
@@ -749,7 +749,7 @@ window.HAFEZ_DECKS = [
             "ar": "يعيد",
             "pos": "فعل",
             "ex": "Could you repeat that, please?",
-            "exAr": "ممكن تعيد كده تاني لو سمحت؟"
+            "exAr": "هل يمكنك إعادة ذلك، من فضلك؟"
       },
       {
             "en": "spell",
@@ -786,13 +786,13 @@ window.HAFEZ_DECKS = [
             "ex": "This is our final offer.",
             "exAr": "ده عرضنا النهائي."
       },
-      { en: "client", ar: "زبون", pos: "اسم", ex: "The client wants a faster connection.", exAr: "العميل عايز نت أسرع." },
+      { en: "client", ar: "زبون", pos: "اسم", ex: "The client wants a faster connection.", exAr: "العميل يريد اتصالًا أسرع." },
       { en: "colleague", ar: "زميل", pos: "اسم", ex: "I will ask my colleague.", exAr: "هسأل زميلي." },
       { en: "repair", ar: "تصليح", pos: "اسم", ex: "The repair will take two days.", exAr: "التصليح هياخد يومين." },
       { en: "payment", ar: "دفع", pos: "اسم", ex: "Your payment was received.", exAr: "تم استلام الدفع." },
       { en: "cancel", ar: "لغى", pos: "فعل", ex: "I need to cancel my order.", exAr: "محتاج ألغي طلبي." },
       { en: "replace", ar: "بدّل", pos: "فعل", ex: "We will replace the router.", exAr: "هنبدّل الراوتر." },
-      { en: "renew", ar: "جدّد", pos: "فعل", ex: "I want to renew my subscription.", exAr: "عايز أجدّد اشتراكي." },
+      { en: "renew", ar: "جدّد", pos: "فعل", ex: "I want to renew my subscription.", exAr: "أريد تجديد اشتراكي." },
       { en: "appointment", ar: "معاد", pos: "اسم", ex: "Your appointment is on Sunday.", exAr: "معادك يوم الحد." },
       { en: "code", ar: "شفرة", pos: "اسم", ex: "Please enter the code on the screen.", exAr: "ادخل الشفرة اللي على الشاشة." },
       { en: "identity", ar: "هوية", pos: "اسم", ex: "We need to verify your identity.", exAr: "لازم نتأكد من هويتك." },
@@ -802,17 +802,17 @@ window.HAFEZ_DECKS = [
       { en: "offer", ar: "قدّم", pos: "فعل", ex: "I can offer you a discount.", exAr: "أقدر أقدم لك خصم." },
       { en: "cable", ar: "كبل", pos: "اسم", ex: "Check the cable behind the router.", exAr: "اتأكد من الكبل اللي ورا الراوتر." },
       { en: "technician", ar: "فني", pos: "اسم", ex: "The technician is on the way.", exAr: "الفني في الطريق." },
-      { en: "installation", ar: "تركيب", pos: "اسم", ex: "The installation takes one hour.", exAr: "التركيب بياخد ساعة." },
-      { en: "package", ar: "طرد", pos: "اسم", ex: "Your package will arrive tomorrow.", exAr: "الطرد بتاعك هيوصل بكرة." },
+      { en: "installation", ar: "تركيب", pos: "اسم", ex: "The installation takes one hour.", exAr: "يستغرق التركيب ساعة واحدة." },
+      { en: "package", ar: "طرد", pos: "اسم", ex: "Your package will arrive tomorrow.", exAr: "سيصل طردك غدًا." },
       { en: "schedule", ar: "جدول", pos: "فعل", ex: "I will schedule a visit for you.", exAr: "هجدول لك زيارة." },
-      { en: "supervisor", ar: "مشرف", pos: "اسم", ex: "My supervisor is on the phone.", exAr: "المشرف بتاعي على التليفون." },
+      { en: "supervisor", ar: "مشرف", pos: "اسم", ex: "My supervisor is on the phone.", exAr: "مشرفي على الهاتف." },
       { en: "upgrade", ar: "ارتقاء", pos: "اسم", ex: "The upgrade is free for you.", exAr: "الارتقاء مجاني لك." },
       { en: "priority", ar: "أولوية", pos: "اسم", ex: "Your case is a priority.", exAr: "حالتك أولوية." },
       { en: "engineer", ar: "مهندس", pos: "اسم", ex: "The engineer will check the line.", exAr: "المهندس هيكشف على الخط." },
-      { en: "bill", ar: "فاتورة", pos: "اسم", ex: "Your bill is ready.", exAr: "الفاتورة بتاعتك جاهزة." },
+      { en: "bill", ar: "فاتورة", pos: "اسم", ex: "Your bill is ready.", exAr: "فاتورتك جاهزة." },
       { en: "branch", ar: "فرع", pos: "اسم", ex: "Go to the nearest branch.", exAr: "روح أقرب فرع." },
       { en: "wire", ar: "سلك", pos: "اسم", ex: "The wire is broken.", exAr: "السلك مقطوع." },
-      { en: "tower", ar: "برج", pos: "اسم", ex: "The tower near your house is down.", exAr: "البرج اللي جنب بيتك واقع." },
+      { en: "tower", ar: "برج", pos: "اسم", ex: "The tower near your house is down.", exAr: "البرج القريب من بيتك معطل." },
       { en: "building", ar: "بناء", pos: "اسم", ex: "The building has four floors.", exAr: "المبنى فيه أربع أدوار." },
       { en: "apartment", ar: "شقة", pos: "اسم", ex: "My apartment is on the third floor.", exAr: "شقتي في الدور التالت." },
       { en: "arrange", ar: "رتّب", pos: "فعل", ex: "I will arrange a visit for you.", exAr: "هرتّب لك زيارة." },
@@ -859,7 +859,7 @@ window.HAFEZ_DECKS = [
             "ar": "يحسّن",
             "pos": "فعل",
             "ex": "I want to improve my English.",
-            "exAr": "عايز أحسّن إنجليزيتي."
+            "exAr": "أريد تحسين لغتي الإنجليزية."
       },
       {
             "en": "practice",
@@ -929,14 +929,14 @@ window.HAFEZ_DECKS = [
             "ar": "يبني",
             "pos": "فعل",
             "ex": "They build a new school here.",
-            "exAr": "بيبنوا مدرسة جديدة هنا."
+            "exAr": "يبنون مدرسة جديدة هنا."
       },
       {
             "en": "break",
             "ar": "يكسر",
             "pos": "فعل",
             "ex": "Be careful, don't break the glass.",
-            "exAr": "خد بالك، متكسرش الكوباية."
+            "exAr": "كن حذرًا، لا تكسر الكأس."
       },
       {
             "en": "fix",
@@ -1029,7 +1029,7 @@ window.HAFEZ_DECKS = [
         "ar": "ممكن تقولي حروفها؟",
         "pos": "جملة",
         "ex": "Could you spell that for me? I want to be sure.",
-        "exAr": "ممكن تقولي حروفها؟ عايز أتأكد."
+        "exAr": "هل يمكنك تهجئتها لي؟ أريد التأكد."
       },
       {
         "en": "Thank you for waiting.",
