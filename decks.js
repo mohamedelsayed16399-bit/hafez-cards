@@ -796,6 +796,18 @@ window.HAFEZ_DECKS = [
       { en: "supervisor", ar: "مشرف", pos: "اسم", ex: "My supervisor is on the phone.", exAr: "المشرف بتاعي على التليفون." },
       { en: "upgrade", ar: "ارتقاء", pos: "اسم", ex: "The upgrade is free for you.", exAr: "الارتقاء مجاني لك." },
       { en: "priority", ar: "أولوية", pos: "اسم", ex: "Your case is a priority.", exAr: "حالتك أولوية." },
+      { en: "engineer", ar: "مهندس", pos: "اسم", ex: "The engineer will check the line.", exAr: "المهندس هيكشف على الخط." },
+      { en: "bill", ar: "فاتورة", pos: "اسم", ex: "Your bill is ready.", exAr: "الفاتورة بتاعتك جاهزة." },
+      { en: "repair", ar: "تصليح (عامية)", pos: "اسم", ex: "The repair will take two days.", exAr: "التصليح هياخد يومين." },
+      { en: "branch", ar: "فرع", pos: "اسم", ex: "Go to the nearest branch.", exAr: "روح أقرب فرع." },
+      { en: "wire", ar: "سلك", pos: "اسم", ex: "The wire is broken.", exAr: "السلك مقطوع." },
+      { en: "tower", ar: "برج", pos: "اسم", ex: "The tower near your house is down.", exAr: "البرج اللي جنب بيتك واقع." },
+      { en: "connect", ar: "يتصل", pos: "فعل", ex: "I will connect you to my supervisor.", exAr: "هوصلك بالمشرف." },
+      { en: "receipt", ar: "وصل", pos: "اسم", ex: "Keep the receipt with you.", exAr: "خلي الوصل معاك." },
+      { en: "building", ar: "بناء", pos: "اسم", ex: "The building has four floors.", exAr: "المبنى فيه أربع أدوار." },
+      { en: "apartment", ar: "شقة", pos: "اسم", ex: "My apartment is on the third floor.", exAr: "شقتي في الدور التالت." },
+      { en: "arrange", ar: "رتّب", pos: "فعل", ex: "I will arrange a visit for you.", exAr: "هرتّب لك زيارة." },
+      { en: "note", ar: "سجّل", pos: "فعل", ex: "I will note your complaint.", exAr: "هسجّل شكوتك." },
     ]
   },
   {
