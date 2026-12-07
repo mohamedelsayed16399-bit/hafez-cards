@@ -44,7 +44,7 @@ window.HAFEZ_DECKS = [
       { en: "plane", ar: "طائرة", pos: "اسم", ex: "The plane landed on time.", exAr: "الطيارة وصلت في وقتها." },
       { en: "bicycle", ar: "عجلة", pos: "اسم", ex: "He rides his bicycle every day.", exAr: "يركب عجلته كل يوم." },
       { en: "road", ar: "طريق", pos: "اسم", ex: "This road leads to the sea.", exAr: "هذا الطريق يؤدي إلى البحر." },
-      { en: "bridge", ar: "كوبري", pos: "اسم", ex: "The bridge is closed today.", exAr: "الكوبري مغلق اليوم." },
+      { en: "bridge", ar: "جسر", pos: "اسم", ex: "The bridge is closed today.", exAr: "الجسر مغلق اليوم." },
       { en: "market", ar: "سوق", pos: "اسم", ex: "The market is crowded on Sunday.", exAr: "السوق زحمة يوم الأحد." },
       { en: "shop", ar: "محل", pos: "اسم", ex: "There is a new shop next door.", exAr: "فيه محل جديد جنبنا." },
       { en: "money", ar: "مال", pos: "اسم", ex: "I don't have enough money.", exAr: "معنديش فلوس كفاية." },
