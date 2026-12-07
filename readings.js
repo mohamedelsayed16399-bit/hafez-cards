@@ -281,7 +281,53 @@ window.HAFEZ_READINGS = [
    "وصلت الشغل متأخر خمس دقايق. المدير قال بس: «اقعد وابدأ. الأتوبيس دايمًا متأخر.»"
   ]
  }
-
+,
+ {
+  "id": "r13",
+  "level": "A2",
+  "titleAr": "الخط الجديد",
+  "titleEn": "A New SIM Card",
+  "mins": 2,
+  "en": [
+   "I went to the shop to buy a new SIM card for my phone.",
+   "The man asked for my number and my identity card.",
+   "He put the SIM in my phone and we waited for a signal.",
+   "After five minutes the phone still said: no service.",
+   "He tried another SIM, and it worked at once.",
+   "He said, \"I am sorry. The first SIM was broken.\""
+  ],
+  "ar": [
+   "رحت المحل أشتري خط جديد للتليفون.",
+   "الراجل طلب رقمي والبطاقة.",
+   "حطّ الخط في التليفون واستنينا الإشارة.",
+   "بعد خمس دقايق التليفون لسه بيقول: مفيش خدمة.",
+   "جرّب خط تاني، واشتغل على طول.",
+   "قال: «آسف، الخط الأول كان بايظ.»"
+  ]
+ },
+ {
+  "id": "r14",
+  "level": "A1",
+  "titleAr": "المية قطعت",
+  "titleEn": "The Water Is Cut",
+  "mins": 2,
+  "en": [
+   "I came home and opened the tap, but there was no water.",
+   "I called the building guard and asked him about it.",
+   "He said the workers were fixing a pipe in the street.",
+   "The water came back after two hours.",
+   "I filled a bottle and put it in the fridge.",
+   "Next time I will keep two bottles in the kitchen."
+  ],
+  "ar": [
+   "رجعت البيت وفتحت الحنفية، مفيش مية.",
+   "اتصلت بالبواب وسألته إيه الحكاية.",
+   "قال إن العمال بيصلّحوا ماسورة في الشارع.",
+   "المية رجعت بعد ساعتين.",
+   "ملّيت إزازة وحطيتها في التلاجة.",
+   "المرة الجاية هسيب إزازتين في المطبخ."
+  ]
+ }
 ];
 
 window.HAFEZ_GLOSSARY = {
