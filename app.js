@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.35.2';
+  var APP_VERSION = '2.35.3';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2603,6 +2603,13 @@
   function showWordPop(word, hit, sentAr, wordEl) {
     var el = $('#wordPop');
     if (!el) return;
+    var host = null, sentVisible = false;
+    if (wordEl) {
+      var p = wordEl.closest('p');
+      var ar = p && p.nextElementSibling;
+      if (ar && ar.classList.contains('read-ar') && !ar.classList.contains('hidden')) { host = ar; sentVisible = true; }
+      else host = p;
+    }
     var speakBtn = '<button class="w-speak" id="wpSpeak" aria-label="نطق"><svg class="ic"><use href="#i-speaker"/></svg></button>';
     var html = '<div class="wp-row"><b dir="ltr">' + esc(word) + '</b>' +
       '<span>' + (hit ? esc(hit.ar) : '') + '</span>' + speakBtn + '</div>';
@@ -2611,20 +2618,16 @@
     }
     if (!hit) {
       el.classList.add('wp-miss');
-      html += '<div class="wp-state">الكلمة دي مش متسجلة لسه</div>' +
-        (sentAr ? '<div class="wp-sent"><small>ترجمة الجملة اللي فيها الكلمة — مش معنى الكلمة</small>' +
-          '<p dir="rtl">' + esc(sentAr) + '</p></div>' : '');
+      html += '<div class="wp-state">الكلمة دي مش متسجلة لسه</div>';
+      if (sentAr && !sentVisible) {
+        html += '<div class="wp-sent"><small>ترجمة الجملة اللي فيها الكلمة — مش معنى الكلمة</small>' +
+          '<p dir="rtl">' + esc(sentAr) + '</p></div>';
+      }
     } else {
       el.classList.remove('wp-miss');
     }
     el.innerHTML = html;
     el.classList.remove('hidden');
-    var host = null;
-    if (wordEl) {
-      var p = wordEl.closest('p');
-      var ar = p && p.nextElementSibling;
-      host = (ar && ar.classList.contains('read-ar') && !ar.classList.contains('hidden')) ? ar : p;
-    }
     if (host && host.parentNode) {
       el.classList.add('wp-inline');
       host.parentNode.insertBefore(el, host.nextSibling);
