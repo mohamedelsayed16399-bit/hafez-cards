@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.37.5';
+  var APP_VERSION = '2.37.6';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -959,7 +959,7 @@
     if (c.pos) lines.push('(' + c.pos + ')');
     if (c.ex) lines.push(c.ex);
     if (c.exAr) lines.push(c.exAr);
-    if (when) lines.push('المراجعة الجاية: ' + when.toLocaleDateString('ar-EG-u-nu-latn') + (st === 'learn' ? ' ' + when.toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) : ''));
+    if (when) lines.push('المراجعة الجاية: ' + isoDate(when) + (st === 'learn' ? ' ' + when.toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) : ''));
     if (c.fixed) lines.push('(معنى معدّل — الأصلي: ' + originalAr(c.id) + ')');
     $('#modalTitle').textContent = c.en;
     $('#modalText').textContent = lines.join('\n');
@@ -2117,6 +2117,8 @@
     }
     return d;
   }
+  // تاريخ لاتيني الأرقام لكن معزول LTR عشان ترتيب اليوم/الشهر/السنة ما ينقلبش في سياق عربي
+  function isoDate(d) { return '\u2066' + d.toLocaleDateString('ar-EG-u-nu-latn').replace(/[\u200e\u200f]/g, '') + '\u2069'; }
   function hasArabic(t) { return /[\u0600-\u06FF]/.test(t); }
   // turn shared text into a list of {en, ar}. One word per line, or "word - meaning" per line.
   function parseShared(title, text) {
@@ -2228,7 +2230,7 @@
   }
   $('#autoRestoreBtn').addEventListener('click', function () {
     var b = autoBackupInfo(); if (!b || !b.state) return;
-    confirmBox('استرجاع النسخة التلقائية', 'هيتبدّل تقدّمك الحالي بالنسخة المحفوظة تلقائيًا من ' + new Date(b.at).toLocaleDateString('ar-EG-u-nu-latn') + '. متأكد؟', 'استرجع', function () {
+    confirmBox('استرجاع النسخة التلقائية', 'هيتبدّل تقدّمك الحالي بالنسخة المحفوظة تلقائيًا من ' + isoDate(new Date(b.at)) + '. متأكد؟', 'استرجع', function () {
       S = Object.assign(defaultState(), b.state); S.settings = Object.assign(defaultState().settings, b.state.settings || {});
       save(); applyTheme(); cardIndex(); show('home'); toast('اترجّعت النسخة');
     }, true);
