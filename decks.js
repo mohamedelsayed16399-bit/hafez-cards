@@ -216,7 +216,7 @@ window.HAFEZ_DECKS = [
       { en: "dangerous", ar: "خطير", pos: "صفة", ex: "Driving fast is dangerous.", exAr: "القيادة بسرعة خطيرة." },
       { en: "important", ar: "مهم", pos: "صفة", ex: "I have an important meeting.", exAr: "عندي اجتماع مهم." },
       { en: "busy", ar: "مشغول", pos: "صفة", ex: "He is busy right now.", exAr: "هو مشغول دلوقتي." },
-      { en: "free", ar: "فارغ / مجاني", pos: "صفة", ex: "Are you free tomorrow?", exAr: "أنت فاضي بكرة؟" },
+      { en: "free", ar: "فارغ / مجاني", pos: "صفة", ex: "Are you free tomorrow?", exAr: "هل أنت متاح غدًا؟" },
       { en: "ready", ar: "جاهز", pos: "صفة", ex: "Dinner is ready.", exAr: "العشا جاهز." },
       { en: "late", ar: "متأخر", pos: "صفة", ex: "Sorry, I am late.", exAr: "آسف، أنا متأخر." },
       { en: "early", ar: "مبكر", pos: "صفة", ex: "She arrived early.", exAr: "وصلت بدري." },
@@ -262,7 +262,7 @@ window.HAFEZ_DECKS = [
       { en: "keyboard", ar: "لوحة مفاتيح", pos: "اسم", ex: "My keyboard is not working.", exAr: "لوحة المفاتيح لا تعمل." },
       { en: "contract", ar: "عقد", pos: "اسم", ex: "Read the contract before signing.", exAr: "اقرأ العقد قبل التوقيع." },
       { en: "experience", ar: "خبرة", pos: "اسم", ex: "He has five years of experience.", exAr: "عنده خمس سنين خبرة." },
-      { en: "interview", ar: "مقابلة", pos: "اسم", ex: "My interview is tomorrow.", exAr: "مقابلتي بكرة." },
+      { en: "interview", ar: "مقابلة", pos: "اسم", ex: "My interview is tomorrow.", exAr: "مقابلتي غدًا." },
       { en: "training", ar: "تدريب", pos: "اسم", ex: "The training lasts two weeks.", exAr: "يستمر التدريب أسبوعين." },
       { en: "goal", ar: "هدف", pos: "اسم", ex: "My goal is ten words a day.", exAr: "هدفي عشر كلمات في اليوم." },
       { en: "plan", ar: "خطة", pos: "اسم", ex: "We need a clear plan.", exAr: "محتاجين خطة واضحة." },
@@ -1127,7 +1127,7 @@ window.HAFEZ_DECKS = [
         "ar": "الفني هيوصل بين اتنين وأربعة.",
         "pos": "جملة",
         "ex": "The technician will arrive between two and four today.",
-        "exAr": "الفني هيوصل بين اتنين وأربعة النهارده."
+        "exAr": "سيصل الفني بين الثانية والرابعة اليوم."
       },
       {
         "en": "Your bill is higher this month.",
@@ -1239,7 +1239,7 @@ window.HAFEZ_DECKS = [
       { en: "advice", ar: "نصيحة", pos: "اسم", ex: "My father gave me good advice.", exAr: "والدي اداني نصيحة كويسة." },
       { en: "allow", ar: "يسمح", pos: "فعل", ex: "They allow visitors until nine.", exAr: "يسمحون بالزيارة حتى الساعة التاسعة." },
       { en: "appear", ar: "يظهر", pos: "فعل", ex: "He appears calm, but he is nervous.", exAr: "يبدو هادئًا، لكنه متوتر." },
-      { en: "apply", ar: "يقدّم / يطبّق", pos: "فعل", ex: "I will apply for the job tomorrow.", exAr: "هقدم على الشغل بكرة." },
+      { en: "apply", ar: "يقدّم / يطبّق", pos: "فعل", ex: "I will apply for the job tomorrow.", exAr: "سأتقدم على العمل غدًا." },
       { en: "avoid", ar: "يتجنب", pos: "فعل", ex: "Avoid the traffic by leaving early.", exAr: "تجنب الزحمة واخرج بدري." },
       { en: "belong", ar: "ينتمي", pos: "فعل", ex: "This book belongs to my sister.", exAr: "هذا الكتاب ملك لأختي." },
       { en: "benefit", ar: "فايدة / يستفيد", pos: "اسم", ex: "Exercise has many benefits.", exAr: "الرياضة ليها فوايد كتير." },
