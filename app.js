@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.24';
+  var APP_VERSION = '2.38.25';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2551,7 +2551,7 @@
   var CARD_STOP = { i:1, it:1, the:1, a:1, an:1, is:1, are:1, was:1, were:1, to:1, of:1, in:1, on:1, and:1, my:1, he:1, she:1, we:1, they:1, you:1, that:1, this:1, for:1, with:1, at:1, be:1, been:1, have:1, has:1, had:1, not:1, but:1, so:1, if:1, as:1, do:1, did:1, does:1, me:1, him:1, her:1, them:1, us:1, his:1, its:1, their:1, our:1, your:1, from:1, by:1, or:1, no:1, yes:1, there:1, here:1, what:1, who:1, when:1, will:1, would:1, can:1, could:1, should:1, about:1, up:1, out:1, into:1, than:1, then:1, now:1, just:1, very:1, too:1, also:1, all:1, some:1, any:1, one:1, more:1, most:1 };
   function tappedWords(rid) {
     var all = (READ_TAPS[rid] || []);
-    var keep = all.filter(function (x) { return x.cur && !CARD_STOP[String(x.w).toLowerCase()] && String(x.w).length > 2; });
+    var keep = all.filter(function (x) { return !CARD_STOP[String(x.w).toLowerCase()] && String(x.w).length > 2; });
     var out = (keep.length >= 2 ? keep : all).slice(0, 6);
     return out;
   }
@@ -2620,10 +2620,10 @@
     g.fillStyle = 'rgba(31,168,240,.10)'; g.beginPath(); g.arc(90, H - 120, 260, 0, 7); g.fill();
     var fam = '"Cairo","Segoe UI",system-ui,sans-serif';
     g.direction = 'rtl'; g.textAlign = 'right';
-    g.fillStyle = '#3EE9B8'; g.font = '800 76px ' + fam;
-    g.fillText('حافظ', W - 90, 150);
+    g.fillStyle = '#3EE9B8'; g.font = '800 80px ' + fam;
+    g.fillText('حافظ', W - 90, 165);
     g.fillStyle = 'rgba(233,240,246,.62)'; g.font = '500 34px ' + fam;
-    g.fillText('إنجليزي كل يوم — نص وقراءة', W - 90, 205);
+    g.fillText('إنجليزي كل يوم — نص وقراءة', W - 90, 220);
     g.fillStyle = 'rgba(255,255,255,.06)';
     roundRect(g, 90, 260, W - 180, 190, 34); g.fill();
     g.fillStyle = '#FFC24B'; g.font = '800 96px ' + fam; g.textAlign = 'left';
@@ -2633,8 +2633,8 @@
     g.fillText('ستريك', W - 160, 350);
     g.fillStyle = 'rgba(233,240,246,.6)'; g.font = '500 30px ' + fam;
     g.fillText('أفضل: ' + S.bestStreak + ' يوم', W - 160, 400);
-    g.fillStyle = 'rgba(233,240,246,.55)'; g.font = '600 32px ' + fam;
-    g.fillText('النهارده قريت', W - 90, 530);
+    g.fillStyle = 'rgba(233,240,246,.78)'; g.font = '600 40px ' + fam;
+    g.fillText('النص اللي قريته', W - 90, 535);
     g.fillStyle = '#FFFFFF'; g.font = '800 62px ' + fam;
     g.fillText(r.titleAr, W - 90, 605);
     g.fillStyle = 'rgba(62,233,184,.85)'; g.font = '600 30px ' + fam;
@@ -2704,6 +2704,24 @@
     if (n === 2) return 'دقيقتين';
     if (n >= 3 && n <= 10) return 'دقائق';
     return 'دقيقة';
+  }
+  // الكلمة اللي ملهاش معنى متحقق منه (قاموس منسّق أو كارت حزمة) مش بتفتح معنى
+  var DECKWORDS = null;
+  function deckWordSet() {
+    if (DECKWORDS) return DECKWORDS;
+    DECKWORDS = {};
+    var ci = cardIndex();
+    Object.keys(ci).forEach(function (id) { var c = ci[id]; if (c && c.en) DECKWORDS[String(c.en).toLowerCase()] = 1; });
+    return DECKWORDS;
+  }
+  function verifiedWord(w) {
+    var k = String(w || '').toLowerCase().replace(/[’‘]/g, "'").replace(/'s$/, '').replace(/s'$/, 's').replace(/[^a-z']/g, '');
+    if (!k) return false;
+    var dw = deckWordSet();
+    if (GLOSS[k] || dw[k]) return true;
+    var forms = lemmaForms(k);
+    for (var i = 0; i < forms.length; i++) { if (GLOSS[forms[i]] || dw[forms[i]]) return true; }
+    return false;
   }
   function readDone(id) { return !!(S.reading && S.reading[id]); }
   function renderRead() {
@@ -2895,6 +2913,7 @@
         if (!clean) return esc(tok);
         // أدوات التعريف وحروف الجر بتتقرا عادي بس مش بتفتح معنى — مش كلمات تتعلم
         if (NO_TAP[clean.toLowerCase()]) return esc(tok);
+        if (!verifiedWord(clean)) return esc(tok);
         return '<span class="w" data-w="' + esc(clean) + '" data-pi="' + pi + '">' + esc(tok) + '</span>';
       }).join('') + '</p>' +
       '<p class="read-ar hidden" dir="rtl">' + esc(pr[1] || '') + '</p>';
@@ -2945,7 +2964,7 @@
       var _d = $('#readDone'); if (_d) { _d.textContent = 'ارجع لقايمة النصوص'; _d.onclick = function () { renderRead(); }; }
       setTimeout(function () {
         var sb = $('#shareBox');
-        if (sb && !sb.classList.contains('hidden')) sb.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (sb && !sb.classList.contains('hidden')) sb.scrollIntoView({ block: 'start', behavior: 'smooth' });
       }, 220);
     };
     var _sb = $('#shareBox'); if (_sb) { _sb.classList.add('hidden'); _sb.innerHTML = ''; }
