@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.27';
+  var APP_VERSION = '2.38.28';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -2564,7 +2564,7 @@
   function tappedWords(rid) {
     var all = (READ_TAPS[rid] || []);
     var keep = all.filter(function (x) { return !CARD_STOP[String(x.w).toLowerCase()] && String(x.w).length > 2; });
-    var out = (keep.length >= 2 ? keep : all).slice(0, 6);
+    var out = (keep.length >= 2 ? keep : all).slice(0, 12);
     return out;
   }
   function sharePanel(r) {
