@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.10';
+  var APP_VERSION = '2.38.11';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -3113,6 +3113,33 @@
     handleShareLaunch();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('sw.js').catch(function () {});
+      // تحديث ذاتي مرة واحدة: أول ما SW جديد ياخد السيطرة نعمل reload — بس لو المستخدم مش في نص حاجة
+      var SW_RELOAD_AT = 'hafez_sw_reload_at';
+      var swReloadDone = false;
+      function swUserBusy() {
+        var m = document.querySelector('#modal');
+        if (m && !m.classList.contains('hidden')) return true;
+        var w = document.querySelector('#wordPop');
+        if (w && !w.classList.contains('hidden')) return true;
+        if (document.querySelector('.qcard, .quiz, #quizScreen, .study, #studyScreen')) return true;
+        var a = document.activeElement;
+        if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+        return false;
+      }
+      function swMaybeReload(tries) {
+        if (swReloadDone) return;
+        var last = 0;
+        try { last = Number(sessionStorage.getItem(SW_RELOAD_AT) || 0); } catch (e) { last = 0; }
+        if (last && Date.now() - last < 120000) { swReloadDone = true; return; }
+        if (swUserBusy()) {
+          if ((tries || 0) < 40) setTimeout(function () { swMaybeReload((tries || 0) + 1); }, 15000);
+          return;
+        }
+        swReloadDone = true;
+        try { sessionStorage.setItem(SW_RELOAD_AT, String(Date.now())); } catch (e) {}
+        location.reload();
+      }
+      navigator.serviceWorker.addEventListener('controllerchange', function () { swMaybeReload(0); });
     }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
     document.addEventListener('visibilitychange', function () {
