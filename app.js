@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.29.0';
+  var APP_VERSION = '2.30.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -320,6 +320,8 @@
   document.addEventListener('click', function (e) {
     var nav = e.target.closest('[data-nav]');
     if (nav) { show(nav.getAttribute('data-nav')); return; }
+    var shb = e.target.closest('[data-share]');
+    if (shb) { doShare(shb); return; }
     var go = e.target.closest('[data-go]');
     if (go) {
       var dest = go.getAttribute('data-go');
@@ -430,6 +432,7 @@
       '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.tf.best) + '</b><small>أفضل نتيجة</small></div>' +
       '</div>' +
       (Tf.missed.length ? '<button class="btn primary big" id="tfMiss">راجع اللي غلطت فيه · ' + Tf.missed.length + '</button>' : '') +
+      shareBtnHtml('سريع أو خطأ', Tf.score, Tf.right, 0) +
       '<button class="btn' + (Tf.missed.length ? ' ghost' : ' primary') + ' big" id="tfAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     var ag = $('#tfAgain'); if (ag) ag.onclick = function () { startTF(); };
@@ -609,18 +612,38 @@
     catch (e) { toast('مش قادر أنسخ دلوقتي — جرّب تاني'); }
     document.body.removeChild(ta);
   }
-  function shareScr() {
-    var total = Math.min(Scr.total, Scr.items.length) || 10;
-    var txt = 'جبت ' + Scr.score + ' نقطة و' + Scr.right + '/' + total + ' من أول مرة في لعبة «رتّب الحروف» على حافظ — تقدر تكسبني؟';
-    var url = 'https://mohamedelsayed16399-bit.github.io/hafez-cards/';
+  var SHARE_URL = 'https://mohamedelsayed16399-bit.github.io/hafez-cards/';
+  function shareBtnHtml(name, score, right, total) {
+    return '<button class="btn big" data-share="1" data-game="' + esc(name) + '" data-score="' + (score || 0) +
+      '" data-right="' + (right || 0) + '" data-total="' + (total || 0) + '"' +
+      ' style="border-color:rgba(56,225,176,.55);color:var(--accent)">' +
+      '<svg class="ic" style="width:20px;height:20px;vertical-align:-4px;margin-inline-end:8px"><use href="#i-share"/></svg>شارك نتيجتك</button>';
+  }
+  function shareNote(btn, msg) {
+    if (!btn || !btn.parentNode) return;
+    var old = btn.parentNode.querySelector('.share-note');
+    if (old) old.parentNode.removeChild(old);
+    var d = document.createElement('div');
+    d.className = 'share-note';
+    d.style.cssText = 'margin:8px 0 2px;font-size:13px;line-height:1.5;color:var(--accent);text-align:center';
+    d.textContent = msg;
+    btn.parentNode.insertBefore(d, btn.nextSibling);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 4000);
+  }
+  function doShare(btn) {
+    var name = btn.getAttribute('data-game') || 'حافظ';
+    var score = parseInt(btn.getAttribute('data-score'), 10) || 0;
+    var right = parseInt(btn.getAttribute('data-right'), 10) || 0;
+    var total = parseInt(btn.getAttribute('data-total'), 10) || 0;
+    var txt = 'جبت ' + score + ' نقطة' + (total ? ' و' + right + '/' + total : '') + ' في لعبة «' + name + '» على حافظ — تقدر تكسبني؟';
     if (navigator.share) {
       try {
-        var pr = navigator.share({ title: 'حافظ', text: txt, url: url });
+        var pr = navigator.share({ title: 'حافظ', text: txt, url: SHARE_URL });
         if (pr && pr.catch) pr.catch(function () {});
         return;
       } catch (e) {}
     }
-    copyText(txt + '\n' + url, function () { toast('اتنسخ — ابعته لأصحابك'); });
+    copyText(txt + '\n' + SHARE_URL, function () { shareNote(btn, '✓ اتنسخ — ابعته لأصحابك'); });
   }
   function finishScr() {
     Scr.locked = true;
@@ -649,14 +672,12 @@
         ? '<div class="dstat2"><b>🏆</b><small>رقم قياسي جديد</small></div>'
         : '<div class="dstat2"><b>' + (prevBest || '—') + '</b><small>أفضل نتيجة</small></div>') +
       '</div>' +
-      '<button class="btn big" id="scrShare" style="border-color:rgba(56,225,176,.55);color:var(--accent)">' +
-      '<svg class="ic" style="width:20px;height:20px;vertical-align:-4px;margin-inline-end:8px"><use href="#i-share"/></svg>شارك نتيجتك</button>' +
+      shareBtnHtml('رتّب الحروف', Scr.score, Scr.right, Math.min(Scr.total, Scr.items.length)) +
       (Scr.missed.length ? '<button class="btn primary big" id="scrMiss">راجع اللي غلطت فيه · ' + Scr.missed.length + '</button>' : '') +
       '<button class="btn' + (Scr.missed.length ? ' ghost' : ' primary') + ' big" id="scrAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     var ag = $('#scrAgain'); if (ag) ag.onclick = function () { startScramble(); };
     var ms = $('#scrMiss'); if (ms) ms.onclick = function () { startSession(allDecks().map(function (d) { return d.id; }), { ids: Scr.missed.slice() }); };
-    var sh = $('#scrShare'); if (sh) sh.onclick = shareScr;
     var best = $('#scrBest'); if (best) best.textContent = 'أفضل: ' + S.games.scramble.best;
   }
   var scrC = $('#scrClear'), scrH = $('#scrHint');
@@ -1443,6 +1464,7 @@
       '<div class="dstat2"><b>' + (isBest ? '🏆' : gBest) + '</b><small>أفضل نتيجة</small></div>' +
       '</div>' +
       (Qz.missed.length ? '<button class="btn primary big" id="quizMiss">راجع اللي غلطت فيه · ' + Qz.missed.length + '</button>' : '') +
+      shareBtnHtml(Qz.blank ? 'كمّل الجملة' : (Qz.daily ? 'تحدي اليوم' : (Qz.deckQuiz ? 'اختبار الحزمة' : 'اختبار سريع')), Qz.score, Qz.right, total) +
       '<button class="btn' + (Qz.missed.length ? ' ghost' : ' primary') + ' big" id="quizAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     $('#quizAgain').onclick = startQuiz;
@@ -1520,6 +1542,7 @@
       '<div class="dstat2"><b>' + Mt.moves + '</b><small>حركات</small></div>' +
       '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.match.best) + '</b><small>أفضل</small></div>' +
       '</div>' +
+      shareBtnHtml('لعبة المطابقة', score, Mt.matches, 0) +
       '<button class="btn primary big" id="matchAgain">لعبة جديدة</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     $('#matchAgain').onclick = startMatch;
@@ -1602,6 +1625,7 @@
       '<div class="dstat2"><b>' + total + '</b><small>كلمة</small></div>' +
       '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.type.best) + '</b><small>أفضل</small></div>' +
       '</div>' +
+      shareBtnHtml('اكتب الكلمة', Ty.score, 0, total) +
       '<button class="btn primary big" id="typeAgain">جولة جديدة</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     $('#typeAgain').onclick = startTyping;
@@ -2340,6 +2364,7 @@
       '<div class="dstat2"><b>' + total + '</b><small>كلمة</small></div>' +
       '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.listen.best) + '</b><small>أفضل</small></div>' +
       '</div>' +
+      shareBtnHtml('اسمع واكتب', Ls.score, 0, total) +
       '<button class="btn primary big" id="listenAgain">جولة جديدة</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     $('#listenAgain').onclick = startListen;
@@ -2707,6 +2732,7 @@
       '<div class="dstat2"><b>' + total + '</b><small>جملة</small></div>' +
       '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.build.best) + '</b><small>أفضل</small></div>' +
       '</div>' +
+      shareBtnHtml('رتّب الجملة', Bd.score, 0, total) +
       '<button class="btn primary big" id="buildAgain">جولة جديدة</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     var again = $('#buildAgain');
