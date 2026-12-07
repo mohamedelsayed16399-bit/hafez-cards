@@ -436,6 +436,13 @@ window.HAFEZ_READINGS = [
 ];
 
 window.HAFEZ_GLOSSARY = {
+  "jumper": "كَنْزَة",
+  "slid": "مَرَّرَ",
+  "sliding": "يُمَرِّر",
+  "suspect": "ظَنَّ",
+  "raise": "يَرْفَع",
+  "gather": "يَجْمَع",
+  "way": "الطَّرِيقَة",
   "admitted": "اِعْتَرَفَ",
   "deputy": "النَّائِب",
   "elsewhere": "في مَكَان آخَر",
