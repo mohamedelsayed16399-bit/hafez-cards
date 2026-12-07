@@ -1,5 +1,5 @@
 /* حافظ service worker — offline first */
-var CACHE = 'hafez-v2.38.6';
+var CACHE = 'hafez-v2.38.7';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'decks.js', 'readings.js', 'dict-freedict.js',
   'manifest.webmanifest', 'cairo-arabic.woff2', 'cairo-latin.woff2',
@@ -33,14 +33,26 @@ self.addEventListener('fetch', function (e) {
     );
     return;
   }
+  // network-first للملفات الأساسية: المستخدم بيشوف النسخة الجديدة من أول فتحة، والكاش شبكة أمان للأوفلاين
   e.respondWith(
-    caches.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () { return hit; });
-      return hit || net;
+    new Promise(function (resolve) {
+      var done = false;
+      var fallback = function () {
+        if (done) return;
+        done = true;
+        caches.match(req).then(function (hit) { resolve(hit || Response.error()); });
+      };
+      var timer = setTimeout(fallback, 2500);
+      fetch(req).then(function (res) {
+        if (done) { return; }
+        done = true;
+        clearTimeout(timer);
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+        }
+        resolve(res);
+      }).catch(function () { clearTimeout(timer); fallback(); });
     })
   );
 });
