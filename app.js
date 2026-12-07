@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.22.0';
+  var APP_VERSION = '2.23.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -23,7 +23,7 @@
       v: 1,
       settings: { newPerDay: 15, reviewPerDay: 120, sound: true, ttsRate: 0.9, theme: 'dark' },
       cards: {}, customDecks: [], overrides: {}, days: {}, xp: 0, streak: 0, bestStreak: 0, lastDay: null,
-      games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 }, tf: { best: 0, plays: 0 } },
+      games: { quiz: { best: 0, plays: 0 }, match: { best: 0, plays: 0 }, type: { best: 0, plays: 0 }, listen: { best: 0, plays: 0 }, build: { best: 0, plays: 0 }, tf: { best: 0, plays: 0 }, blank: { best: 0, plays: 0 } },
       miss: {},
       totals: { reviews: 0, correct: 0 },
       createdAt: now()
@@ -334,6 +334,7 @@
       else if (dest === 'read') { show('read'); renderRead(); }
       else if (dest === 'build') startBuild();
       else if (dest === 'tf') startTF();
+      else if (dest === 'blank') startBlank();
       else if (dest === 'search') { show('search'); renderSearch(); }
       else show(dest);
       return;
@@ -1019,6 +1020,8 @@
     if (lb) lb.textContent = 'أفضل: ' + ((S.games.listen && S.games.listen.best) || 0);
     var bb = $('#buildBest');
     if (bb) bb.textContent = 'أفضل: ' + ((S.games.build && S.games.build.best) || 0);
+    var bb = $('#blankBest');
+    if (bb) bb.textContent = 'أفضل: ' + ((S.games.blank && S.games.blank.best) || 0);
     var tb = $('#tfBest');
     if (tb) tb.textContent = 'أفضل: ' + ((S.games.tf && S.games.tf.best) || 0);
   }
@@ -1088,6 +1091,37 @@
     show('quiz', { keepSession: true, render: false });
     renderQuizQuestion();
   }
+  /* ---- fill the missing word in the example sentence ---- */
+  function buildBlankQuestions(n) {
+    var pool = shuffle(gamePool()).filter(function (c) {
+      if (!c.ex || c.en.length < 3) return false;
+      var re = new RegExp('\\b' + c.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+      return re.test(c.ex);
+    });
+    var qs = [];
+    for (var i = 0; i < pool.length && qs.length < n; i++) {
+      var c = pool[i];
+      var re2 = new RegExp('\\b' + c.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+      var blanked = c.ex.replace(re2, '____');
+      if (blanked === c.ex) continue;
+      var others = shuffle(cardsOf([c.deck]).filter(function (x) { return x.id !== c.id && x.en && x.en !== c.en; }));
+      var opts = [];
+      for (var k = 0; k < others.length && opts.length < 3; k++) {
+        if (opts.indexOf(others[k].en) < 0) opts.push(others[k].en);
+      }
+      if (opts.length < 3) continue;
+      opts.push(c.en);
+      qs.push({ card: c, dir: 'blank', prompt: blanked, answer: c.en, options: shuffle(opts) });
+    }
+    return qs;
+  }
+  function startBlank() {
+    var qs = buildBlankQuestions(10);
+    if (qs.length < 4) { toast('محتاج جمل أكتر في الكلمات الأول'); return; }
+    Qz = { items: qs, i: 0, score: 0, combo: 1, left: 15, timer: null, locked: false, right: 0, missed: [], blank: true };
+    show('quiz', { keepSession: true, render: false });
+    renderQuizQuestion();
+  }
   function renderQuizQuestion() {
     clearInterval(Qz.timer);
     if (Qz.i >= Qz.items.length) { finishQuiz(); return; }
@@ -1095,16 +1129,19 @@
     Qz.locked = false;
     $('#quizScore').textContent = Qz.score;
     $('#quizCombo').textContent = '×' + Qz.combo;
-    $('#quizDir').textContent = q.dir === 'en2ar' ? 'اختر المعنى بالعربي' : 'اختر الكلمة الإنجليزية';
+    $('#quizDir').textContent = q.dir === 'blank' ? 'اختار الكلمة الناقصة'
+      : (q.dir === 'en2ar' ? 'اختر المعنى بالعربي' : 'اختر الكلمة الإنجليزية');
     var qp = $('#quizPrompt');
     qp.style.cursor = q.dir === 'en2ar' ? 'pointer' : '';
     qp.title = q.dir === 'en2ar' ? 'اضغط للسماع' : '';
+    qp.style.direction = q.dir === 'blank' ? 'ltr' : '';
+    qp.style.fontSize = q.dir === 'blank' ? '19px' : '';
     $('#quizPrompt').textContent = q.prompt;
     $('#quizPrompt').className = 'q-prompt' + (q.dir === 'ar2en' ? ' ar' : '');
     $('#quizFoot').innerHTML = '';
     var wrap = $('#quizOptions');
     wrap.innerHTML = q.options.map(function (o, idx) {
-      return '<button class="opt ' + (q.dir === 'ar2en' ? 'ltr' : '') + '" data-opt="' + idx + '">' + esc(o) + '</button>';
+      return '<button class="opt ' + ((q.dir === 'ar2en' || q.dir === 'blank') ? 'ltr' : '') + '" data-opt="' + idx + '">' + esc(o) + '</button>';
     }).join('');
     $$('#quizOptions .opt').forEach(function (b) {
       b.addEventListener('click', function () { answerQuiz(b.getAttribute('data-opt'), b); });
@@ -1112,13 +1149,13 @@
     $('#quizPrompt').onclick = function () { if (q.dir === 'en2ar') speak(q.prompt); };
     var bar = $('#quizTimer');
     bar.parentNode.style.display = '';
-    Qz.left = 12;
+    Qz.left = Qz.blank ? 15 : 12;
     bar.style.transition = 'none';
     bar.style.width = '100%';
     setTimeout(function () { bar.style.transition = 'width .1s linear'; }, 30);
     Qz.timer = setInterval(function () {
       Qz.left -= 0.1;
-      bar.style.width = clamp(Qz.left / 12 * 100, 0, 100) + '%';
+      bar.style.width = clamp(Qz.left / (Qz.blank ? 15 : 12) * 100, 0, 100) + '%';
       if (Qz.left <= 0) { clearInterval(Qz.timer); answerQuiz(-1, null); }
     }, 100);
   }
@@ -1159,15 +1196,18 @@
   function finishQuiz() {
     var total = Qz.items.length;
     var acc = Math.round(Qz.right / total * 100);
-    var isBest = Qz.score > S.games.quiz.best;
-    S.games.quiz.best = Math.max(S.games.quiz.best, Qz.score);
-    S.games.quiz.plays = (S.games.quiz.plays || 0) + 1;
+    var gkey = Qz.blank ? 'blank' : 'quiz';
+    S.games[gkey] = S.games[gkey] || { best: 0, plays: 0 };
+    var isBest = Qz.score > (S.games[gkey].best || 0);
+    S.games[gkey].best = Math.max(S.games[gkey].best || 0, Qz.score);
+    S.games[gkey].plays = (S.games[gkey].plays || 0) + 1;
+    var gBest = S.games[gkey].best;
     var rec = touchDay(); rec.g = (rec.g || 0) + 1;
     addXp(20 + Qz.right * 6);
     if (Qz.daily) { S.daily = { day: dayKey(), score: Qz.score, right: Qz.right }; addXp(40); }
     save();
     show('quiz', { keepSession: true, render: false });
-    $('#quizDir').textContent = Qz.daily ? 'نتيجة تحدي اليوم' : (Qz.deckQuiz ? 'نتيجة اختبار الحزمة' : 'نتيجة الاختبار');
+    $('#quizDir').textContent = Qz.daily ? 'نتيجة تحدي اليوم' : (Qz.blank ? 'نتيجة كمّل الجملة' : (Qz.deckQuiz ? 'نتيجة اختبار الحزمة' : 'نتيجة الاختبار'));
     $('#quizPrompt').textContent = Qz.score + ' نقطة';
     $('#quizPrompt').className = 'q-prompt';
     $('#quizOptions').innerHTML = '';
@@ -1176,7 +1216,7 @@
       '<div class="done-stats" style="margin:6px 0 14px">' +
       '<div class="dstat2"><b>' + Qz.right + '/' + total + '</b><small>صح</small></div>' +
       '<div class="dstat2"><b>' + acc + '%</b><small>دقة</small></div>' +
-      '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.quiz.best) + '</b><small>أفضل نتيجة</small></div>' +
+      '<div class="dstat2"><b>' + (isBest ? '🏆' : gBest) + '</b><small>أفضل نتيجة</small></div>' +
       '</div>' +
       (Qz.missed.length ? '<button class="btn primary big" id="quizMiss">راجع اللي غلطت فيه · ' + Qz.missed.length + '</button>' : '') +
       '<button class="btn' + (Qz.missed.length ? ' ghost' : ' primary') + ' big" id="quizAgain">العب تاني</button>' +
