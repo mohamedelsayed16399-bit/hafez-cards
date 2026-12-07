@@ -81,7 +81,19 @@
     .hint-bar{background:rgba(62,233,184,.12);border-bottom:1px solid rgba(62,233,184,.28);color:#dff7ef;
       font-size:14px;line-height:1.55;padding:10px 16px;text-align:right}
     .hint-bar.hidden{display:none}
-  </style>
+  
+  /* شاشة اللعب: توسيط السؤال والخيارات في المساحة، وخط أكبر على الشاشات الطويلة */
+  #view-quiz.on{display:flex;flex-direction:column;padding-bottom:12px}
+  #view-quiz .quiz-q{margin-top:auto}
+  #view-quiz #quizFoot{margin-top:auto;min-height:92px}
+  @media (min-height:760px){
+    #view-quiz .q-prompt{font-size:34px}
+    #view-quiz .q-prompt.ar{font-size:30px}
+    #view-quiz .quiz-q{padding:30px 22px}
+    #view-quiz .options{gap:12px}
+    #view-quiz .opt{padding:18px 18px;font-size:16px}
+  }
+</style>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">

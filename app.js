@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.34';
+  var APP_VERSION = '2.38.35';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -1409,6 +1409,13 @@
     };
     return f(a) === f(b);
   }
+  // الفراغ بعدد حروف الإجابة — إشارة طبيعية للمتعلم
+  function blankMask(word) {
+    return String(word).split(/\s+/).map(function (w) {
+      var n = Math.max(3, Math.min(16, w.replace(/[^A-Za-z']/g, '').length));
+      return new Array(n + 1).join('_');
+    }).join(' ');
+  }
   function buildBlankQuestions(n) {
     var pool = shuffle(gamePool()).filter(function (c) {
       if (!c.ex || c.en.length < 3) return false;
@@ -1419,7 +1426,7 @@
     for (var i = 0; i < pool.length && qs.length < n; i++) {
       var c = pool[i];
       var re2 = new RegExp('\\b' + c.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?\\b', 'i');
-      var blanked = c.ex.replace(re2, '____');
+      var blanked = c.ex.replace(re2, blankMask(c.en));
       if (blanked === c.ex) continue;
       var others = shuffle(cardsOf([c.deck]).filter(function (x) { return x.id !== c.id && x.en && x.en !== c.en; }));
       var opts = [];
@@ -1470,10 +1477,13 @@
     Qz.left = Qz.blank ? 15 : 12;
     bar.style.transition = 'none';
     bar.style.width = '100%';
-    setTimeout(function () { bar.style.transition = 'width .1s linear'; }, 30);
+    bar.style.background = 'var(--accent)';
+    setTimeout(function () { bar.style.transition = 'width .1s linear, background .2s linear'; }, 30);
     Qz.timer = setInterval(function () {
       Qz.left -= 0.1;
-      bar.style.width = clamp(Qz.left / (Qz.blank ? 15 : 12) * 100, 0, 100) + '%';
+      var frac = clamp(Qz.left / (Qz.blank ? 15 : 12), 0, 1);
+      bar.style.width = frac * 100 + '%';
+      bar.style.background = frac > 0.4 ? 'var(--accent)' : (frac > 0.18 ? 'var(--gold)' : 'var(--danger)');
       if (Qz.left <= 0) { clearInterval(Qz.timer); answerQuiz(-1, null); }
     }, 100);
   }
