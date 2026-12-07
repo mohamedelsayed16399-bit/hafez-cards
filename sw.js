@@ -1,5 +1,5 @@
 /* حافظ service worker — offline first */
-var CACHE = 'hafez-v2.19.0';
+var CACHE = 'hafez-v2.20.0';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'decks.js', 'readings.js',
   'manifest.webmanifest', 'cairo-arabic.woff2', 'cairo-latin.woff2',

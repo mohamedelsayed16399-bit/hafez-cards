@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.19.0';
+  var APP_VERSION = '2.20.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -340,12 +340,12 @@
 
 
   /* ---- true / false speed game ---- */
-  var Tf = { items: [], i: 0, score: 0, right: 0, combo: 1, left: 30, timer: null, isTrue: true, card: null, locked: false };
+  var Tf = { items: [], i: 0, score: 0, right: 0, combo: 1, left: 30, timer: null, isTrue: true, card: null, locked: false, missed: [] };
   function startTF() {
     var pool = shuffle(gamePool()).filter(function (c) { return c.en && c.ar && c.en.length <= 18; });
     if (pool.length < 6) { toast('محتاج كلمات أكتر في التطبيق'); return; }
     if (Tf.timer) { clearInterval(Tf.timer); Tf.timer = null; }
-    Tf = { items: pool, i: 0, score: 0, right: 0, combo: 1, left: 30, timer: null, isTrue: true, card: null, locked: false };
+    Tf = { items: pool, i: 0, score: 0, right: 0, combo: 1, left: 30, timer: null, isTrue: true, card: null, locked: false, missed: [] };
     show('tf', { keepSession: true, render: false });
     $('#tfScore').textContent = '0';
     $('#tfFoot').innerHTML = '';
@@ -392,6 +392,7 @@
       $('#tfFoot').innerHTML = '<b style="color:var(--accent)">صح</b>';
     } else {
       missAdd(Tf.card.id);
+      if (Tf.missed.indexOf(Tf.card.id) < 0) Tf.missed.push(Tf.card.id);
       Tf.score = Math.max(0, Tf.score - 5);
       Tf.combo = 1;
       sndBad();
@@ -422,9 +423,11 @@
       '<div class="dstat2"><b>' + Tf.right + '</b><small>صح</small></div>' +
       '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.tf.best) + '</b><small>أفضل نتيجة</small></div>' +
       '</div>' +
-      '<button class="btn primary big" id="tfAgain">العب تاني</button>' +
+      (Tf.missed.length ? '<button class="btn primary big" id="tfMiss">راجع اللي غلطت فيه · ' + Tf.missed.length + '</button>' : '') +
+      '<button class="btn' + (Tf.missed.length ? ' ghost' : ' primary') + ' big" id="tfAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     var ag = $('#tfAgain'); if (ag) ag.onclick = function () { startTF(); };
+    var tm2 = $('#tfMiss'); if (tm2) tm2.onclick = function () { startSession(allDecks().map(function (d) { return d.id; }), { ids: Tf.missed.slice() }); };
     var best = $('#tfBest'); if (best) best.textContent = 'أفضل: ' + S.games.tf.best;
   }
   var missBtn = $('#missCard');
@@ -992,7 +995,7 @@
   }
 
   /* ---- quiz ---- */
-  var Qz = { items: [], i: 0, score: 0, combo: 1, left: 0, timer: null, locked: false, right: 0 };
+  var Qz = { items: [], i: 0, score: 0, combo: 1, left: 0, timer: null, locked: false, right: 0, missed: [] };
   function hashSeed(str) {
     var h = 2166136261;
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -1045,14 +1048,14 @@
     if (dailyDone()) { toast('خلصت تحدي النهارده — نتيجتك ' + S.daily.right + '/10. شوفك بكرة'); return; }
     var qs = buildQuestions(10, dailyCards());
     if (!qs.length) { toast('محتاج كلمات أكتر الأول'); return; }
-    Qz = { items: qs, i: 0, score: 0, combo: 1, left: 12, timer: null, locked: false, right: 0, daily: true };
+    Qz = { items: qs, i: 0, score: 0, combo: 1, left: 12, timer: null, locked: false, right: 0, daily: true, missed: [] };
     show('quiz', { keepSession: true, render: false });
     renderQuizQuestion();
   }
   function startQuiz() {
     var qs = buildQuestions(10);
     if (!qs.length) { toast('محتاج كلمات أكتر الأول'); return; }
-    Qz = { items: qs, i: 0, score: 0, combo: 1, left: 12, timer: null, locked: false, right: 0 };
+    Qz = { items: qs, i: 0, score: 0, combo: 1, left: 12, timer: null, locked: false, right: 0, missed: [] };
     show('quiz', { keepSession: true, render: false });
     renderQuizQuestion();
   }
@@ -1114,6 +1117,7 @@
     } else {
       Qz.combo = 1;
       missAdd(q.card.id);
+      if (Qz.missed.indexOf(q.card.id) < 0) Qz.missed.push(q.card.id);
       sndBad();
     }
     $('#quizScore').textContent = Qz.score;
@@ -1145,9 +1149,12 @@
       '<div class="dstat2"><b>' + acc + '%</b><small>دقة</small></div>' +
       '<div class="dstat2"><b>' + (isBest ? '🏆' : S.games.quiz.best) + '</b><small>أفضل نتيجة</small></div>' +
       '</div>' +
-      '<button class="btn primary big" id="quizAgain">العب تاني</button>' +
+      (Qz.missed.length ? '<button class="btn primary big" id="quizMiss">راجع اللي غلطت فيه · ' + Qz.missed.length + '</button>' : '') +
+      '<button class="btn' + (Qz.missed.length ? ' ghost' : ' primary') + ' big" id="quizAgain">العب تاني</button>' +
       '<button class="btn ghost big" data-go="games">رجوع للألعاب</button>';
     $('#quizAgain').onclick = startQuiz;
+    var qm = $('#quizMiss');
+    if (qm) qm.onclick = function () { startSession(allDecks().map(function (d) { return d.id; }), { ids: Qz.missed.slice() }); };
     renderTop();
   }
 
