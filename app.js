@@ -5,7 +5,7 @@
 
   var DAY = 86400000, HOUR = 3600000, MIN = 60000;
   var STORE = 'hafez.state.v1';
-  var APP_VERSION = '2.38.32';
+  var APP_VERSION = '2.38.34';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -1370,7 +1370,9 @@
       var opts = [];
       for (var k = 0; k < wrongPool.length && opts.length < 3; k++) {
         var v = dir === 'en2ar' ? wrongPool[k].ar : wrongPool[k].en;
-        if (v === (dir === 'en2ar' ? c.ar : c.en)) continue;
+        var correctV = dir === 'en2ar' ? c.ar : c.en;
+        if (v === correctV) continue;
+        if (dir === 'ar2en' && sameWordForm(v, correctV)) continue;
         if (opts.indexOf(v) >= 0) continue;
         opts.push(v);
       }
@@ -1398,21 +1400,31 @@
     renderQuizQuestion();
   }
   /* ---- fill the missing word in the example sentence ---- */
+  // كلمتين بنفس المعنى بتهجئة مختلفة (neighbour/neighbor) — مش ينفع يكونوا خيارين في نفس السؤال
+  function sameWordForm(a, b) {
+    var f = function (s) {
+      return String(s || '').toLowerCase()
+        .replace(/our(s?)\b/g, 'or$1').replace(/ise\b/g, 'ize').replace(/yse\b/g, 'yze')
+        .replace(/s$/, '');
+    };
+    return f(a) === f(b);
+  }
   function buildBlankQuestions(n) {
     var pool = shuffle(gamePool()).filter(function (c) {
       if (!c.ex || c.en.length < 3) return false;
-      var re = new RegExp('\\b' + c.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+      var re = new RegExp('\\b' + c.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?\\b', 'i');
       return re.test(c.ex);
     });
     var qs = [];
     for (var i = 0; i < pool.length && qs.length < n; i++) {
       var c = pool[i];
-      var re2 = new RegExp('\\b' + c.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+      var re2 = new RegExp('\\b' + c.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?\\b', 'i');
       var blanked = c.ex.replace(re2, '____');
       if (blanked === c.ex) continue;
       var others = shuffle(cardsOf([c.deck]).filter(function (x) { return x.id !== c.id && x.en && x.en !== c.en; }));
       var opts = [];
       for (var k = 0; k < others.length && opts.length < 3; k++) {
+        if (sameWordForm(others[k].en, c.en)) continue;
         if (opts.indexOf(others[k].en) < 0) opts.push(others[k].en);
       }
       if (opts.length < 3) continue;
@@ -2983,7 +2995,11 @@
           }
         }
         if (_ph) {
-          out += '<span class="w w-ph" data-w="' + esc(_ph.key) + '" data-pi="' + pi + '" data-ph="' + esc(_ph.ar) + '">' + esc(_ph.text) + '</span>';
+          // الفاصلة أو النقطة اللي بعد الفعل المركب تفضل برّه السبان
+          var _txt = _ph.text, _punct = '';
+          var _pm = _txt.match(/[,.;:!?]+$/);
+          if (_pm) { _punct = _pm[0]; _txt = _txt.slice(0, _txt.length - _punct.length); }
+          out += '<span class="w w-ph" data-w="' + esc(_ph.key) + '" data-pi="' + pi + '" data-ph="' + esc(_ph.ar) + '">' + esc(_txt) + '</span>' + esc(_punct);
           ti += _skip - 1; continue;
         }
         // أدوات التعريف وحروف الجر بتتقرا عادي بس مش بتفتح معنى — مش كلمات تتعلم
